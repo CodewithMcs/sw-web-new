@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #171923;
+  --color-muted: #707789;
+  --color-accent: #8067f5;
+  --color-accent-dark: #6a50e8;
+  --color-lavender: #f0ecff;
+  --color-sky: #e6f1ff;
+  --color-blush: #fff0f5;
+  --color-mist: #f8f9fc;
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(23 25 35 / 0.04), 0 8px 24px -6px rgb(23 25 35 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(23 25 35 / 0.04), 0 24px 48px -16px rgb(64 46 160 / 0.22);
+  --shadow-float: 0 30px 60px -20px rgb(64 46 160 / 0.28), 0 12px 24px -12px rgb(23 25 35 / 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--color-lavender);
+    color: var(--color-accent-dark);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@utility container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+@utility section {
+    @apply relative py-20 sm:py-24 lg:py-32;
+  }
+@utility eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-accent/15 bg-lavender/70 px-3.5 py-1.5 text-xs font-semibold tracking-[0.14em] text-accent uppercase;
+  }
+@utility btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition-all duration-300 ease-out select-none;
+  }
+@utility btn-primary {
+    @apply btn bg-accent text-white shadow-[0_10px_30px_-10px_rgb(128_103_245/0.7)] hover:-translate-y-0.5 hover:bg-accent-dark hover:shadow-[0_16px_36px_-12px_rgb(128_103_245/0.8)] active:translate-y-0;
+  }
+@utility btn-ghost {
+    @apply btn border border-ink/10 bg-white/80 text-ink shadow-soft backdrop-blur hover:-translate-y-0.5 hover:border-accent/30 hover:text-accent active:translate-y-0;
+  }
+@utility glass {
+    @apply border border-white/70 bg-white/70 backdrop-blur-xl;
+  }
+@utility card {
+    @apply rounded-3xl border border-ink/[0.06] bg-white shadow-soft;
+  }
+@utility text-gradient {
+    background: linear-gradient(100deg, #8067f5 10%, #b08cf7 55%, #f28ab2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+@utility preserve-3d {
+    transform-style: preserve-3d;
+  }
+@utility grain-bg {
+    background:
+      radial-gradient(60% 50% at 15% 10%, rgb(240 236 255 / 0.9), transparent 70%),
+      radial-gradient(50% 45% at 90% 20%, rgb(230 241 255 / 0.9), transparent 70%),
+      radial-gradient(45% 40% at 70% 95%, rgb(255 240 245 / 0.9), transparent 70%),
+      #fff;
+  }
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+@keyframes blob {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -40px) scale(1.08); }
+  66% { transform: translate(-25px, 20px) scale(0.95); }
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.animate-float { animation: float-y 6s ease-in-out infinite; }
+.animate-blob { animation: blob 18s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 28s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

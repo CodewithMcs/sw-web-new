@@ -1,0 +1,120 @@
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
+import Logo from './Logo'
+import { navLinks } from '../data/site'
+import { useActiveSection } from '../hooks/useScrollAnimation'
+
+const ids = navLinks.map((l) => l.id)
+
+export default function Navbar() {
+  const active = useActiveSection(ids)
+  const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <nav
+        aria-label="Main"
+        className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-4 py-2.5 transition-all duration-500 sm:px-5 ${
+          scrolled || open
+            ? 'border-white/80 bg-white/75 shadow-[0_10px_40px_-14px_rgb(23_25_35/0.18)] backdrop-blur-xl'
+            : 'border-transparent bg-white/40 backdrop-blur-md'
+        }`}
+      >
+        <Logo />
+
+        <ul className="hidden items-center gap-1 lg:flex">
+          {navLinks.map((link) => (
+            <li key={link.id}>
+              <a
+                href={`#${link.id}`}
+                aria-current={active === link.id ? 'true' : undefined}
+                className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                  active === link.id ? 'text-accent' : 'text-ink/70 hover:text-ink'
+                }`}
+              >
+                {active === link.id && (
+                  <motion.span
+                    layoutId="nav-pill"
+                    className="absolute inset-0 -z-10 rounded-full bg-lavender"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  />
+                )}
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <a href="#contact" className="btn-primary hidden min-h-11 px-5 sm:inline-flex">
+            Let&apos;s Connect <ArrowUpRight className="size-4" />
+          </a>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="grid size-11 place-items-center rounded-xl border border-ink/10 bg-white text-ink lg:hidden"
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
+      </nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.98 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="glass mx-auto mt-2 max-w-7xl rounded-2xl p-3 shadow-[0_20px_50px_-20px_rgb(23_25_35/0.25)] lg:hidden"
+          >
+            <ul className="grid gap-1">
+              {navLinks.map((link, i) => (
+                <motion.li
+                  key={link.id}
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.04 * i }}
+                >
+                  <a
+                    href={`#${link.id}`}
+                    onClick={() => setOpen(false)}
+                    className={`flex min-h-12 items-center justify-between rounded-xl px-4 text-base font-medium ${
+                      active === link.id ? 'bg-lavender text-accent' : 'text-ink hover:bg-mist'
+                    }`}
+                  >
+                    {link.label}
+                    <ArrowUpRight className="size-4 opacity-40" />
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+            <a href="#contact" onClick={() => setOpen(false)} className="btn-primary mt-3 w-full">
+              Let&apos;s Connect <ArrowUpRight className="size-4" />
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  )
+}
