@@ -32,8 +32,8 @@ export default function Navbar() {
         aria-label="Main"
         className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-4 py-2.5 transition-all duration-500 sm:px-5 ${
           scrolled || open
-            ? 'border-white/80 bg-white/75 shadow-[0_10px_40px_-14px_rgb(23_25_35/0.18)] backdrop-blur-xl'
-            : 'border-transparent bg-white/40 backdrop-blur-md'
+            ? 'border-gold/30 bg-white/90 shadow-[0_10px_40px_-14px_rgb(18_12_10/0.2)] backdrop-blur-xl'
+            : 'border-transparent bg-white/60 backdrop-blur-md'
         }`}
       >
         <Logo />
@@ -45,13 +45,13 @@ export default function Navbar() {
                 href={`#${link.id}`}
                 aria-current={active === link.id ? 'true' : undefined}
                 className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                  active === link.id ? 'text-accent' : 'text-ink/70 hover:text-ink'
+                  active === link.id ? 'text-ink' : 'text-ink/65 hover:text-ink'
                 }`}
               >
                 {active === link.id && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 -z-10 rounded-full bg-lavender"
+                    className="absolute inset-x-4 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-gold to-accent"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}

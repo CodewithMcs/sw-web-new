@@ -211,7 +211,7 @@ export default function Hero() {
                 className="animate-float glass flex items-center gap-2 rounded-full py-1.5 pr-3.5 pl-1.5 text-xs font-semibold shadow-lift"
                 style={{ animationDelay: '-4s' }}
               >
-                <span className="grid size-7 place-items-center rounded-full bg-gradient-to-br from-[#ffb3cd] to-[#f07aa4] text-white">
+                <span className="grid size-7 place-items-center rounded-full bg-gradient-to-br from-[#F2C27A] to-[#C9772E] text-white">
                   <Clapperboard className="size-3.5" />
                 </span>
                 Now Casting
@@ -223,7 +223,7 @@ export default function Hero() {
                 className="animate-float glass flex items-center gap-2 rounded-full py-1.5 pr-3.5 pl-1.5 text-xs font-semibold shadow-lift"
                 style={{ animationDelay: '-1s' }}
               >
-                <span className="grid size-7 place-items-center rounded-full bg-gradient-to-br from-[#a996ff] to-accent text-white">
+                <span className="grid size-7 place-items-center rounded-full bg-gradient-to-br from-[#E7A94F] to-accent text-white">
                   <Sparkles className="size-3.5" />
                 </span>
                 Talent · Brands · Stories

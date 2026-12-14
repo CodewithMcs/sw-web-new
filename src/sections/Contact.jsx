@@ -19,14 +19,14 @@ const channels = [
     label: 'Instagram',
     sub: site.instagramHandle,
     href: site.instagramUrl,
-    tint: 'from-[#8067F5] via-[#c46bd8] to-[#f58aa8]',
+    tint: 'from-[#B52F28] via-[#D9822B] to-[#E7A94F]',
   },
   {
     icon: Mail,
     label: 'Email',
     sub: site.email,
     href: `mailto:${site.email}`,
-    tint: 'from-[#9cc6ff] to-[#5b9cf0]',
+    tint: 'from-[#6B4A3A] to-[#2A1A15]',
   },
 ]
 
@@ -42,7 +42,7 @@ export default function Contact() {
       <div className="container-x relative grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <motion.div variants={container} initial="hidden" whileInView="show" viewport={viewport} className="lg:pt-6">
           <motion.span variants={item} className="eyebrow">
-            <span className="size-1.5 rounded-full bg-accent" /> Contact
+            <span className="h-px w-8 bg-gold" /> Contact
           </motion.span>
           <motion.h2
             variants={item}

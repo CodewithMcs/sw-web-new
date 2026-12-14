@@ -41,7 +41,7 @@ export default function FeaturedTalent() {
                 }`}
               >
                 {filter === c && (
-                  <motion.span layoutId="talent-filter" className="absolute inset-0 -z-0 rounded-full bg-accent shadow-[0_8px_20px_-8px_rgb(128_103_245/0.8)]" />
+                  <motion.span layoutId="talent-filter" className="absolute inset-0 -z-0 rounded-full bg-accent shadow-[0_8px_20px_-8px_rgb(181_47_40/0.8)]" />
                 )}
                 <span className="relative">{c}</span>
               </button>

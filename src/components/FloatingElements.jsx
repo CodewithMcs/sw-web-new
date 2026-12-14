@@ -19,14 +19,14 @@ export function GradientBlobs({ className = '' }) {
 /** A glossy 3D-looking sphere made with layered gradients. */
 export function Orb({ className = '', hue = 'lavender', style }) {
   const palettes = {
-    lavender: 'radial-gradient(circle at 30% 28%, #ffffff 0%, #e4dcff 22%, #a996ff 60%, #8067f5 100%)',
-    pink: 'radial-gradient(circle at 30% 28%, #ffffff 0%, #ffe1ec 24%, #ffa9c8 62%, #f07aa4 100%)',
-    blue: 'radial-gradient(circle at 30% 28%, #ffffff 0%, #ddecff 24%, #9cc6ff 62%, #5b9cf0 100%)',
+    lavender: 'radial-gradient(circle at 30% 28%, #ffffff 0%, #F7E3C0 22%, #E7A94F 60%, #B52F28 100%)',
+    pink: 'radial-gradient(circle at 30% 28%, #ffffff 0%, #F9E2D6 24%, #F2C27A 62%, #C9772E 100%)',
+    blue: 'radial-gradient(circle at 30% 28%, #ffffff 0%, #EFE4DA 24%, #6B4A3A 62%, #2A1A15 100%)',
   }
   return (
     <div
       aria-hidden
-      className={`pointer-events-none rounded-full shadow-[0_24px_40px_-14px_rgb(128_103_245/0.45)] ${className}`}
+      className={`pointer-events-none rounded-full shadow-[0_24px_40px_-14px_rgb(181_47_40/0.45)] ${className}`}
       style={{ background: palettes[hue], ...style }}
     />
   )
@@ -37,7 +37,7 @@ export function Ring({ className = '', style }) {
   return (
     <div
       aria-hidden
-      className={`pointer-events-none rounded-full border-[10px] border-white/80 shadow-[0_20px_40px_-18px_rgb(128_103_245/0.5),inset_0_2px_6px_rgb(128_103_245/0.25)] ${className}`}
+      className={`pointer-events-none rounded-full border-[10px] border-white/80 shadow-[0_20px_40px_-18px_rgb(181_47_40/0.5),inset_0_2px_6px_rgb(181_47_40/0.25)] ${className}`}
       style={style}
     />
   )
@@ -50,7 +50,7 @@ export function DotGrid({ className = '' }) {
       aria-hidden
       className={`pointer-events-none ${className}`}
       style={{
-        backgroundImage: 'radial-gradient(rgb(128 103 245 / 0.28) 1.2px, transparent 1.2px)',
+        backgroundImage: 'radial-gradient(rgb(181 47 40 / 0.28) 1.2px, transparent 1.2px)',
         backgroundSize: '16px 16px',
       }}
     />

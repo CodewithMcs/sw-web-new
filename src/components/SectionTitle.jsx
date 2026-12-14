@@ -15,7 +15,7 @@ export default function SectionTitle({ eyebrow, title, highlight, text, align = 
     >
       {eyebrow && (
         <motion.span variants={item} className="eyebrow">
-          <span className="size-1.5 rounded-full bg-accent" />
+          <span className="h-px w-8 bg-gold" />
           {eyebrow}
         </motion.span>
       )}

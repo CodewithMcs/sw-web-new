@@ -25,7 +25,7 @@ export default function About() {
         {/* Copy */}
         <motion.div variants={container} initial="hidden" whileInView="show" viewport={viewport}>
           <motion.span variants={item} className="eyebrow">
-            <span className="size-1.5 rounded-full bg-accent" /> About Sunshine
+            <span className="h-px w-8 bg-gold" /> About Sunshine
           </motion.span>
           <motion.h2
             variants={item}
@@ -99,7 +99,7 @@ export default function About() {
 
           <motion.div style={{ y: y3 }} className="absolute bottom-[14%] left-[6%]">
             <div className="glass animate-float flex items-center gap-3 rounded-2xl p-3 pr-5 shadow-lift">
-              <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-[#ffb3cd] to-[#f07aa4] text-white">
+              <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-[#F2C27A] to-[#C9772E] text-white">
                 <Heart className="size-5" />
               </span>
               <span>

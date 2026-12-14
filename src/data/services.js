@@ -8,7 +8,7 @@ export const services = [
     detail:
       'We help productions find faces that fit the story — from fresh new talent to experienced performers.',
     tint: 'from-lavender to-white',
-    iconTint: 'from-[#a48fff] to-[#8067F5]',
+    iconTint: 'from-[#E7A94F] to-[#B52F28]',
   },
   {
     icon: Star,
@@ -17,7 +17,7 @@ export const services = [
     detail:
       'Practical, day-to-day coordination so artists can focus on their craft while opportunities are handled with care.',
     tint: 'from-blush to-white',
-    iconTint: 'from-[#ffa8c5] to-[#f07aa4]',
+    iconTint: 'from-[#F2C27A] to-[#C9772E]',
   },
   {
     icon: Sparkles,
@@ -26,7 +26,7 @@ export const services = [
     detail:
       'Thoughtful matching of personalities to events, shoots and appearances — coordinated end to end.',
     tint: 'from-sky to-white',
-    iconTint: 'from-[#8fc2ff] to-[#5b9cf0]',
+    iconTint: 'from-[#6B4A3A] to-[#2A1A15]',
   },
   {
     icon: Handshake,
@@ -35,7 +35,7 @@ export const services = [
     detail:
       'Connecting brands with creators and artists whose voice genuinely fits the campaign.',
     tint: 'from-lavender to-white',
-    iconTint: 'from-[#c4a6ff] to-[#9b6bf5]',
+    iconTint: 'from-[#E7A94F] to-[#B52F28]',
   },
   {
     icon: Mic2,
@@ -44,7 +44,7 @@ export const services = [
     detail:
       'Keeping artists informed about auditions and casting calls that suit their profile.',
     tint: 'from-blush to-white',
-    iconTint: 'from-[#ffb59e] to-[#f58a7a]',
+    iconTint: 'from-[#F2C27A] to-[#B52F28]',
   },
   {
     icon: Network,
@@ -53,6 +53,6 @@ export const services = [
     detail:
       'Opening doors between artists, creators, casting teams and brands across the industry.',
     tint: 'from-sky to-white',
-    iconTint: 'from-[#9fe0d8] to-[#4fbfb0]',
+    iconTint: 'from-[#E7A94F] to-[#9C6B2F]',
   },
 ]
