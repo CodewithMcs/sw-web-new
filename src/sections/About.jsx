@@ -31,7 +31,7 @@ export default function About() {
         {/* Copy */}
         <motion.div variants={container} initial="hidden" whileInView="show" viewport={viewport}>
           <motion.span variants={item} className="eyebrow">
-            <span className="h-px w-8 bg-gold" /> About Sunshine
+            <span className="size-2 rounded-full bg-gold shadow-[0_0_10px_2px_rgb(245_166_35/0.6)]" /> About Sunshine
           </motion.span>
           <motion.h2
             variants={item}
@@ -90,7 +90,7 @@ export default function About() {
                 />
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-t from-espresso/70 via-transparent to-transparent" />
-              <div className="absolute inset-0 bg-[radial-gradient(80%_70%_at_50%_40%,transparent_50%,rgb(12_8_7/0.45))]" />
+              <div className="absolute inset-0 bg-[radial-gradient(80%_70%_at_50%_40%,transparent_50%,rgb(13_14_25/0.45))]" />
               <figcaption className="absolute bottom-3 left-4 text-[0.65rem] font-semibold tracking-[0.2em] text-white/85 uppercase">
                 {c.label}
               </figcaption>

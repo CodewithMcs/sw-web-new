@@ -32,7 +32,7 @@ export default function Navbar() {
         aria-label="Main"
         className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-4 py-2.5 transition-all duration-500 sm:px-5 ${
           scrolled || open
-            ? 'border-gold/30 bg-white/90 shadow-[0_10px_40px_-14px_rgb(18_12_10/0.2)] backdrop-blur-xl'
+            ? 'border-gold/30 bg-white/90 shadow-[0_10px_40px_-14px_rgb(13_14_25/0.2)] backdrop-blur-xl'
             : 'border-transparent bg-white/60 backdrop-blur-md'
         }`}
       >
@@ -51,7 +51,7 @@ export default function Navbar() {
                 {active === link.id && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-x-4 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-gold to-accent"
+                    className="absolute -bottom-1 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-gold shadow-[0_0_8px_2px_rgb(245_166_35/0.7)]"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}

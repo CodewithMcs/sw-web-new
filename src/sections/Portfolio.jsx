@@ -29,7 +29,7 @@ export default function Portfolio() {
   }, [index, step])
 
   return (
-    <section id="portfolio" className="section bg-espresso [background-image:radial-gradient(50%_40%_at_50%_0%,rgb(231_169_79/0.12),transparent_70%),radial-gradient(60%_60%_at_0%_100%,rgb(122_31_24/0.3),transparent_70%)]">
+    <section id="portfolio" className="section bg-espresso [background-image:radial-gradient(50%_40%_at_50%_0%,rgb(255_194_75/0.12),transparent_70%),radial-gradient(60%_60%_at_0%_100%,rgb(255_138_61/0.3),transparent_70%)]">
       <div className="container-x">
         <SectionTitle
           dark

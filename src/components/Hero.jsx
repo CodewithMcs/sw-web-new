@@ -41,8 +41,8 @@ export default function Hero() {
       {/* Cinematic grade: warm highlights, deep espresso shadows */}
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-espresso/95 via-espresso/60 to-espresso/10" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-espresso via-transparent to-espresso/50" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_75%_35%,rgb(231_169_79/0.28),transparent_70%)] mix-blend-screen" />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_0%_100%,rgb(122_31_24/0.45),transparent_70%)]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(45%_55%_at_82%_22%,rgb(255_194_75/0.42),transparent_70%)] mix-blend-screen" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(55%_60%_at_0%_100%,rgb(255_138_61/0.16),transparent_70%)]" />
 
       {/* Letterbox bars + viewfinder HUD over the whole frame */}
       <div aria-hidden className="absolute inset-x-0 top-0 h-[3vh] bg-black/70" />
@@ -53,7 +53,7 @@ export default function Hero() {
 
       <motion.div style={{ y: textY, opacity: fadeOut }} className="container-x relative pt-36 pb-[12vh] lg:pb-[14vh]">
         <motion.span {...fade(0)} className="eyebrow text-gold!">
-          <span className="h-px w-8 bg-gold" /> Casting · Talent · Celebrity
+          <span className="size-2 rounded-full bg-gold shadow-[0_0_10px_2px_rgb(245_166_35/0.6)]" /> Casting · Talent · Celebrity
         </motion.span>
 
         <motion.h1

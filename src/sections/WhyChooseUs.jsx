@@ -10,28 +10,28 @@ const features = [
     icon: Gem,
     title: 'Talent-First Approach',
     text: 'Artists are at the heart of everything we do — their strengths, comfort and growth come first.',
-    grad: 'from-[#E7A94F] to-[#B52F28]',
+    grad: 'from-[#FFC24B] to-[#F5A623]',
     bg: 'bg-lavender',
   },
   {
     icon: Lightbulb,
     title: 'Creative Opportunities',
     text: 'We look for projects where talent can genuinely shine and creativity has room to breathe.',
-    grad: 'from-[#F2C27A] to-[#C9772E]',
+    grad: 'from-[#FFE3A3] to-[#FF8A3D]',
     bg: 'bg-blush',
   },
   {
     icon: ShieldCheck,
     title: 'Professional Coordination',
     text: 'Clear communication and organised coordination, so every collaboration runs smoothly.',
-    grad: 'from-[#6B4A3A] to-[#2A1A15]',
+    grad: 'from-[#2B2D4A] to-[#0D0E19]',
     bg: 'bg-sky',
   },
   {
     icon: Link2,
     title: 'Meaningful Connections',
     text: 'Thoughtful introductions between artists, brands and productions that are a real fit.',
-    grad: 'from-[#E7A94F] to-[#B52F28]',
+    grad: 'from-[#FFC24B] to-[#F5A623]',
     bg: 'bg-lavender',
   },
 ]
@@ -67,7 +67,7 @@ export default function WhyChooseUs() {
                   <div className="relative mb-10 h-20 w-24" style={{ transform: 'translateZ(50px)' }}>
                     <div className={`absolute top-3 left-5 size-16 rotate-12 rounded-2xl ${bg} transition-transform duration-500 group-hover:rotate-[20deg]`} />
                     <div
-                      className={`animate-float relative grid size-16 place-items-center rounded-2xl bg-gradient-to-br ${grad} text-white shadow-[0_16px_30px_-12px_rgb(181_47_40/0.6),inset_0_2px_0_rgb(255_255_255/0.45)]`}
+                      className={`animate-float relative grid size-16 place-items-center rounded-2xl bg-gradient-to-br ${grad} text-white shadow-[0_16px_30px_-12px_rgb(245_166_35/0.6),inset_0_2px_0_rgb(255_255_255/0.45)]`}
                       style={{ animationDelay: `${-i * 1.5}s` }}
                     >
                       <Icon className="size-7" strokeWidth={1.8} />
