@@ -2,6 +2,8 @@ import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Footer from './components/Footer'
+import CinemaIntro from './components/CinemaIntro'
+import FilmStripBand from './components/FilmStripBand'
 import About from './sections/About'
 import Services from './sections/Services'
 import FeaturedTalent from './sections/FeaturedTalent'
@@ -19,9 +21,11 @@ export default function App() {
       >
         Skip to content
       </a>
+      <CinemaIntro />
       <Navbar />
       <main id="main">
         <Hero />
+        <FilmStripBand />
         <About />
         <Services />
         <FeaturedTalent />
@@ -31,6 +35,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <div aria-hidden className="film-grain" />
     </MotionConfig>
   )
 }

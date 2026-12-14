@@ -11,7 +11,7 @@ export default function TalentCard({ person, onView }) {
             src={person.image}
             alt={`${person.name}, ${person.category.toLowerCase()} — demo profile`}
             className="h-full w-full"
-            imgClassName="group-hover:scale-[1.07]"
+            imgClassName="[filter:contrast(1.06)_saturate(1.06)_sepia(0.05)] group-hover:scale-[1.07]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/5 to-transparent" />
 

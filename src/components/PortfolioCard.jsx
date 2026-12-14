@@ -24,7 +24,7 @@ export default function PortfolioCard({ item, onOpen }) {
           src={item.image}
           alt={`${item.title} — demo image`}
           className={`${ratio[item.size]} w-full rounded-[1.2rem]`}
-          imgClassName="group-hover:scale-[1.06]"
+          imgClassName="[filter:contrast(1.06)_saturate(1.06)_sepia(0.05)] group-hover:scale-[1.06]"
         />
         <figcaption className="absolute inset-x-[5px] bottom-[5px] flex items-end justify-between rounded-b-[1.2rem] bg-gradient-to-t from-ink/65 to-transparent p-4 pt-12 text-white opacity-100 transition-opacity duration-500 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
           <span>

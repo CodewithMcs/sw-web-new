@@ -1,6 +1,7 @@
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowRight, BadgeCheck, Camera, Clapperboard, Sparkles, Star } from 'lucide-react'
 import SmartImage from './SmartImage'
+import Viewfinder from './Viewfinder'
 import { DotGrid, GradientBlobs, Orb, Ring } from './FloatingElements'
 import { img, site } from '../data/site'
 import { useFinePointer } from '../hooks/useScrollAnimation'
@@ -66,6 +67,10 @@ export default function Hero() {
       className="grain-bg relative isolate overflow-hidden pt-28 pb-16 sm:pt-36 lg:min-h-[100svh] lg:pt-40 lg:pb-24"
     >
       <GradientBlobs className="-z-10 opacity-80" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="spot-beam left-[2%] opacity-70" style={{ '--r': '-18deg' }} />
+        <div className="spot-beam right-[4%] opacity-60" style={{ '--r': '16deg', animationDelay: '-6s' }} />
+      </div>
       <DotGrid className="absolute top-32 left-[46%] -z-10 hidden h-40 w-56 opacity-60 lg:block" />
 
       <div className="container-x grid items-center gap-14 lg:grid-cols-[1.02fr_1fr] lg:gap-8">
@@ -152,9 +157,11 @@ export default function Hero() {
                 src={heroImages.main}
                 alt="Portrait of a confident artist in soft studio light (demo image)"
                 className="h-full w-full"
+                imgClassName="[filter:contrast(1.08)_saturate(1.08)_sepia(0.06)]"
               />
               <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/35 to-transparent" />
-              <div className="absolute bottom-5 left-5 flex items-center gap-2 text-white">
+              <Viewfinder />
+              <div className="absolute bottom-6 left-7 flex items-center gap-2 text-white">
                 <span className="grid size-8 place-items-center rounded-full bg-white/25 backdrop-blur">
                   <Camera className="size-4" />
                 </span>
