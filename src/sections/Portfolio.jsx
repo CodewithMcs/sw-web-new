@@ -69,7 +69,7 @@ export default function Portfolio() {
         </div>
 
         <p className="mt-8 text-center text-xs text-muted">
-          Illustrations shown for demonstration — not specific client projects.
+          Illustrative stock imagery — not representative of specific client projects.
         </p>
       </div>
 
@@ -79,8 +79,8 @@ export default function Portfolio() {
             <AnimatePresence mode="wait">
               <motion.img
                 key={current.image}
-                src={current.image}
-                alt={`${current.title} — illustration`}
+                src={current.image.replace('w=900', 'w=1600')}
+                alt={`${current.title} — demo image`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}

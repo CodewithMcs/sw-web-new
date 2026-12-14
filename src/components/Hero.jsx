@@ -2,15 +2,15 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTran
 import { ArrowRight, BadgeCheck, Camera, Clapperboard, Sparkles, Star } from 'lucide-react'
 import SmartImage from './SmartImage'
 import { DotGrid, GradientBlobs, Orb, Ring } from './FloatingElements'
-import { art, site } from '../data/site'
+import { img, site } from '../data/site'
 import { useFinePointer } from '../hooks/useScrollAnimation'
 
 const ease = [0.22, 1, 0.36, 1]
 
 const heroImages = {
-  main: art('hero-main.svg'),
-  left: art('talent-3.svg'),
-  right: art('talent-2.svg'),
+  main: img('1531746020798-e6953c6e8e04', 900, 1150),
+  left: img('1507003211169-0a1dd7228f2d', 400, 500),
+  right: img('1517841905240-472988babdf9', 400, 500),
 }
 
 const categories = ['Actors', 'Models', 'Performers', 'Influencers', 'Creative Artists']
@@ -150,7 +150,7 @@ export default function Hero() {
               <SmartImage
                 eager
                 src={heroImages.main}
-                alt="Illustrated portrait of an artist in soft studio light"
+                alt="Portrait of a confident artist in soft studio light (demo image)"
                 className="h-full w-full"
               />
               <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink/35 to-transparent" />
@@ -167,7 +167,7 @@ export default function Hero() {
               <div className="animate-float glass rounded-2xl p-2 shadow-float" style={{ animationDelay: '-2s' }}>
                 <SmartImage
                   src={heroImages.left}
-                  alt="Illustrated model portrait (demo profile)"
+                  alt="Demo model profile portrait"
                   className="aspect-[4/4.4] w-full rounded-xl"
                 />
                 <div className="flex items-center justify-between px-1.5 pt-2 pb-1">
@@ -185,7 +185,7 @@ export default function Hero() {
               <div className="animate-float glass rounded-2xl p-2 shadow-float">
                 <SmartImage
                   src={heroImages.right}
-                  alt="Illustrated actor portrait (demo profile)"
+                  alt="Demo actor profile portrait"
                   className="aspect-[4/4.4] w-full rounded-xl"
                 />
                 <div className="flex items-center justify-between px-1.5 pt-2 pb-1">

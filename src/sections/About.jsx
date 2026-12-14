@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import { ArrowRight, Heart, Users } from 'lucide-react'
 import SmartImage from '../components/SmartImage'
 import { DotGrid, Orb, Ring } from '../components/FloatingElements'
-import { art } from '../data/site'
+import { img } from '../data/site'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 
 const pillars = [
@@ -76,8 +76,8 @@ export default function About() {
             className="absolute top-[4%] left-[2%] w-[58%]"
           >
             <SmartImage
-              src={art('about-1.svg')}
-              alt="Illustrated portrait of an artist"
+              src={img('1488426862026-3ee34a7d66df', 600, 760)}
+              alt="Smiling artist during a portrait session (demo image)"
               className="aspect-[4/5] rounded-[2rem] border-[6px] border-white shadow-float"
             />
           </motion.div>
@@ -91,8 +91,8 @@ export default function About() {
             className="absolute right-[2%] bottom-[4%] w-[52%]"
           >
             <SmartImage
-              src={art('stage-tall.svg')}
-              alt="Illustration of a performer in the spotlight on stage"
+              src={img('1492684223066-81342ee5ff30', 600, 760)}
+              alt="Audience enjoying a live entertainment event (demo image)"
               className="aspect-[4/5] rounded-[2rem] border-[6px] border-white shadow-float"
             />
           </motion.div>

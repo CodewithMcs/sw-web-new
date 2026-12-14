@@ -34,6 +34,8 @@ export const navLinks = [
   { id: 'contact', label: 'Contact' },
 ]
 
-// Artwork lives in /public/images. To use real photos, drop files there
-// (e.g. talent-1.jpg) and update the paths in the data files.
-export const art = (name) => `/images/${name}`
+// Demo photography is hot-linked from Unsplash (free licence). Replace with
+// the agency's own approved images by dropping files into /public/images and
+// using paths such as "/images/talent-1.jpg".
+export const img = (id, w = 800, h) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}${h ? `&h=${h}` : ''}&q=75`

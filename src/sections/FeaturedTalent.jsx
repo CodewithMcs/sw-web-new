@@ -70,7 +70,7 @@ export default function FeaturedTalent() {
 
         <p className="mt-16 flex items-center justify-center gap-2 text-center text-xs text-muted lg:mt-24">
           <Info className="size-3.5 shrink-0" />
-          Sample profiles with illustrated artwork, shown for demonstration only.
+          Sample profiles with stock photography, shown for demonstration only.
         </p>
       </div>
 
