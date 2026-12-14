@@ -76,7 +76,7 @@ export default function Footer() {
 
       <div className="container-x flex flex-col items-center justify-between gap-4 border-t border-ink/[0.06] py-6 text-xs text-muted sm:flex-row">
         <p>© {year} {site.name}. All rights reserved.</p>
-        <p className="text-center">Talent profiles and imagery shown are demo content.</p>
+        <p className="text-center">Talent profiles and artwork shown are demo content.</p>
         <a href="#home" className="inline-flex items-center gap-1.5 font-semibold text-ink hover:text-accent">
           Back to top <ArrowUp className="size-3.5" />
         </a>

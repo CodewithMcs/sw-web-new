@@ -7,6 +7,8 @@ export const site = {
   tagline: 'Where Talent Meets Opportunity.',
   instagramUrl: 'https://www.instagram.com/sunshine_cast_celeb/',
   instagramHandle: '@sunshine_cast_celeb',
+  // Where the "Explore Talent" button sends visitors.
+  exploreTalentUrl: 'https://shinewoods.com/',
 
   // PLACEHOLDER: add the official WhatsApp number in international format,
   // digits only (e.g. "919876543210"). While empty, the WhatsApp button
@@ -32,8 +34,6 @@ export const navLinks = [
   { id: 'contact', label: 'Contact' },
 ]
 
-// Demo photography is hot-linked from Unsplash (free licence). Replace with
-// the agency's own approved images by dropping files into /public/images and
-// using paths such as "/images/talent-1.jpg".
-export const img = (id, w = 800, h) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}${h ? `&h=${h}` : ''}&q=75`
+// Artwork lives in /public/images. To use real photos, drop files there
+// (e.g. talent-1.jpg) and update the paths in the data files.
+export const art = (name) => `/images/${name}`

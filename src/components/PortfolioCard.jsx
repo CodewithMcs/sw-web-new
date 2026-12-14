@@ -22,7 +22,7 @@ export default function PortfolioCard({ item, onOpen }) {
       >
         <SmartImage
           src={item.image}
-          alt={`${item.title} — demo image`}
+          alt={`${item.title} — illustration`}
           className={`${ratio[item.size]} w-full rounded-[1.2rem]`}
           imgClassName="group-hover:scale-[1.06]"
         />

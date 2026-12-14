@@ -13,26 +13,24 @@ export default function TalentCard({ person, onView }) {
             className="h-full w-full"
             imgClassName="group-hover:scale-[1.07]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/5 to-transparent" />
-
           <span className="glass absolute top-3 left-3 rounded-full px-3 py-1 text-[0.7rem] font-semibold text-ink shadow-soft">
             {person.category}
           </span>
           <span className="absolute top-3 right-3 rounded-full bg-ink/40 px-2.5 py-1 text-[0.62rem] font-semibold tracking-wide text-white uppercase backdrop-blur">
             Demo
           </span>
+        </div>
 
-          <div className="absolute inset-x-0 bottom-0 p-5 text-white" style={{ transform: 'translateZ(30px)' }}>
-            <h3 className="font-display text-2xl font-medium">{person.name}</h3>
-            <p className="mt-1.5 line-clamp-2 text-sm text-white/80">{person.intro}</p>
-            <button
-              type="button"
-              onClick={() => onView(person)}
-              className="mt-4 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-semibold text-ink transition-all duration-300 hover:bg-lavender hover:text-accent sm:translate-y-2 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:focus-visible:translate-y-0 sm:focus-visible:opacity-100"
-            >
-              View Profile <ArrowUpRight className="size-3.5" />
-            </button>
-          </div>
+        <div className="px-4 pt-4 pb-3" style={{ transform: 'translateZ(30px)' }}>
+          <h3 className="font-display text-[1.35rem] font-medium">{person.name}</h3>
+          <p className="mt-1 line-clamp-2 min-h-[2.5rem] text-sm leading-snug text-muted">{person.intro}</p>
+          <button
+            type="button"
+            onClick={() => onView(person)}
+            className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-full bg-lavender px-4 text-xs font-semibold text-accent transition-all duration-300 hover:bg-accent hover:text-white"
+          >
+            View Profile <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </button>
         </div>
       </article>
     </TiltCard>

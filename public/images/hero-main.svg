@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" preserveAspectRatio="xMidYMid slice"><defs><filter id="grain" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+  <feColorMatrix values="0 0 0 0 0.1  0 0 0 0 0.1  0 0 0 0 0.15  0 0 0 0.09 0"/>
+</filter>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0ecff"/><stop offset="1" stop-color="#e6f1ff"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#c9bcff" stop-opacity=".75"/><stop offset="1" stop-color="#c9bcff" stop-opacity="0"/></radialGradient>
+<radialGradient id="skin" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#dfb59a"/><stop offset=".6" stop-color="#d9a585"/><stop offset="1" stop-color="#b1876d"/></radialGradient>
+<linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9985f7"/><stop offset=".55" stop-color="#8067F5"/><stop offset="1" stop-color="#6350bf"/></linearGradient>
+<linearGradient id="neck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b1876d"/><stop offset=".45" stop-color="#d9a585"/></linearGradient>
+<radialGradient id="floor" cx=".5" cy="1" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<rect width="800" height="1000" fill="url(#bg)"/>
+<circle cx="490.0" cy="380" r="300" fill="url(#sun)"/>
+<circle cx="190.0" cy="190" r="70" fill="#fff" opacity=".55"/>
+<path d="M0 720.0 C240.0 660.0 560.0 780.0 800 700.0 L800 1000 L0 1000Z" fill="url(#floor)" opacity=".6"/>
+<path transform="translate(140 420) scale(1.6)" fill="#fff" opacity="0.9" d="M0 -10 C1.2 -2.5 2.5 -1.2 10 0 C2.5 1.2 1.2 2.5 0 10 C-1.2 2.5 -2.5 1.2 -10 0 C-2.5 -1.2 -1.2 -2.5 0 -10Z"/><path transform="translate(660 170) scale(2.2)" fill="#fff" opacity="0.9" d="M0 -10 C1.2 -2.5 2.5 -1.2 10 0 C2.5 1.2 1.2 2.5 0 10 C-1.2 2.5 -2.5 1.2 -10 0 C-2.5 -1.2 -1.2 -2.5 0 -10Z"/><path transform="translate(690 560) scale(1.2)" fill="#fff" opacity="0.7" d="M0 -10 C1.2 -2.5 2.5 -1.2 10 0 C2.5 1.2 1.2 2.5 0 10 C-1.2 2.5 -2.5 1.2 -10 0 C-2.5 -1.2 -1.2 -2.5 0 -10Z"/>
+<g transform="rotate(-2 400 640)">
+  <g transform="translate(0 48)"><path fill="#20150f" d="M282 405 C262 240 538 240 518 405 C540 470 505 520 540 590 C570 650 520 700 548 740 L252 740 C280 700 230 650 260 590 C295 520 260 470 282 405Z"/></g>
+  <path fill="url(#cloth)" d="M120 1000 C130 770 250 650 400 638 C550 650 670 770 680 1000Z"/>
+  <path fill="#6350bf" opacity=".35" d="M560 700 C620 760 660 860 670 1000 L600 1000 C600 880 590 780 560 700Z"/>
+  <path fill="url(#neck)" d="M362 520 L438 520 L446 650 Q400 690 354 650Z"/>
+  <path fill="url(#neck)" d="M338 632 Q400 790 462 632Z"/>
+  <g transform="translate(0 48)">
+  <ellipse cx="400" cy="400" rx="94" ry="118" fill="url(#skin)"/>
+  <ellipse cx="306" cy="420" rx="14" ry="24" fill="#b1876d"/>
+  <ellipse cx="494" cy="420" rx="14" ry="24" fill="#b1876d"/>
+  <ellipse cx="352" cy="445" rx="22" ry="12" fill="#ff8fab" opacity=".22"/>
+  <ellipse cx="448" cy="445" rx="22" ry="12" fill="#ff8fab" opacity=".22"/>
+  <path d="M352 410 q14 9 28 0 M420 410 q14 9 28 0" stroke="#6c5242" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".55"/>
+  <path d="M385 478 q15 9 30 0" stroke="#775a49" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
+  <path fill="#20150f" d="M300 425 C285 265 515 255 502 405 C470 340 430 322 395 325 C350 330 318 365 300 425Z"/>
+  <circle cx="306" cy="452" r="7" fill="#ffd27a"/><circle cx="494" cy="452" r="7" fill="#ffd27a"/>
+  </g>
+</g><rect width="800" height="1000" filter="url(#grain)"/></svg>

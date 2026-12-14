@@ -63,7 +63,7 @@ export default function InstagramShowcase() {
           ))}
         </motion.ul>
         <p className="mt-14 text-center text-xs text-muted">
-          Static preview with sample imagery — visit Instagram for the latest posts.
+          Static preview with sample artwork — visit Instagram for the latest posts.
         </p>
       </div>
     </section>
