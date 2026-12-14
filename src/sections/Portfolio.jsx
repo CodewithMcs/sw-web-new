@@ -29,9 +29,10 @@ export default function Portfolio() {
   }, [index, step])
 
   return (
-    <section id="portfolio" className="section bg-mist">
+    <section id="portfolio" className="section bg-espresso [background-image:radial-gradient(50%_40%_at_50%_0%,rgb(231_169_79/0.12),transparent_70%),radial-gradient(60%_60%_at_0%_100%,rgb(122_31_24/0.3),transparent_70%)]">
       <div className="container-x">
         <SectionTitle
+          dark
           eyebrow="Portfolio"
           title="Creativity in"
           highlight="Every Frame."
@@ -48,11 +49,11 @@ export default function Portfolio() {
                 aria-selected={filter === c}
                 onClick={() => setFilter(c)}
                 className={`relative min-h-11 rounded-full px-5 text-sm font-medium transition-colors ${
-                  filter === c ? 'text-white' : 'border border-ink/[0.08] bg-white text-ink/70 hover:text-ink'
+                  filter === c ? 'text-espresso' : 'border border-white/15 text-white/70 hover:border-gold/60 hover:text-white'
                 }`}
               >
                 {filter === c && (
-                  <motion.span layoutId="portfolio-filter" className="absolute inset-0 rounded-full bg-ink" />
+                  <motion.span layoutId="portfolio-filter" className="absolute inset-0 rounded-full bg-gold" />
                 )}
                 <span className="relative">{c}</span>
               </button>
@@ -68,7 +69,7 @@ export default function Portfolio() {
           </AnimatePresence>
         </div>
 
-        <p className="mt-8 text-center text-xs text-muted">
+        <p className="mt-8 text-center text-xs text-white/45">
           Illustrative stock imagery — not representative of specific client projects.
         </p>
       </div>

@@ -18,15 +18,17 @@ export default function PortfolioCard({ item, onOpen }) {
         type="button"
         onClick={() => onOpen(item)}
         aria-label={`Open preview: ${item.title}`}
-        className="group relative block w-full overflow-hidden rounded-3xl border-[5px] border-white bg-white text-left shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-float"
+        className="group relative block w-full overflow-hidden rounded-md bg-black text-left ring-1 ring-white/10 transition-all duration-500 hover:-translate-y-1.5 hover:ring-gold/60 hover:shadow-[0_30px_60px_-25px_rgb(231_169_79/0.35)]"
       >
         <SmartImage
           src={item.image}
           alt={`${item.title} — demo image`}
-          className={`${ratio[item.size]} w-full rounded-[1.2rem]`}
-          imgClassName="[filter:contrast(1.06)_saturate(1.06)_sepia(0.05)] group-hover:scale-[1.06]"
+          className={`${ratio[item.size]} w-full bg-black!`}
+          imgClassName="[filter:contrast(1.15)_saturate(0.7)_sepia(0.35)_brightness(0.85)] transition-[filter,transform] duration-700 group-hover:scale-[1.06] group-hover:[filter:contrast(1.08)_saturate(1)_sepia(0.1)_brightness(1)]"
         />
-        <figcaption className="absolute inset-x-[5px] bottom-[5px] flex items-end justify-between rounded-b-[1.2rem] bg-gradient-to-t from-ink/65 to-transparent p-4 pt-12 text-white opacity-100 transition-opacity duration-500 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
+        <span aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,rgb(231_169_79/0.22),rgb(122_31_24/0.28))] mix-blend-multiply transition-opacity duration-700 group-hover:opacity-0" />
+        <span aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_80%_at_50%_45%,transparent_55%,rgb(0_0_0/0.45))]" />
+        <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-ink/65 to-transparent p-4 pt-12 text-white opacity-100 transition-opacity duration-500 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
           <span>
             <span className="block text-[0.68rem] font-semibold tracking-[0.14em] text-white/75 uppercase">
               {item.category}

@@ -4,7 +4,7 @@ import { useReducedMotion } from 'framer-motion'
 const pad = (n) => String(n).padStart(2, '0')
 
 /** Camera viewfinder overlay: REC light, running timecode, frame guides. */
-export default function Viewfinder() {
+export default function Viewfinder({ minimal = false }) {
   const tc = useRef(null)
   const reduce = useReducedMotion()
 
@@ -30,12 +30,16 @@ export default function Viewfinder() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 font-mono text-[0.62rem] tracking-[0.12em] text-white sm:text-[0.68rem]">
       {/* cinematic grade: warm vignette */}
+      {!minimal && (
+        <>
       <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_50%_40%,transparent_55%,rgb(23_14_40/0.45))]" />
       <div className="absolute inset-0 bg-gradient-to-b from-[#ffb36b]/10 via-transparent to-[#8E1F1A]/15 mix-blend-soft-light" />
 
       {/* 2.39:1 frame guides */}
       <div className="absolute inset-x-0 top-[12%] h-px bg-white/30" />
       <div className="absolute inset-x-0 bottom-[22%] h-px bg-white/30" />
+        </>
+      )}
 
       {/* corner brackets */}
       <span className={`${corner} top-4 left-4 border-t-2 border-l-2`} />

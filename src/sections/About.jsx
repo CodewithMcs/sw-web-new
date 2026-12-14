@@ -2,9 +2,15 @@ import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import { ArrowRight, Heart, Users } from 'lucide-react'
 import SmartImage from '../components/SmartImage'
-import { DotGrid, Orb, Ring } from '../components/FloatingElements'
 import { img } from '../data/site'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
+
+// Demo stock photography (Unsplash).
+const collage = [
+  { src: img('1497015289639-54688650d173', 1100, 1300), alt: 'Cinema camera rig on a film set (demo image)', label: 'On Set' },
+  { src: img('1440404653325-ab127d49abc1', 700, 520), alt: 'Vintage film projectors and reels (demo image)', label: 'The Craft' },
+  { src: img('1515634928627-2a4e0dae3ddf', 700, 520), alt: 'Clapperboard slate held up during a shoot (demo image)', label: 'Take One' },
+]
 
 const pillars = [
   { icon: Users, title: 'Artists & Creators', text: 'Actors, models, performers and creative personalities.' },
@@ -15,9 +21,9 @@ export default function About() {
   const ref = useRef(null)
   const { container, item, viewport, reduce } = useScrollAnimation()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
-  const y1 = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [60, -60])
-  const y2 = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-30, 50])
-  const y3 = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [90, -90])
+  const y1 = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [30, -30])
+  const y2 = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [-20, 20])
+  const y3 = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [25, -25])
 
   return (
     <section id="about" ref={ref} className="section overflow-hidden">
@@ -62,57 +68,37 @@ export default function About() {
           </motion.a>
         </motion.div>
 
-        {/* Layered 3D composition */}
-        <div className="relative mx-auto aspect-square w-full max-w-[32rem]" style={{ perspective: 1200 }}>
-          <div className="absolute inset-[8%] rounded-full bg-gradient-to-br from-lavender via-sky to-blush blur-2xl" />
-          <DotGrid className="absolute -top-2 -right-2 h-32 w-32 opacity-70" />
-
-          <motion.div
-            style={{ y: y1 }}
-            initial={{ opacity: 0, rotateY: reduce ? 0 : -18 }}
-            whileInView={{ opacity: 1, rotateY: -8 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute top-[4%] left-[2%] w-[58%]"
-          >
-            <SmartImage
-              src={img('1488426862026-3ee34a7d66df', 600, 760)}
-              alt="Smiling artist during a portrait session (demo image)"
-              className="aspect-[4/5] rounded-[2rem] border-[6px] border-white shadow-float"
-            />
-          </motion.div>
-
-          <motion.div
-            style={{ y: y2 }}
-            initial={{ opacity: 0, rotateY: reduce ? 0 : 18 }}
-            whileInView={{ opacity: 1, rotateY: 8 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 1.1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute right-[2%] bottom-[4%] w-[52%]"
-          >
-            <SmartImage
-              src={img('1492684223066-81342ee5ff30', 600, 760)}
-              alt="Audience enjoying a live entertainment event (demo image)"
-              className="aspect-[4/5] rounded-[2rem] border-[6px] border-white shadow-float"
-            />
-          </motion.div>
-
-          <motion.div style={{ y: y3 }} className="absolute bottom-[14%] left-[6%]">
-            <div className="glass animate-float flex items-center gap-3 rounded-2xl p-3 pr-5 shadow-lift">
-              <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-[#F2C27A] to-[#C9772E] text-white">
-                <Heart className="size-5" />
-              </span>
-              <span>
-                <span className="block text-sm font-semibold">Talent-first</span>
-                <span className="block text-xs text-muted">People before projects</span>
-              </span>
-            </div>
-          </motion.div>
-
-          <Orb hue="lavender" className="animate-float absolute top-[2%] right-[30%] size-12" />
-          <Ring className="animate-spin-slow absolute top-[40%] -right-3 size-16" />
-          <Orb hue="pink" className="animate-float absolute bottom-[2%] left-[40%] size-7" style={{ animationDelay: '-3s' }} />
-        </div>
+        {/* Cinematic collage: one hero frame + two stacked frames */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          className="relative grid h-[26rem] grid-cols-[1.55fr_1fr] grid-rows-2 gap-2 sm:h-[32rem] lg:h-[36rem]"
+        >
+          {collage.map((c, i) => (
+            <figure
+              key={c.src}
+              className={`group relative overflow-hidden rounded-md bg-espresso ${i === 0 ? 'row-span-2' : ''}`}
+            >
+              <motion.div style={{ y: i === 0 ? y1 : i === 1 ? y2 : y3 }} className="absolute -inset-y-10 inset-x-0">
+                <SmartImage
+                  src={c.src}
+                  alt={c.alt}
+                  className="h-full w-full bg-espresso!"
+                  imgClassName="transition-transform duration-[1.2s] ease-out group-hover:scale-105 [filter:contrast(1.1)_saturate(0.95)_sepia(0.22)]"
+                />
+              </motion.div>
+              <div className="absolute inset-0 bg-gradient-to-t from-espresso/70 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-[radial-gradient(80%_70%_at_50%_40%,transparent_50%,rgb(12_8_7/0.45))]" />
+              <figcaption className="absolute bottom-3 left-4 text-[0.65rem] font-semibold tracking-[0.2em] text-white/85 uppercase">
+                {c.label}
+              </figcaption>
+            </figure>
+          ))}
+          <span aria-hidden className="pointer-events-none absolute -top-3 -right-3 h-24 w-24 border-t-2 border-r-2 border-gold/70" />
+          <span aria-hidden className="pointer-events-none absolute -bottom-3 -left-3 h-24 w-24 border-b-2 border-l-2 border-gold/70" />
+        </motion.div>
       </div>
     </section>
   )
