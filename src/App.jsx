@@ -3,6 +3,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Footer from './components/Footer'
 import CinemaIntro from './components/CinemaIntro'
+import FloatingActions from './components/FloatingActions'
 import FilmStripBand from './components/FilmStripBand'
 import About from './sections/About'
 import Services from './sections/Services'
@@ -28,7 +29,7 @@ function Page() {
       </a>
       <CinemaIntro />
       <Navbar />
-      <main id="main">
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <FilmStripBand />
         <About />
@@ -43,6 +44,7 @@ function Page() {
         <Contact />
       </main>
       <Footer />
+      <FloatingActions />
       <div aria-hidden className="film-grain" />
     </MotionConfig>
   )
