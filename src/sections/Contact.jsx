@@ -43,8 +43,8 @@ export default function Contact() {
       <Orb hue="lavender" className="animate-float absolute top-24 right-[8%] hidden size-12 lg:block" />
       <Ring className="animate-spin-slow absolute bottom-24 left-[4%] hidden size-20 lg:block" />
 
-      <div className="container-x relative grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-        <motion.div variants={container} initial="hidden" whileInView="show" viewport={viewport} className="lg:pt-6">
+      <div className="container-x relative grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
+        <motion.div variants={container} initial="hidden" whileInView="show" viewport={viewport} className="min-w-0 lg:pt-6">
           <motion.span variants={item} className="eyebrow">
             <span className="size-2 rounded-full bg-gold shadow-[0_0_10px_2px_rgb(245_166_35/0.6)]" /> {c.eyebrow}
           </motion.span>

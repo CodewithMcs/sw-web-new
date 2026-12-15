@@ -29,7 +29,7 @@ export default function Shinewoods() {
           <span aria-hidden className="absolute right-5 bottom-5 size-8 border-r-2 border-b-2 border-gold/60" />
 
           <div className="grid gap-12 lg:gap-14">
-            <div className="grid items-end gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+            <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16">
               <div>
               <motion.span variants={item} className="eyebrow text-gold!">
                 <span className="size-2 rounded-full bg-gold shadow-[0_0_10px_2px_rgb(245_166_35/0.6)]" /> {s.eyebrow}

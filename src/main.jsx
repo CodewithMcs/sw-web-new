@@ -1,14 +1,15 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App'
-import { langFromPath } from './i18n'
+import { langFromPath, loadDict } from './i18n'
 import './index.css'
 
 const root = document.getElementById('root')
 const lang = langFromPath(window.location.pathname)
+const dict = await loadDict(lang)
 const app = (
   <StrictMode>
-    <App lang={lang} />
+    <App lang={lang} dict={dict} />
   </StrictMode>
 )
 

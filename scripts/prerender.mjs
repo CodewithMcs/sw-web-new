@@ -12,7 +12,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dist = resolve(root, 'dist')
 const ssrDir = resolve(root, 'dist-ssr')
 
-const { render, LANGS, site } = await import(pathToFileURL(resolve(ssrDir, 'entry-server.js')).href)
+const ssr = await import(pathToFileURL(resolve(ssrDir, 'entry-server.js')).href)
+const { render, site, dicts } = ssr
+const LANGS = ssr.LANGS.map((l) => ({ ...l, dict: dicts[l.code] }))
 const template = await readFile(resolve(dist, 'index.html'), 'utf8')
 
 const base = site.url.replace(/\/$/, '')
@@ -20,11 +22,6 @@ const abs = (path) => `${base}${path}`
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-// Extra fonts so Tamil and Hindi headings and text render well.
-const langFonts = {
-  ta: 'https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600&display=swap',
-  hi: 'https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600&display=swap',
-}
 
 function structuredData(lang) {
   const t = lang.dict
@@ -36,7 +33,7 @@ function structuredData(lang) {
         '@type': 'Organization',
         '@id': `${base}/#organization`,
         name: site.name,
-        alternateName: LANGS.map((l) => l.dict.meta.siteName).filter((n) => n !== site.name),
+        alternateName: [...new Set(LANGS.map((l) => l.dict.meta.siteName))].filter((n) => n !== site.name),
         url: `${base}/`,
         logo: abs('/og-image.png'),
         image: abs('/og-image.png'),
@@ -113,8 +110,8 @@ function head(lang) {
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="${esc(site.name)}" />`,
-    `<meta property="og:locale" content="${t.meta.ogLocale}" />`,
-    ...others.map((l) => `<meta property="og:locale:alternate" content="${l.dict.meta.ogLocale}" />`),
+    `<meta property="og:locale" content="${lang.ogLocale}" />`,
+    ...others.map((l) => `<meta property="og:locale:alternate" content="${l.ogLocale}" />`),
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(t.meta.title)}" />`,
     `<meta name="twitter:description" content="${esc(t.meta.description)}" />`,
@@ -124,7 +121,7 @@ function head(lang) {
 }
 
 function page(lang) {
-  const fonts = langFonts[lang.code] ? `<link href="${langFonts[lang.code]}" rel="stylesheet" />` : ''
+  const fonts = lang.font ? `<link href="${lang.font}" rel="stylesheet" />` : ''
   const out = template
     .replace(/<html lang="[^"]*">/, `<html lang="${lang.code}">`)
     .replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, head(lang))

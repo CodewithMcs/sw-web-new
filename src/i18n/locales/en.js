@@ -6,7 +6,6 @@ export default {
     title: 'Sunshine Cast & Celeb | Casting, Talent & Cinema Opportunities in Tamil Nadu, India',
     description:
       'Casting and talent connections for cinema, ads and shoots. Sunshine Cast & Celeb links actors, models, fresh faces and talent seekers across Tamil Nadu, India and the world. Explore talent on Shinewoods.',
-    ogLocale: 'en_IN',
     siteName: 'Sunshine Cast & Celeb',
   },
 
@@ -22,6 +21,8 @@ export default {
     portfolio: 'Portfolio',
     contact: 'Contact',
     connect: "Let's Connect",
+    explore: 'Explore',
+    exploreHint: 'Explore talent on Shinewoods (opens in a new tab)',
     open: 'Open menu',
     close: 'Close menu',
   },
@@ -258,7 +259,7 @@ export default {
       },
       {
         q: 'Which languages is this website available in?',
-        a: 'This website is available in English, Tamil and Hindi. Use the language switch at the top of the page.',
+        a: 'This website is available in 10 languages: English, Tamil, Hindi, Telugu, Malayalam, Kannada, Marathi, Bengali, Spanish and French. Use the language menu at the top of the page.',
       },
     ],
   },

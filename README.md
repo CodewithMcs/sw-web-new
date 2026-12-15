@@ -1,6 +1,6 @@
 # Sunshine Cast & Celeb — Landing Page
 
-A cinematic landing page in English, Tamil and Hindi, built with React, Vite, Tailwind CSS v4 and Framer Motion. It's frontend-only, with no backend.
+A cinematic landing page in 10 languages, built with React, Vite, Tailwind CSS v4 and Framer Motion. It's frontend-only, with no backend.
 
 ## Run locally
 
@@ -15,15 +15,23 @@ npm run preview   # preview the production build
 
 | Language | Address | Text file |
 | --- | --- | --- |
-| English | `/` | `src/i18n/en.js` |
-| Tamil | `/ta/` | `src/i18n/ta.js` |
-| Hindi | `/hi/` | `src/i18n/hi.js` |
+| English | `/` | `src/i18n/locales/en.js` |
+| Tamil | `/ta/` | `src/i18n/locales/ta.js` |
+| Hindi | `/hi/` | `src/i18n/locales/hi.js` |
+| Telugu | `/te/` | `src/i18n/locales/te.js` |
+| Malayalam | `/ml/` | `src/i18n/locales/ml.js` |
+| Kannada | `/kn/` | `src/i18n/locales/kn.js` |
+| Marathi | `/mr/` | `src/i18n/locales/mr.js` |
+| Bengali | `/bn/` | `src/i18n/locales/bn.js` |
+| Spanish | `/es/` | `src/i18n/locales/es.js` |
+| French | `/fr/` | `src/i18n/locales/fr.js` |
 
-- **Editing text:** every visible word is in the three files above, which share the same structure. When you change one, change the other two to match.
+- **Editing text:** every visible word is in the files above, which all share the same structure. When you change one, change the others to match. Anything missing from a translation falls back to English.
+- **Adding a language:** add it to `src/i18n/langs.js` and create `src/i18n/locales/<code>.js`. Each visitor only downloads their own language.
 - **Pre-rendered pages:** `npm run build` builds the app, then `scripts/prerender.mjs` writes one ready-made HTML page per language. Each page has its own title, description, canonical link, hreflang links, social-preview tags and structured data (Organization, WebSite, WebPage and FAQPage). The build also writes `sitemap.xml` and `robots.txt`.
 - **Site address:** `url` in `src/data/site.js` is used for canonical links, hreflang and the sitemap. Update it if you add your own domain.
 - **Google:** add the site in Google Search Console and submit `/sitemap.xml`.
-- **Translations:** the Tamil and Hindi text was written for this site. Have a native speaker review it before launch.
+- **Translations:** the non-English text was written for this site. Have native speakers review it before launch, especially Tamil.
 
 ## Before going live
 

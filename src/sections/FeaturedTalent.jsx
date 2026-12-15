@@ -82,7 +82,7 @@ export default function FeaturedTalent() {
 
       <Modal open={!!selected} onClose={close} label={selected ? `${selected.name} — ${tl.profile}` : tl.profile} className="max-w-3xl">
         {selected && (
-          <div className="grid sm:grid-cols-[0.9fr_1fr]">
+          <div className="grid sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)]">
             <SmartImage src={selected.image} alt={`${selected.name} — ${tl.demoProfile}`} className="aspect-[4/5] sm:aspect-auto sm:h-full" />
             <div className="flex flex-col p-7 sm:p-9">
               <span className="eyebrow self-start">{selected.categoryLabel}</span>

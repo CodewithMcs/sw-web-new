@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Compass, Menu, X } from 'lucide-react'
 import Logo from './Logo'
 import LanguageSwitcher from './LanguageSwitcher'
-import { navIds as ids } from '../data/site'
+import { navIds as ids, site } from '../data/site'
 import { useI18n } from '../i18n'
 import { useActiveSection } from '../hooks/useScrollAnimation'
 
@@ -45,7 +45,7 @@ export default function Navbar() {
               <a
                 href={`#${id}`}
                 aria-current={active === id ? 'true' : undefined}
-                className={`relative rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
+                className={`relative rounded-full px-2 py-2 text-[0.84rem] font-medium whitespace-nowrap transition-colors 2xl:px-3 2xl:text-sm ${
                   active === id ? 'text-ink' : 'text-ink/65 hover:text-ink'
                 }`}
               >
@@ -63,9 +63,16 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <LanguageSwitcher className="hidden md:flex" />
-          <a href="#contact" className="btn-primary hidden min-h-11 px-5 whitespace-nowrap 2xl:inline-flex">
-            {t.nav.connect} <ArrowUpRight className="size-4" />
+          <LanguageSwitcher className="hidden sm:block" />
+          <a
+            href={site.exploreTalentUrl}
+            target="_blank"
+            rel="noopener"
+            title={t.nav.exploreHint}
+            aria-label={t.nav.exploreHint}
+            className="btn-primary group hidden min-h-11 px-5 whitespace-nowrap sm:inline-flex"
+          >
+            <Compass className="size-4 transition-transform duration-500 group-hover:rotate-90" /> {t.nav.explore}
           </a>
           <button
             type="button"
@@ -88,9 +95,9 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="glass mx-auto mt-2 max-w-7xl rounded-2xl p-3 shadow-[0_20px_50px_-20px_rgb(23_25_35/0.25)] xl:hidden"
+            className="glass mx-auto mt-2 max-h-[calc(100svh-6rem)] max-w-7xl overflow-y-auto overscroll-contain rounded-2xl p-3 shadow-[0_20px_50px_-20px_rgb(23_25_35/0.25)] xl:hidden"
           >
-            <LanguageSwitcher className="mb-2 justify-center md:hidden" />
+            <LanguageSwitcher variant="grid" className="mb-3 border-b border-ink/[0.06] pb-3 sm:hidden" />
             <ul className="grid gap-1">
               {ids.map((id, i) => (
                 <motion.li
@@ -112,8 +119,15 @@ export default function Navbar() {
                 </motion.li>
               ))}
             </ul>
-            <a href="#contact" onClick={() => setOpen(false)} className="btn-primary mt-3 w-full">
-              {t.nav.connect} <ArrowUpRight className="size-4" />
+            <a
+              href={site.exploreTalentUrl}
+              target="_blank"
+              rel="noopener"
+              aria-label={t.nav.exploreHint}
+              onClick={() => setOpen(false)}
+              className="btn-primary mt-3 w-full text-center"
+            >
+              <Compass className="size-4 shrink-0" /> {t.nav.explore} · Shinewoods
             </a>
           </motion.div>
         )}

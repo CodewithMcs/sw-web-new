@@ -1,30 +1,31 @@
 import { createContext, useContext } from 'react'
-import en from './en'
-import ta from './ta'
-import hi from './hi'
+import en from './locales/en'
 
-/** Supported languages. `path` is where each version lives on the site. */
-export const LANGS = [
-  { code: 'en', label: 'English', short: 'EN', path: '/', dict: en },
-  { code: 'ta', label: 'தமிழ்', short: 'தமிழ்', path: '/ta/', dict: ta },
-  { code: 'hi', label: 'हिन्दी', short: 'हिन्दी', path: '/hi/', dict: hi },
-]
+export { LANGS, DEFAULT_LANG, getLang, langFromPath } from './langs'
 
-export const DEFAULT_LANG = 'en'
+// Each language is its own small file, downloaded only on that language's page.
+const loaders = import.meta.glob('./locales/*.js')
 
-export const getLang = (code) => LANGS.find((l) => l.code === code) || LANGS[0]
-
-/** "/ta/" or "/ta" → "ta"; anything else → "en". */
-export function langFromPath(pathname = '/') {
-  const first = pathname.split('/').filter(Boolean)[0]
-  return LANGS.some((l) => l.code === first) ? first : DEFAULT_LANG
+/** Fills anything missing in a translation with the English text. */
+function withFallback(base, over) {
+  if (Array.isArray(base) || typeof base !== 'object' || base === null) return over ?? base
+  const out = { ...base }
+  for (const k of Object.keys(over || {})) out[k] = withFallback(base[k], over[k])
+  return out
 }
 
-const I18nContext = createContext({ lang: DEFAULT_LANG, t: en })
+export const completeDict = (dict) => withFallback(en, dict)
 
-export function I18nProvider({ lang, children }) {
-  const value = { lang, t: getLang(lang).dict }
-  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
+export async function loadDict(code) {
+  if (code === 'en') return en
+  const load = loaders[`./locales/${code}.js`]
+  return load ? completeDict((await load()).default) : en
+}
+
+const I18nContext = createContext({ lang: 'en', t: en })
+
+export function I18nProvider({ lang, dict, children }) {
+  return <I18nContext.Provider value={{ lang, t: dict || en }}>{children}</I18nContext.Provider>
 }
 
 export const useI18n = () => useContext(I18nContext)

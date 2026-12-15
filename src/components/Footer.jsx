@@ -12,7 +12,7 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden bg-espresso text-white/85 [background-image:radial-gradient(60%_80%_at_0%_30%,rgb(255_138_61/0.35),transparent_70%),radial-gradient(50%_70%_at_100%_100%,rgb(255_194_75/0.08),transparent_70%)]">
-      <div className="container-x grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1fr] lg:py-20">
+      <div className="container-x grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] lg:py-20">
         <div>
           <Logo dark />
           <p className="mt-5 max-w-xs font-display text-lg text-white/90 italic">{ft.tagline}</p>
@@ -28,7 +28,7 @@ export default function Footer() {
           >
             <FaInstagram className="size-4" /> {site.instagramHandle}
           </a>
-          <LanguageSwitcher dark className="mt-6" />
+          
         </div>
 
         <nav aria-label={ft.label}>
@@ -79,6 +79,9 @@ export default function Footer() {
         </div>
       </div>
 
+      <div className="container-x border-t border-white/10 py-8">
+        <LanguageSwitcher variant="grid" dark className="[&_ul]:grid-cols-2 sm:[&_ul]:grid-cols-5" />
+      </div>
       <div className="container-x flex flex-col items-center justify-between gap-4 border-t border-white/10 py-6 text-xs text-white/50 sm:flex-row">
         <p suppressHydrationWarning>© {year} {site.name}. {ft.rights}</p>
         <p className="text-center">{ft.demo}</p>

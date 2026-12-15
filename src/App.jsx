@@ -48,9 +48,9 @@ function Page() {
   )
 }
 
-export default function App({ lang }) {
+export default function App({ lang, dict }) {
   return (
-    <I18nProvider lang={lang}>
+    <I18nProvider lang={lang} dict={dict}>
       <Page />
     </I18nProvider>
   )
