@@ -228,3 +228,28 @@ html:is(:lang(ta), :lang(hi), :lang(te), :lang(ml), :lang(kn), :lang(mr), :lang(
   from { transform: scale(1.1); }
   to { transform: scale(1); }
 }
+
+/* ---- Scrollbar: slim gold thumb on a dark track ---------------------------
+   Standard properties (Chrome, Edge, Firefox); ::-webkit-scrollbar for Safari. */
+:root {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(245 170 32 / 0.55) #09090d;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #09090d;
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid #09090d;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffc24b, #f5aa20 50%, #c77700);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f5aa20;
+}
+::-webkit-scrollbar-corner {
+  background: #09090d;
+}
