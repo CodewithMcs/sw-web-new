@@ -11,6 +11,7 @@ import WhyChooseUs from './sections/WhyChooseUs'
 import Portfolio from './sections/Portfolio'
 import InstagramShowcase from './sections/InstagramShowcase'
 import Faq from './sections/Faq'
+import Approach from './sections/Approach'
 import Contact from './sections/Contact'
 import { I18nProvider, useI18n } from './i18n'
 
@@ -32,6 +33,7 @@ function Page() {
         <Services />
         <Shinewoods />
         <WhyChooseUs />
+        <Approach />
         <Portfolio />
         <InstagramShowcase />
         <Faq />

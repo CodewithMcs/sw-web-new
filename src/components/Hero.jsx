@@ -48,7 +48,6 @@ export default function Hero() {
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(55%_60%_at_0%_100%,rgb(255_138_61/0.16),transparent_70%)]" />
 
       {/* Letterbox bars + viewfinder HUD over the whole frame */}
-      <div aria-hidden className="absolute inset-x-0 top-0 h-[3vh] bg-black/70" />
       <div aria-hidden className="absolute inset-x-0 bottom-0 h-[3vh] bg-black/70" />
       <div className="absolute inset-x-3 top-24 bottom-[5vh] hidden sm:block lg:inset-x-8">
         <Viewfinder minimal />

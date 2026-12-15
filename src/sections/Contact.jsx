@@ -10,8 +10,8 @@ import { useI18n } from '../i18n'
 const getChannels = (t) => [
   {
     icon: FaWhatsapp,
-    label: site.whatsappNumber ? t.contact.whatsapp : t.contact.message,
-    sub: site.whatsappNumber ? t.contact.whatsappSub : t.contact.messageSub,
+    label: t.contact.whatsapp,
+    sub: t.contact.whatsappSub,
     href: whatsappHref(t.whatsappText),
     tint: 'from-[#5fd58b] to-[#25b364]',
   },

@@ -13,7 +13,6 @@ export default {
     about: 'À propos',
     services: 'Services',
     shinewoods: 'Shinewoods',
-    talent: 'Talents',
     portfolio: 'Portfolio',
     contact: 'Contact',
     connect: 'Prenons contact',
@@ -42,24 +41,11 @@ export default {
     ],
     nowCasting: 'Casting ouvert',
   },
-  reel: {
-    label: 'Pellicule de moments choisis',
-  },
   about: {
     eyebrow: 'À propos de Sunshine',
     h2: ['Relier les talents aux ', 'opportunités.'],
     p1: 'Sunshine Cast & Celeb réunit talent, créativité et opportunités. Nous créons des liens forts entre artistes, équipes de casting, marques et l’industrie du cinéma et du divertissement.',
     p2: 'Tout grand projet commence avec les bonnes personnes. Nous écoutons attentivement, comprenons ce dont un rôle ou une campagne a vraiment besoin, et aidons à faire entrer le bon talent dans le cadre.',
-    pillars: [
-      {
-        title: 'Artistes et créateurs',
-        text: 'Acteurs, mannequins, nouveaux visages, artistes de scène et techniciens.',
-      },
-      {
-        title: 'Chercheurs de talents',
-        text: 'Réalisateurs, équipes de casting, sociétés de production et marques en quête du bon visage.',
-      },
-    ],
     collage: [
       {
         alt: 'Caméra de cinéma sur un plateau de tournage',
@@ -75,6 +61,14 @@ export default {
       },
     ],
     cta: 'En savoir plus',
+    mission: {
+      title: 'Notre mission',
+      text: 'Ouvrir des portes aux artistes à chaque étape de leur parcours, et aider productions et marques à trouver le bon talent rapidement et en toute confiance.',
+    },
+    vision: {
+      title: 'Notre vision',
+      text: 'Un monde où le talent est reconnu pour ce qu’il sait faire, d’où qu’il vienne.',
+    },
   },
   services: {
     eyebrow: 'Nos services',
@@ -86,39 +80,39 @@ export default {
       {
         title: 'Casting et découverte de talents',
         text: 'Les bons visages pour les films, séries web, publicités et shootings.',
-        detail: 'Nous aidons les productions à trouver les visages qui servent l’histoire — des nouveaux talents aux interprètes expérimentés.',
+        detail: 'Nous étudions chaque brief et présélectionnons les artistes dont le physique, les compétences et la disponibilité correspondent au rôle.',
       },
       {
         title: 'Gestion d’artistes',
-        text: 'Accompagner les artistes grâce à une coordination professionnelle et des opportunités de carrière.',
-        detail: 'Une coordination concrète au quotidien, pour que les artistes se concentrent sur leur art pendant que leurs opportunités sont gérées avec soin.',
+        text: 'Une coordination professionnelle qui aide les artistes à développer leur carrière.',
+        detail: 'Des plannings à la communication jusqu’au choix des bons projets, nous accompagnons les artistes pour qu’ils se consacrent à leur art.',
       },
       {
-        title: 'Coordination de célébrités',
-        text: 'Mettre en relation et coordonner les talents pour des projets et apparitions adaptés.',
-        detail: 'Un choix réfléchi de personnalités pour les événements, shootings et apparitions, coordonné de bout en bout.',
+        title: 'Découverte de nouveaux visages',
+        text: 'Un point de départ pour les nouveaux talents sans expérience du secteur.',
+        detail: 'Nous aidons les débutants à construire un profil soigné et à trouver de premières opportunités qui leur conviennent.',
       },
       {
-        title: 'Collaborations avec les marques',
-        text: 'Réunir marques et personnalités créatives autour de partenariats qui ont du sens.',
-        detail: 'Relier les marques à des créateurs et artistes dont la voix correspond vraiment à la campagne.',
+        title: 'Mannequins et artistes de scène',
+        text: 'Mannequins, danseurs, musiciens et artistes de scène pour tous types de projets.',
+        detail: 'Nous mettons en relation productions, événements et campagnes avec des artistes qui apportent présence et énergie.',
       },
       {
-        title: 'Auditions et appels à casting',
-        text: 'Aider les artistes à trouver les auditions et castings qui leur correspondent.',
-        detail: 'Tenir les artistes informés des auditions et appels à casting adaptés à leur profil.',
+        title: 'Casting cinéma et publicité',
+        text: 'Un appui au casting pour longs métrages, courts métrages, publicités et campagnes.',
+        detail: 'Nous coordonnons auditions et essais pour que réalisateurs et marques choisissent leur distribution en toute confiance.',
       },
       {
-        title: 'Réseau cinéma et divertissement',
-        text: 'Créer des liens dans toute l’industrie du cinéma et du divertissement.',
-        detail: 'Ouvrir des portes entre artistes, techniciens, équipes de casting et marques dans toute l’industrie.',
+        title: 'Soutien à la production et à la création',
+        text: 'Une aide pour tout ce qui concerne les artistes sur un tournage, de la préparation au plateau.',
+        detail: 'Nous coordonnons artistes, horaires et besoins sur le plateau pour que la production se déroule sans accroc.',
       },
     ],
   },
   shinewoods: {
     eyebrow: 'À découvrir sur Shinewoods',
-    h2: ['Un seul lieu pour les talents et ', 'ceux qui les cherchent.'],
-    text: 'Shinewoods est une plateforme de découverte de talents et de casting. Découvrez des artistes, mannequins, nouveaux visages et techniciens de talent, explorez les opportunités de casting et construisez votre carrière dans le divertissement.',
+    h2: ['Découvrez des talents. ', 'Créez des opportunités.'],
+    text: 'Shinewoods est la plateforme de découverte de talents de l’écosystème Sunshine. Parcourez les profils d’artistes, découvrez de nouveaux visages et entrez en contact avec les bonnes personnes pour votre prochain projet.',
     cards: [
       {
         kicker: 'Pour les talents',
@@ -141,43 +135,8 @@ export default {
         ],
       },
     ],
-    cta: 'Visiter Shinewoods',
+    cta: 'Voir les talents sur Shinewoods',
     note: 'Ouvre shinewoods.com dans un nouvel onglet.',
-  },
-  talent: {
-    eyebrow: 'Talents à l’affiche',
-    h2: ['Découvrez les ', 'visages du talent.'],
-    text: 'Explorez des personnalités créatives et découvrez des talents dans différentes catégories du divertissement.',
-    filterLabel: 'Filtrer les talents par catégorie',
-    categories: {
-      All: 'Tous',
-      Actor: 'Acteur',
-      Model: 'Mannequin',
-      Performer: 'Artiste de scène',
-      Influencer: 'Influenceur',
-      'Creative Artist': 'Artiste créatif',
-    },
-    intros: [
-      'Une présence expressive à l’écran, passionnée par les drames de personnages.',
-      'Mannequinat éditorial et commercial au style net et classique.',
-      'Artiste de scène mêlant danse, mouvement et énergie en direct.',
-      'Conteur lifestyle qui crée des contenus chaleureux et proches.',
-      'Artiste visuelle explorant la couleur, la mode et l’expression de soi.',
-      'Acteur polyvalent, à l’aise en publicité comme en court métrage.',
-      'Mannequin mode et beauté au style naturel et assuré.',
-      'Musicien et artiste live qui fait vibrer n’importe quelle salle.',
-    ],
-    demo: 'Démo',
-    demoProfile: 'profil de démonstration',
-    view: 'Voir le profil',
-    profile: 'profil',
-    demoNote: 'Profils d’exemple illustrés par des photos de banque d’images, à titre de démonstration uniquement.',
-    modalNote: [
-      'Ceci est un ',
-      'profil de démonstration',
-      ' qui montre à quoi ressembleront les profils d’artistes. Les vrais profils seront ajoutés avec l’accord de chaque artiste.',
-    ],
-    enquire: 'Se renseigner sur ce talent',
   },
   why: {
     eyebrow: 'Pourquoi Sunshine',
@@ -185,20 +144,51 @@ export default {
     text: 'Nous croyons que les belles opportunités naissent des bonnes rencontres, d’une pensée créative et d’une passion pour le talent.',
     items: [
       {
-        title: 'Le talent d’abord',
-        text: 'Les artistes sont au cœur de tout ce que nous faisons : leurs forces, leur confort et leur progression passent en premier.',
+        title: 'Découverte de talents',
+        text: 'Nous regardons au-delà de la bande démo pour trouver les artistes qui correspondent vraiment au rôle.',
       },
       {
-        title: 'Opportunités créatives',
-        text: 'Nous recherchons des projets où le talent peut vraiment briller et où la créativité a de l’espace.',
+        title: 'Réseau dans le secteur',
+        text: 'Des mises en relation entre artistes, équipes de casting, productions et marques.',
       },
       {
-        title: 'Coordination professionnelle',
-        text: 'Une communication claire et une coordination organisée, pour que chaque collaboration se déroule sans accroc.',
+        title: 'Gestion d’artistes professionnelle',
+        text: 'Une coordination organisée et transparente sur laquelle artistes et clients peuvent compter.',
       },
       {
-        title: 'Des liens qui ont du sens',
-        text: 'Des mises en relation réfléchies entre artistes, marques et productions qui vont vraiment ensemble.',
+        title: 'Opportunités pour les nouveaux talents',
+        text: 'De vraies opportunités pour ceux qui débutent, pas seulement pour les noms établis.',
+      },
+      {
+        title: 'Collaboration créative',
+        text: 'Nous travaillons aux côtés des réalisateurs et des marques pour trouver la bonne adéquation créative.',
+      },
+      {
+        title: 'Portée internationale',
+        text: 'Nous relions les talents à des productions et des campagnes au-delà des frontières.',
+      },
+    ],
+  },
+  approach: {
+    eyebrow: 'Notre approche',
+    h2: ['Notre façon de ', 'travailler.'],
+    text: 'Un processus clair et simple, pour que artistes et clients sachent toujours quelle est la prochaine étape.',
+    steps: [
+      {
+        title: 'Comprendre le brief',
+        text: 'Nous commençons par cerner ce dont le rôle, le projet ou la campagne a vraiment besoin.',
+      },
+      {
+        title: 'Trouver le talent',
+        text: 'Nous recherchons dans notre réseau et sur Shinewoods les artistes qui correspondent.',
+      },
+      {
+        title: 'Mettre en relation et coordonner',
+        text: 'Nous organisons présentations, auditions et essais, et tenons chacun informé.',
+      },
+      {
+        title: 'Accompagner jusqu’au bout',
+        text: 'Nous restons impliqués jusqu’au tournage pour une collaboration sans accroc.',
       },
     ],
   },
@@ -248,6 +238,10 @@ export default {
         a: 'Sunshine Cast & Celeb est une marque de casting et de mise en relation de talents. Nous relions les artistes — acteurs, mannequins, nouveaux visages, artistes de scène et techniciens — à ceux qui cherchent des talents : réalisateurs, équipes de casting, sociétés de production et marques.',
       },
       {
+        q: 'Comment m’inscrire en tant qu’artiste ?',
+        a: 'Créez votre profil sur Shinewoods (shinewoods.com) pour que les équipes de casting puissent vous découvrir. Vous pouvez aussi nous envoyer vos informations via le formulaire de contact ou WhatsApp.',
+      },
+      {
         q: 'Comment trouver des castings et des auditions ?',
         a: 'Explorez les opportunités de casting sur Shinewoods (shinewoods.com) et suivez @sunshine_cast_celeb sur Instagram pour les nouveautés. Vous pouvez aussi nous écrire via la section contact.',
       },
@@ -256,12 +250,24 @@ export default {
         a: 'Découvrez des artistes, mannequins, nouveaux visages et techniciens de talent sur Shinewoods, ou présentez-nous votre projet via le formulaire de contact et Instagram pour que nous vous aidions à trouver la bonne personne.',
       },
       {
+        q: 'Proposez-vous la gestion d’artistes ?',
+        a: 'Oui. Nous aidons les artistes grâce à une coordination professionnelle, à la communication avec les clients et à la recherche de projets adaptés à leurs objectifs.',
+      },
+      {
+        q: 'Comment une production ou une marque peut-elle collaborer avec vous ?',
+        a: 'Partagez les détails de votre projet via le formulaire de contact, WhatsApp ou par e-mail. Nous analyserons vos besoins et vous proposerons les bons talents et les prochaines étapes.',
+      },
+      {
         q: 'Travaillez-vous avec des productions d’autres pays ?',
         a: 'Oui. Nous travaillons à l’international et mettons les talents en relation avec des films, séries web, publicités et shootings du monde entier. Les demandes de tous les pays sont les bienvenues.',
       },
       {
         q: 'Les nouveaux visages sans expérience peuvent-ils postuler ?',
         a: 'Oui. Les nouveaux visages sont les bienvenus. Toute grande carrière commence quelque part : partagez votre profil et explorez les opportunités qui vous correspondent.',
+      },
+      {
+        q: 'Comment contacter Sunshine Cast & Celeb ?',
+        a: 'Écrivez-nous sur WhatsApp ou appelez le +91 98417 46751, envoyez un e-mail à fame@shinewoods.com, ou utilisez le formulaire de contact de cette page.',
       },
       {
         q: 'Dans quelles langues ce site est-il disponible ?',
@@ -275,8 +281,6 @@ export default {
     text: 'Un besoin de casting, une idée de collaboration ou une opportunité pour un talent ? Nous serions ravis d’en parler avec vous.',
     whatsapp: 'Discuter sur WhatsApp',
     whatsappSub: 'Réponses rapides pour vos questions de casting',
-    message: 'Écrivez-nous',
-    messageSub: 'WhatsApp bientôt disponible — écrivez-nous en DM sur Instagram',
     email: 'E-mail',
     call: 'Appelez-nous',
     visit: 'Rendez-nous visite',
@@ -299,11 +303,8 @@ export default {
     message: 'Message',
     messagePh: 'Parlez-nous de votre projet, rôle ou idée…',
     optional: '(facultatif)',
-    send: 'Envoyer la demande',
-    sending: 'Envoi…',
-    note: 'Formulaire de démonstration : les données sont vérifiées dans votre navigateur uniquement et ne sont pas envoyées.',
-    thanks: 'Merci !',
-    thanksText: 'Vos informations sont valides. Ce formulaire est une démonstration, votre message n’a donc pas été envoyé — contactez-nous sur Instagram ou WhatsApp pour échanger directement.',
+    note: 'Votre demande s’ouvre dans WhatsApp ou dans votre application e-mail avec tous les détails remplis : il vous suffit d’appuyer sur envoyer.',
+    thanks: 'Presque terminé !',
     again: 'Envoyer une autre demande',
     errors: {
       name: 'Veuillez saisir votre nom complet.',
@@ -315,6 +316,15 @@ export default {
       message: 'Veuillez ajouter un court message.',
       messageShort: 'Le message doit contenir au moins 10 caractères.',
     },
+    sendWhatsapp: 'Envoyer via WhatsApp',
+    sendEmail: 'Envoyer par e-mail',
+    opening: 'Ouverture…',
+    thanksWhatsapp: 'Votre message est prêt dans WhatsApp. Appuyez sur envoyer pour le transmettre à notre équipe.',
+    thanksEmail: 'Votre message est prêt dans votre application e-mail. Appuyez sur envoyer pour le transmettre à notre équipe.',
+    errorTitle: 'Impossible d’ouvrir l’application',
+    errorText: 'Votre navigateur a bloqué la nouvelle fenêtre. Utilisez le bouton ci-dessous pour réessayer, ou contactez-nous directement.',
+    retry: 'Réessayer',
+    subject: 'Nouvelle demande depuis le site',
   },
   footer: {
     tagline: 'Là où le talent rencontre l’opportunité.',
@@ -324,8 +334,11 @@ export default {
     contact: 'Contact',
     label: 'Pied de page',
     rights: 'Tous droits réservés.',
-    demo: 'Les profils de talents et les images présentés sont des contenus de démonstration.',
+    demo: 'Les images présentées sont des photographies d’illustration.',
     top: 'Retour en haut',
+    privacy: 'Politique de confidentialité',
+    terms: 'Conditions générales',
+    legal: 'Mentions légales',
   },
   intro: 'Sunshine Cast & Celeb',
   whatsappText: 'Bonjour Sunshine Cast & Celeb, j’aimerais en savoir plus sur…',

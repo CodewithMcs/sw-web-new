@@ -1,20 +1,27 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Compass, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Compass, Menu, Phone, X } from 'lucide-react'
+import { FaWhatsapp } from 'react-icons/fa6'
 import Logo from './Logo'
 import LanguageSwitcher from './LanguageSwitcher'
-import { navIds as ids, site } from '../data/site'
+import { navIds as ids, site, telHref, whatsappHref } from '../data/site'
 import { useI18n } from '../i18n'
 import { useActiveSection } from '../hooks/useScrollAnimation'
 
+/**
+ * Transparent over the hero; turns into a dark glass bar once the page
+ * scrolls. Below xl the links move into a full-screen menu.
+ */
 export default function Navbar() {
   const { t } = useI18n()
   const active = useActiveSection(ids)
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const toggleRef = useRef(null)
+  const firstLinkRef = useRef(null)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12)
+    const onScroll = () => setScrolled(window.scrollY > 24)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -22,116 +29,142 @@ export default function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
-    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    if (open) firstLinkRef.current?.focus()
+    const onKey = (e) => {
+      if (e.key === 'Escape' && open) {
+        setOpen(false)
+        toggleRef.current?.focus()
+      }
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
+  const solid = scrolled || open
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
-      <nav
-        aria-label={t.nav.label}
-        className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-4 py-2.5 transition-all duration-500 sm:px-5 ${
-          scrolled || open
-            ? 'border-gold/30 bg-surface/90 shadow-[0_10px_40px_-14px_rgb(13_14_25/0.2)] backdrop-blur-xl'
-            : 'border-transparent bg-surface/60 backdrop-blur-md'
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
+          solid
+            ? 'border-b border-white/[0.08] bg-stage/80 backdrop-blur-xl'
+            : 'border-b border-transparent bg-gradient-to-b from-black/60 to-transparent'
         }`}
       >
-        <Logo />
+        <nav aria-label={t.nav.label} className="container-x flex h-[4.5rem] items-center justify-between gap-4 sm:h-20">
+          <Logo />
 
-        <ul className="hidden items-center gap-0.5 xl:flex">
-          {ids.map((id) => (
-            <li key={id}>
-              <a
-                href={`#${id}`}
-                aria-current={active === id ? 'true' : undefined}
-                className={`relative rounded-full px-2 py-2 text-[0.84rem] font-medium whitespace-nowrap transition-colors 2xl:px-3 2xl:text-sm ${
-                  active === id ? 'text-ink' : 'text-ink/65 hover:text-ink'
-                }`}
-              >
-                {active === id && (
-                  <motion.span
-                    layoutId="nav-pill"
-                    className="absolute -bottom-1 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-gold shadow-[0_0_8px_2px_rgb(245_166_35/0.7)]"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                  />
-                )}
-                {t.nav[id]}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex items-center gap-2">
-          <LanguageSwitcher className="hidden sm:block" />
-          <a
-            href={site.exploreTalentUrl}
-            target="_blank"
-            rel="noopener"
-            title={t.nav.exploreHint}
-            aria-label={t.nav.exploreHint}
-            className="btn-primary group hidden min-h-11 px-5 whitespace-nowrap sm:inline-flex"
-          >
-            <Compass className="size-4 transition-transform duration-500 group-hover:rotate-90" /> {t.nav.explore}
-          </a>
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? t.nav.close : t.nav.open}
-            className="grid size-11 place-items-center rounded-xl border border-ink/10 bg-surface text-ink xl:hidden"
-          >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
-        </div>
-      </nav>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-menu"
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -12, scale: 0.98 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="glass mx-auto mt-2 max-h-[calc(100svh-6rem)] max-w-7xl overflow-y-auto overscroll-contain rounded-2xl p-3 shadow-[0_20px_50px_-20px_rgb(23_25_35/0.25)] xl:hidden"
-          >
-            <LanguageSwitcher variant="grid" className="mb-3 border-b border-ink/[0.06] pb-3 sm:hidden" />
-            <ul className="grid gap-1">
-              {ids.map((id, i) => (
-                <motion.li
-                  key={id}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.04 * i }}
+          <ul className="hidden items-center gap-1 xl:flex">
+            {ids.map((id) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  aria-current={active === id ? 'true' : undefined}
+                  className={`relative px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
+                    active === id ? 'text-white' : 'text-white/65 hover:text-white'
+                  }`}
                 >
-                  <a
-                    href={`#${id}`}
-                    onClick={() => setOpen(false)}
-                    className={`flex min-h-12 items-center justify-between rounded-xl px-4 text-base font-medium ${
-                      active === id ? 'bg-lavender text-accent' : 'text-ink hover:bg-mist'
-                    }`}
-                  >
-                    {t.nav[id]}
-                    <ArrowUpRight className="size-4 opacity-40" />
-                  </a>
-                </motion.li>
-              ))}
-            </ul>
+                  {t.nav[id]}
+                  {active === id && (
+                    <motion.span
+                      layoutId="nav-line"
+                      className="absolute inset-x-3 -bottom-0.5 h-px bg-gold shadow-[0_0_8px_1px_rgb(245_170_32/0.7)]"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher className="hidden sm:block" />
             <a
               href={site.exploreTalentUrl}
               target="_blank"
               rel="noopener"
+              title={t.nav.exploreHint}
               aria-label={t.nav.exploreHint}
-              onClick={() => setOpen(false)}
-              className="btn-primary mt-3 w-full text-center"
+              className="btn-primary group hidden min-h-11 px-5 whitespace-nowrap sm:inline-flex"
             >
-              <Compass className="size-4 shrink-0" /> {t.nav.explore} · Shinewoods
+              <Compass className="size-4 transition-transform duration-500 group-hover:rotate-90" /> {t.nav.explore}
             </a>
+            <button
+              ref={toggleRef}
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? t.nav.close : t.nav.open}
+              className="grid size-11 place-items-center rounded-full border border-white/15 bg-white/[0.04] text-white transition hover:border-gold/60 xl:hidden"
+            >
+              {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      {/* Outside the header: its backdrop-filter would otherwise trap this fixed panel. */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-x-0 top-[4.5rem] bottom-0 z-[45] overflow-y-auto overscroll-contain bg-stage/[0.98] backdrop-blur-xl sm:top-20 xl:hidden"
+          >
+            <div className="container-x flex min-h-full flex-col py-6">
+              <ul className="grid">
+                {ids.map((id, i) => (
+                  <motion.li
+                    key={id}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.03 * i, duration: 0.3 }}
+                    className="border-b border-white/[0.07]"
+                  >
+                    <a
+                      ref={i === 0 ? firstLinkRef : undefined}
+                      href={`#${id}`}
+                      onClick={() => setOpen(false)}
+                      aria-current={active === id ? 'true' : undefined}
+                      className={`flex min-h-16 items-center justify-between gap-4 font-display text-[2rem] leading-none tracking-wide ${
+                        active === id ? 'text-gold' : 'text-white hover:text-gold'
+                      }`}
+                    >
+                      {t.nav[id]}
+                      <ArrowUpRight aria-hidden className="size-5 opacity-50" />
+                    </a>
+                  </motion.li>
+                ))}
+              </ul>
+
+              <a
+                href={site.exploreTalentUrl}
+                target="_blank"
+                rel="noopener"
+                aria-label={t.nav.exploreHint}
+                onClick={() => setOpen(false)}
+                className="btn-primary mt-8 min-h-14 w-full text-center"
+              >
+                <Compass className="size-4 shrink-0" /> {t.hero.explore}
+              </a>
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                <a href={whatsappHref(t.whatsappText)} target="_blank" rel="noopener noreferrer" className="btn-ghost min-h-12 px-4">
+                  <FaWhatsapp aria-hidden className="size-4 shrink-0" /> WhatsApp
+                </a>
+                <a href={telHref} className="btn-ghost min-h-12 px-4">
+                  <Phone aria-hidden className="size-4 shrink-0" /> {t.contact.call}
+                </a>
+              </div>
+
+              <LanguageSwitcher variant="grid" dark className="mt-8 border-t border-white/[0.07] pt-6 sm:hidden" />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   )
 }

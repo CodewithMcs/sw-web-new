@@ -2,21 +2,21 @@
 
 @theme {
   /* Midnight cinema palette: deep theatre black, golden-hour amber */
-  --color-stage: #07070c; /* page background */
-  --color-surface: #11121b; /* cards, panels */
-  --color-night: #07070c; /* text on gold */
-  --color-ink: #f3ede3; /* main text: warm ivory */
-  --color-muted: #aaa5b5;
-  --color-accent: #ffb547; /* text-safe amber on dark */
+  --color-stage: #09090d; /* page background */
+  --color-surface: #14141c; /* cards, panels */
+  --color-night: #09090d; /* text on gold */
+  --color-ink: #ffffff; /* main text: warm ivory */
+  --color-muted: #a6a3a0;
+  --color-accent: #f5aa20; /* text-safe amber on dark */
   --color-accent-dark: #ffd28a;
-  --color-gold: #f5a623;
+  --color-gold: #f5aa20;
   --color-gold-deep: #c77700;
   --color-sunset: #ff8a3d;
-  --color-espresso: #07070c;
+  --color-espresso: #09090d;
   --color-lavender: #2a1f0d; /* amber-tinted dark chip */
   --color-sky: #151826;
   --color-blush: #26170f;
-  --color-mist: #0c0d15;
+  --color-mist: #0e0e14;
 
   --font-display: 'Bebas Neue', 'Noto Serif Tamil', 'Noto Serif Devanagari', 'Noto Serif Telugu', 'Noto Serif Malayalam', 'Noto Serif Kannada', 'Noto Serif Bengali', Impact, 'Arial Narrow', sans-serif;
   --font-serif: 'Cormorant Garamond', 'Noto Serif Tamil', 'Noto Serif Devanagari', 'Noto Serif Telugu', 'Noto Serif Malayalam', 'Noto Serif Kannada', 'Noto Serif Bengali', Georgia, serif;
@@ -69,7 +69,7 @@
     @apply border border-white/10 bg-surface/70 backdrop-blur-xl;
   }
 @utility card {
-    @apply rounded-3xl border border-white/[0.07] bg-gradient-to-b from-surface to-[#0b0c13] shadow-soft;
+    @apply rounded-3xl border border-white/[0.07] bg-gradient-to-b from-surface to-[#0e0e14] shadow-soft;
   }
 @utility text-gradient {
     background: linear-gradient(100deg, #ffc24b 0%, #f5a623 45%, #ff8a3d 100%);

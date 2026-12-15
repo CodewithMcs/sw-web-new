@@ -17,7 +17,7 @@ export function useScrollAnimation({ y = 28, delay = 0, stagger = 0.08 } = {}) {
     show: { opacity: 1, y: 0, transition: { duration: reduce ? 0.2 : 0.8, ease } },
   }
 
-  const viewport = { once: true, amount: 0.2 }
+  const viewport = { once: true, amount: 0.08, margin: '0px 0px -8% 0px' }
 
   return { container, item, viewport, reduce }
 }
@@ -44,17 +44,4 @@ export function useActiveSection(ids) {
   }, [ids])
 
   return active
-}
-
-/** True on devices with a fine pointer (mouse/trackpad) — used to skip tilt on touch. */
-export function useFinePointer() {
-  const [fine, setFine] = useState(false)
-  useEffect(() => {
-    const mq = window.matchMedia('(hover: hover) and (pointer: fine)')
-    const update = () => setFine(mq.matches)
-    update()
-    mq.addEventListener('change', update)
-    return () => mq.removeEventListener('change', update)
-  }, [])
-  return fine
 }

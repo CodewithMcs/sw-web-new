@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 
-export default function SectionTitle({ eyebrow, title, highlight, text, align = 'center', className = '', dark = false }) {
+export default function SectionTitle({ id, eyebrow, title, highlight, text, align = 'center', className = '', dark = false }) {
   const { container, item, viewport } = useScrollAnimation()
   const centered = align === 'center'
 
@@ -20,6 +20,7 @@ export default function SectionTitle({ eyebrow, title, highlight, text, align = 
         </motion.span>
       )}
       <motion.h2
+        id={id}
         variants={item}
         className={`mt-5 font-display text-[2.7rem] leading-[1] tracking-wide text-balance sm:text-6xl lg:text-[4.6rem] ${dark ? 'text-white' : ''}`}
       >

@@ -1,84 +1,50 @@
 import { motion } from 'framer-motion'
-import { Gem, Lightbulb, Link2, ShieldCheck } from 'lucide-react'
+import { Globe, Handshake, Network, Palette, Search, Sprout } from 'lucide-react'
 import SectionTitle from '../components/SectionTitle'
-import TiltCard from '../components/TiltCard'
-import { GradientBlobs } from '../components/FloatingElements'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import { useI18n } from '../i18n'
 
-const features = [
-  {
-    icon: Gem,
-    grad: 'from-[#FFC24B] to-[#F5A623]',
-    bg: 'bg-lavender',
-  },
-  {
-    icon: Lightbulb,
-    grad: 'from-[#FFE3A3] to-[#FF8A3D]',
-    bg: 'bg-blush',
-  },
-  {
-    icon: ShieldCheck,
-    grad: 'from-[#2B2D4A] to-[#0D0E19]',
-    bg: 'bg-sky',
-  },
-  {
-    icon: Link2,
-    grad: 'from-[#FFC24B] to-[#F5A623]',
-    bg: 'bg-lavender',
-  },
-]
+// Order matches why.items in the locale files.
+const icons = [Search, Network, Handshake, Sprout, Palette, Globe]
 
 export default function WhyChooseUs() {
   const { t } = useI18n()
   const w = t.why
-  const { container, item, viewport } = useScrollAnimation({ stagger: 0.12 })
+  const { container, item, viewport } = useScrollAnimation({ stagger: 0.08 })
 
   return (
-    <section className="section overflow-hidden" aria-labelledby="why-title">
-      <GradientBlobs className="opacity-50" />
+    <section id="why" className="section overflow-hidden" aria-labelledby="why-title">
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_40%_at_50%_0%,rgb(245_170_32/0.08),transparent_70%)]" />
       <div className="container-x relative">
-        <div id="why-title">
-          <SectionTitle
-            eyebrow={w.eyebrow}
-            title={w.h2[0]}
-            highlight={w.h2[1]}
-            text={w.text}
-          />
-        </div>
+        <SectionTitle id="why-title" eyebrow={w.eyebrow} title={w.h2[0]} highlight={w.h2[1]} text={w.text} />
 
-        <motion.div
+        <motion.ul
           variants={container}
           initial="hidden"
           whileInView="show"
           viewport={viewport}
-          className="mt-14 grid gap-5 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4"
+          className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:mt-20 lg:grid-cols-3"
         >
-          {features.map(({ icon: Icon, grad, bg }, i) => {
-            const { title, text } = w.items[i]
+          {w.items.map(({ title, text }, i) => {
+            const Icon = icons[i]
             return (
-            <motion.div key={i} variants={item} className={i % 2 ? 'lg:mt-12' : ''}>
-              <TiltCard max={8} className="h-full">
-                <div className="glass group relative h-full rounded-3xl p-7 shadow-soft transition-shadow duration-500 hover:shadow-lift">
-                  {/* Floating 3D icon stack */}
-                  <div className="relative mb-10 h-20 w-24" style={{ transform: 'translateZ(50px)' }}>
-                    <div className={`absolute top-3 left-5 size-16 rotate-12 rounded-2xl ${bg} transition-transform duration-500 group-hover:rotate-[20deg]`} />
-                    <div
-                      className={`animate-float relative grid size-16 place-items-center rounded-2xl bg-gradient-to-br ${grad} text-white shadow-[0_16px_30px_-12px_rgb(245_166_35/0.6),inset_0_2px_0_rgb(255_255_255/0.45)]`}
-                      style={{ animationDelay: `${-i * 1.5}s` }}
-                    >
-                      <Icon className="size-7" strokeWidth={1.8} />
-                    </div>
-                    <span className="absolute -top-1 left-14 size-3 rounded-full bg-[#ffc36b] shadow-sm" />
-                  </div>
-                  <h3 className="font-display text-2xl tracking-wide">{title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">{text}</p>
+              <motion.li
+                key={title}
+                variants={item}
+                className="group relative bg-stage p-7 transition-colors duration-500 hover:bg-surface sm:p-9"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="grid size-12 place-items-center rounded-xl border border-gold/30 bg-gold/10 text-gold transition-colors duration-500 group-hover:bg-gold group-hover:text-night">
+                    <Icon aria-hidden className="size-5" strokeWidth={1.8} />
+                  </span>
+                  <span aria-hidden className="font-display text-3xl text-white/10">0{i + 1}</span>
                 </div>
-              </TiltCard>
-            </motion.div>
+                <h3 className="mt-7 font-display text-[1.65rem] leading-none tracking-wide">{title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted sm:text-[0.95rem]">{text}</p>
+              </motion.li>
             )
           })}
-        </motion.div>
+        </motion.ul>
       </div>
     </section>
   )

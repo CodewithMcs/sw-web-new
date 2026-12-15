@@ -1,4 +1,4 @@
-# Sunshine Cast & Celeb — Landing Page
+# Sunshine Cast & Celeb — Website
 
 A cinematic landing page in 10 languages, built with React, Vite, Tailwind CSS v4 and Framer Motion. It's frontend-only, with no backend.
 
@@ -38,8 +38,11 @@ npm run preview   # preview the production build
 - **Shinewoods:** the hero button and the Shinewoods section open https://shinewoods.com/ in a new tab. Change `exploreTalentUrl` in `src/data/site.js` to point it somewhere else.
 
 - **Contact details:** phone, WhatsApp, email and address are in `src/data/site.js`. They match the details listed on shinewoods.com.
-- **Talent and portfolio:** the profiles in `src/data/talent.js` and the images in `src/data/portfolio.js` are demo content using Unsplash stock photos. Replace them with approved artists and the agency's own photos by putting files in `public/images/` and pointing to paths like `/images/talent-1.jpg`.
-- **Contact form:** the form only checks the fields in the browser. It doesn't send anything.
+- **Photos:** every image is demo stock photography from Unsplash and is used only once on the page. They are set in `src/data/services.js`, `src/data/portfolio.js` and the section files under `src/sections/`. Replace them with the agency's own photos by putting files in `public/images/` and pointing to paths like `/images/portfolio-1.jpg`.
+- **Contact form:** the site has no server, so the form delivers inquiries through the verified business channels in `src/data/site.js`. After the fields pass validation, **Send via WhatsApp** opens WhatsApp to `whatsappNumber` and **Send via Email** opens the visitor's email app addressed to `email`. In both cases every detail is filled in, and the visitor presses send there. The form also has a hidden spam-trap field and blocks repeat submits. If the browser blocks the WhatsApp window, the form shows an error with a retry button.
+  - **To receive inquiries directly by email instead:** add a Vercel serverless function (for example `api/contact.js`) that sends mail through a provider such as Resend, Postmark or SendGrid. Store the provider's API key as a Vercel environment variable. Then change `onSubmit` in `src/components/ContactForm.jsx` to `POST` the form values to `/api/contact`. Nothing like this is set up yet; it needs an email-provider account and API key.
+- **Privacy Policy and Terms:** `/privacy/` and `/terms/` are generated from `src/data/legal.js`. They are in English only and describe how the site works today. Have them reviewed by a legal adviser, and update them if you add analytics, cookies or a server-side form.
+- **Testimonials:** the site has no client quotes. The "How We Work" section explains the process instead. Add real testimonials only with the clients' permission.
 
 ## Deploy on Vercel
 

@@ -1,4 +1,4 @@
-import { ArrowUp, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa6'
 import Logo from './Logo'
 import LanguageSwitcher from './LanguageSwitcher'
@@ -11,7 +11,7 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative overflow-hidden bg-espresso text-white/85 [background-image:radial-gradient(60%_80%_at_0%_30%,rgb(255_138_61/0.35),transparent_70%),radial-gradient(50%_70%_at_100%_100%,rgb(255_194_75/0.08),transparent_70%)]">
+    <footer className="relative overflow-hidden border-t border-gold/15 bg-[#060609] text-white/85 [background-image:radial-gradient(50%_70%_at_0%_20%,rgb(245_170_32/0.12),transparent_70%)]">
       <div className="container-x grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] lg:py-20">
         <div>
           <Logo dark />
@@ -33,7 +33,7 @@ export default function Footer() {
 
         <nav aria-label={ft.label}>
           <h3 className="text-xs font-bold tracking-[0.26em] text-gold uppercase">{ft.explore}</h3>
-                    <ul className="mt-5 grid gap-2.5">
+          <ul className="mt-5 grid gap-2.5">
             {navIds.map((id) => (
               <li key={id}>
                 <a href={`#${id}`} className="text-sm text-white/65 transition hover:text-gold">
@@ -41,12 +41,17 @@ export default function Footer() {
                 </a>
               </li>
             ))}
+            <li>
+              <a href={site.exploreTalentUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold hover:text-white">
+                shinewoods.com <ArrowUpRight aria-hidden className="size-3.5" />
+              </a>
+            </li>
           </ul>
         </nav>
 
         <div>
           <h3 className="text-xs font-bold tracking-[0.26em] text-gold uppercase">{ft.services}</h3>
-                    <ul className="mt-5 grid gap-2.5">
+          <ul className="mt-5 grid gap-2.5">
             {t.services.items.map((s) => (
               <li key={s.title}>
                 <a href="#services" className="text-sm text-white/65 transition hover:text-gold">
@@ -59,7 +64,7 @@ export default function Footer() {
 
         <div>
           <h3 className="text-xs font-bold tracking-[0.26em] text-gold uppercase">{ft.contact}</h3>
-                    <ul className="mt-5 grid gap-3 text-sm">
+          <ul className="mt-5 grid gap-3 text-sm">
             <li>
               <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-white/65 hover:text-gold">
                 <FaInstagram className="size-4" /> Instagram
@@ -95,7 +100,11 @@ export default function Footer() {
       </div>
       <div className="container-x flex flex-col items-center justify-between gap-4 border-t border-white/10 py-6 text-xs text-white/50 sm:flex-row">
         <p suppressHydrationWarning>© {year} {site.name}. {ft.rights}</p>
-        <p className="text-center">{ft.demo}</p>
+        <nav aria-label={ft.legal} className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+          <a href="/privacy/" hrefLang="en" className="hover:text-gold">{ft.privacy}</a>
+          <a href="/terms/" hrefLang="en" className="hover:text-gold">{ft.terms}</a>
+          <span className="text-white/35">{ft.demo}</span>
+        </nav>
         <a href="#home" className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-gold">
           {ft.top} <ArrowUp className="size-3.5" />
         </a>

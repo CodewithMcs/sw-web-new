@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
-import { ArrowRight, Heart, Users } from 'lucide-react'
+import { ArrowRight, Eye, Target } from 'lucide-react'
 import SmartImage from '../components/SmartImage'
 import { img } from '../data/site'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
@@ -12,13 +12,13 @@ const collageImages = [
   img('1440404653325-ab127d49abc1', 700, 520),
   img('1515634928627-2a4e0dae3ddf', 700, 520),
 ]
-const pillarIcons = [Users, Heart]
+const pillarIcons = [Target, Eye]
 
 export default function About() {
   const { t } = useI18n()
   const a = t.about
   const collage = collageImages.map((src, i) => ({ src, alt: `${a.collage[i].alt} (${t.demoImage})`, label: a.collage[i].label }))
-  const pillars = a.pillars.map((p, i) => ({ ...p, icon: pillarIcons[i] }))
+  const pillars = [a.mission, a.vision].map((p, i) => ({ ...p, icon: pillarIcons[i] }))
   const ref = useRef(null)
   const { container, item, viewport, reduce } = useScrollAnimation()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
@@ -50,14 +50,12 @@ export default function About() {
 
           <motion.div variants={item} className="mt-9 grid gap-4 sm:grid-cols-2">
             {pillars.map(({ icon: Icon, title, text }) => (
-              <div key={title} className="card flex gap-4 p-5">
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-lavender text-accent">
-                  <Icon className="size-5" />
+              <div key={title} className="card p-6">
+                <span className="grid size-11 place-items-center rounded-xl border border-gold/30 bg-gold/10 text-gold">
+                  <Icon aria-hidden className="size-5" />
                 </span>
-                <div>
-                  <h3 className="text-sm font-semibold">{title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{text}</p>
-                </div>
+                <h3 className="mt-5 font-display text-2xl tracking-wide">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
               </div>
             ))}
           </motion.div>

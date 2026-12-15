@@ -13,7 +13,7 @@ const dist = resolve(root, 'dist')
 const ssrDir = resolve(root, 'dist-ssr')
 
 const ssr = await import(pathToFileURL(resolve(ssrDir, 'entry-server.js')).href)
-const { render, site, dicts } = ssr
+const { render, renderLegal, legal, site, dicts } = ssr
 const LANGS = ssr.LANGS.map((l) => ({ ...l, dict: dicts[l.code] }))
 const template = await readFile(resolve(dist, 'index.html'), 'utf8')
 
@@ -152,6 +152,29 @@ for (const lang of LANGS) {
   console.log(`prerendered ${lang.code} → ${file.replace(root + '/', '')}`)
 }
 
+// Privacy Policy and Terms: static English pages without the app script.
+for (const kind of ['privacy', 'terms']) {
+  const doc = legal[kind]
+  const url = abs(doc.path)
+  const html = template
+    .replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, [
+      `<title>${esc(`${doc.title} | ${site.name}`)}</title>`,
+      `<meta name="description" content="${esc(doc.description)}" />`,
+      `<link rel="canonical" href="${url}" />`,
+      `<meta property="og:title" content="${esc(`${doc.title} | ${site.name}`)}" />`,
+      `<meta property="og:url" content="${url}" />`,
+    ].join('\n    '))
+    .replace('<!--fonts-->', '')
+    .replace(/<script type="module"[^>]*><\/script>\s*/g, '')
+    .replace(/<link rel="modulepreload"[^>]*>\s*/g, '')
+    .replace(/<noscript>[\s\S]*?<\/noscript>\s*/, '')
+    .replace('<!--app-->', renderLegal(kind))
+  const file = resolve(dist, `.${doc.path}index.html`)
+  await mkdir(dirname(file), { recursive: true })
+  await writeFile(file, html)
+  console.log(`prerendered ${kind} → ${file.replace(root + '/', '')}`)
+}
+
 // Sitemap with hreflang alternates for every language version.
 const today = new Date().toISOString().slice(0, 10)
 const alternates = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${abs(l.path)}" />`)
@@ -168,6 +191,9 @@ ${LANGS.map(
 ${alternates}
   </url>`,
 ).join('\n')}
+${['privacy', 'terms']
+  .map((k) => `  <url>\n    <loc>${abs(legal[k].path)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>yearly</changefreq>\n    <priority>0.3</priority>\n  </url>`)
+  .join('\n')}
 </urlset>
 `
 await writeFile(resolve(dist, 'sitemap.xml'), sitemap)
