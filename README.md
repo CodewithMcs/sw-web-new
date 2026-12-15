@@ -37,7 +37,7 @@ npm run preview   # preview the production build
 
 - **Shinewoods:** the hero button and the Shinewoods section open https://shinewoods.com/ in a new tab. Change `exploreTalentUrl` in `src/data/site.js` to point it somewhere else.
 
-- **Contact details:** set `whatsappNumber` and `email` in `src/data/site.js`. Until a WhatsApp number is set, the WhatsApp button links to Instagram instead.
+- **Contact details:** phone, WhatsApp, email and address are in `src/data/site.js`. They match the details listed on shinewoods.com.
 - **Talent and portfolio:** the profiles in `src/data/talent.js` and the images in `src/data/portfolio.js` are demo content using Unsplash stock photos. Replace them with approved artists and the agency's own photos by putting files in `public/images/` and pointing to paths like `/images/talent-1.jpg`.
 - **Contact form:** the form only checks the fields in the browser. It doesn't send anything.
 

@@ -13,13 +13,19 @@ export const site = {
   // Where the "Explore Talent" button sends visitors.
   exploreTalentUrl: 'https://shinewoods.com/',
 
-  // PLACEHOLDER: add the official WhatsApp number in international format,
-  // digits only (e.g. "919876543210"). While empty, the WhatsApp button
-  // points visitors to Instagram instead.
-  whatsappNumber: '',
-
-  // PLACEHOLDER: replace with the official email address.
-  email: 'hello@example.com',
+  // Contact details — the same as listed on shinewoods.com.
+  phone: '+91 98417 46751',
+  // WhatsApp uses the same mobile number: international format, digits only.
+  // If this is ever emptied, the WhatsApp button points to Instagram instead.
+  whatsappNumber: '919841746751',
+  email: 'fame@shinewoods.com',
+  address: {
+    street: 'G1 & G2 AlphaCrystal, 5/2 AndavarNagar 3rd Street, Kodambakkam',
+    city: 'Chennai',
+    postalCode: '600024',
+    region: 'Tamil Nadu',
+    country: 'IN',
+  },
 }
 
 export const whatsappHref = (text = 'Hi Sunshine Cast & Celeb, I would like to know more about…') =>
@@ -35,3 +41,7 @@ export const navIds = ['home', 'about', 'services', 'shinewoods', 'talent', 'por
 // using paths such as "/images/talent-1.jpg".
 export const img = (id, w = 800, h) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}${h ? `&h=${h}` : ''}&q=75`
+
+export const telHref = `tel:${site.phone.replace(/[^+\d]/g, '')}`
+export const addressText = `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`
+export const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressText)}`

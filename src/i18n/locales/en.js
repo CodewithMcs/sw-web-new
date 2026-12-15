@@ -273,6 +273,8 @@ export default {
     message: 'Message us',
     messageSub: 'WhatsApp details coming soon — DM us on Instagram',
     email: 'Email',
+    call: 'Call us',
+    visit: 'Visit us',
   },
 
   form: {

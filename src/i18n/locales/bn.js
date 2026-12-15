@@ -271,6 +271,8 @@ export default {
     message: 'আমাদের বার্তা পাঠান',
     messageSub: 'WhatsApp তথ্য শীঘ্রই — Instagram-এ DM করুন',
     email: 'ইমেল',
+    call: 'ফোন করুন',
+    visit: 'আমাদের সঙ্গে দেখা করুন',
   },
 
   form: {

@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Mail } from 'lucide-react'
+import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa6'
 import ContactForm from '../components/ContactForm'
 import { GradientBlobs, Orb, Ring } from '../components/FloatingElements'
-import { site, whatsappHref } from '../data/site'
+import { addressText, mapsHref, site, telHref, whatsappHref } from '../data/site'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import { useI18n } from '../i18n'
 
@@ -14,6 +14,13 @@ const getChannels = (t) => [
     sub: site.whatsappNumber ? t.contact.whatsappSub : t.contact.messageSub,
     href: whatsappHref(t.whatsappText),
     tint: 'from-[#5fd58b] to-[#25b364]',
+  },
+  {
+    icon: Phone,
+    label: t.contact.call,
+    sub: site.phone,
+    href: telHref,
+    tint: 'from-[#FFC24B] to-[#F5A623]',
   },
   {
     icon: FaInstagram,
@@ -28,6 +35,14 @@ const getChannels = (t) => [
     sub: site.email,
     href: `mailto:${site.email}`,
     tint: 'from-[#2B2D4A] to-[#0D0E19]',
+  },
+  {
+    icon: MapPin,
+    label: t.contact.visit,
+    sub: addressText,
+    href: mapsHref,
+    tint: 'from-[#FF8A3D] to-[#C77700]',
+    wrap: true,
   },
 ]
 
@@ -60,11 +75,11 @@ export default function Contact() {
           </motion.p>
 
           <motion.ul variants={item} className="mt-10 grid gap-3">
-            {channels.map(({ icon: Icon, label, sub, href, tint }) => (
+            {channels.map(({ icon: Icon, label, sub, href, tint, wrap }) => (
               <li key={label}>
                 <a
                   href={href}
-                  target={href.startsWith('mailto') ? undefined : '_blank'}
+                  target={/^(mailto|tel):/.test(href) ? undefined : '_blank'}
                   rel="noopener noreferrer"
                   className="group card flex items-center gap-4 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lift"
                 >
@@ -73,7 +88,7 @@ export default function Contact() {
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-semibold">{label}</span>
-                    <span className="block truncate text-sm text-muted">{sub}</span>
+                    <span className={`block text-sm text-muted ${wrap ? 'leading-snug' : 'truncate'}`}>{sub}</span>
                   </span>
                   <ArrowUpRight className="size-5 text-muted transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
                 </a>

@@ -271,6 +271,8 @@ export default {
     message: 'Écrivez-nous',
     messageSub: 'WhatsApp bientôt disponible — écrivez-nous en DM sur Instagram',
     email: 'E-mail',
+    call: 'Appelez-nous',
+    visit: 'Rendez-nous visite',
   },
 
   form: {

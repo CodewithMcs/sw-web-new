@@ -271,6 +271,8 @@ export default {
     message: 'మాకు సందేశం పంపండి',
     messageSub: 'WhatsApp వివరాలు త్వరలో — Instagram‌లో DM చేయండి',
     email: 'ఈమెయిల్',
+    call: 'కాల్ చేయండి',
+    visit: 'మమ్మల్ని కలవండి',
   },
 
   form: {

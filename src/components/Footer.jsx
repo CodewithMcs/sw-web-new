@@ -1,8 +1,8 @@
-import { ArrowUp, Mail } from 'lucide-react'
+import { ArrowUp, Mail, MapPin, Phone } from 'lucide-react'
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa6'
 import Logo from './Logo'
 import LanguageSwitcher from './LanguageSwitcher'
-import { navIds, site, whatsappHref } from '../data/site'
+import { addressText, mapsHref, navIds, site, telHref, whatsappHref } from '../data/site'
 import { useI18n } from '../i18n'
 
 export default function Footer() {
@@ -73,6 +73,17 @@ export default function Footer() {
             <li>
               <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 text-white/65 hover:text-gold">
                 <Mail className="size-4" /> {site.email}
+              </a>
+            </li>
+            <li>
+              <a href={telHref} className="inline-flex items-center gap-2 text-white/65 hover:text-gold">
+                <Phone className="size-4" /> {site.phone}
+              </a>
+            </li>
+            <li>
+              <a href={mapsHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-start gap-2 leading-relaxed text-white/65 hover:text-gold">
+                <MapPin className="mt-0.5 size-4 shrink-0" />
+                <address className="not-italic">{addressText}</address>
               </a>
             </li>
           </ul>

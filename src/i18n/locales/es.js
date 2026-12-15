@@ -271,6 +271,8 @@ export default {
     message: 'Escríbenos',
     messageSub: 'WhatsApp disponible pronto — escríbenos por DM en Instagram',
     email: 'Correo electrónico',
+    call: 'Llámanos',
+    visit: 'Visítanos',
   },
 
   form: {
