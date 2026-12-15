@@ -8,7 +8,6 @@ import FilmStripBand from './components/FilmStripBand'
 import About from './sections/About'
 import Services from './sections/Services'
 import Shinewoods from './sections/Shinewoods'
-import FeaturedTalent from './sections/FeaturedTalent'
 import Reach from './sections/Reach'
 import WhyChooseUs from './sections/WhyChooseUs'
 import Portfolio from './sections/Portfolio'
@@ -23,7 +22,7 @@ function Page() {
     <MotionConfig reducedMotion="user">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:rounded-full focus:bg-night focus:px-4 focus:py-2 focus:text-white"
       >
         {t.skip}
       </a>
@@ -35,7 +34,6 @@ function Page() {
         <About />
         <Services />
         <Shinewoods />
-        <FeaturedTalent />
         <Reach />
         <WhyChooseUs />
         <Portfolio />

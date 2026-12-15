@@ -15,7 +15,7 @@ export default function Footer() {
       <div className="container-x grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] lg:py-20">
         <div>
           <Logo dark />
-          <p className="mt-5 max-w-xs font-display text-lg text-white/90 italic">{ft.tagline}</p>
+          <p className="mt-5 max-w-xs font-serif text-xl text-white/90 italic">{ft.tagline}</p>
           
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
             {ft.about}

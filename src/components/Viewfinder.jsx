@@ -49,8 +49,8 @@ export default function Viewfinder({ minimal = false }) {
 
       {/* centre focus mark */}
       <span className="absolute top-[42%] left-1/2 size-6 -translate-x-1/2 -translate-y-1/2">
-        <span className="absolute top-1/2 left-0 h-px w-full bg-white/70" />
-        <span className="absolute top-0 left-1/2 h-full w-px bg-white/70" />
+        <span className="absolute top-1/2 left-0 h-px w-full bg-surface/70" />
+        <span className="absolute top-0 left-1/2 h-full w-px bg-surface/70" />
       </span>
 
       {/* HUD */}

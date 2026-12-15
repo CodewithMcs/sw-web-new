@@ -33,8 +33,8 @@ export default function Navbar() {
         aria-label={t.nav.label}
         className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-4 py-2.5 transition-all duration-500 sm:px-5 ${
           scrolled || open
-            ? 'border-gold/30 bg-white/90 shadow-[0_10px_40px_-14px_rgb(13_14_25/0.2)] backdrop-blur-xl'
-            : 'border-transparent bg-white/60 backdrop-blur-md'
+            ? 'border-gold/30 bg-surface/90 shadow-[0_10px_40px_-14px_rgb(13_14_25/0.2)] backdrop-blur-xl'
+            : 'border-transparent bg-surface/60 backdrop-blur-md'
         }`}
       >
         <Logo />
@@ -80,7 +80,7 @@ export default function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t.nav.close : t.nav.open}
-            className="grid size-11 place-items-center rounded-xl border border-ink/10 bg-white text-ink xl:hidden"
+            className="grid size-11 place-items-center rounded-xl border border-ink/10 bg-surface text-ink xl:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>

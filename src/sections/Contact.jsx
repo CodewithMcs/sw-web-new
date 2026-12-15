@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa6'
 import ContactForm from '../components/ContactForm'
-import { GradientBlobs, Orb, Ring } from '../components/FloatingElements'
+import { GradientBlobs } from '../components/FloatingElements'
 import { addressText, mapsHref, site, telHref, whatsappHref } from '../data/site'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import { useI18n } from '../i18n'
@@ -54,9 +54,7 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section overflow-hidden">
-      <GradientBlobs className="opacity-70" />
-      <Orb hue="lavender" className="animate-float absolute top-24 right-[8%] hidden size-12 lg:block" />
-      <Ring className="animate-spin-slow absolute bottom-24 left-[4%] hidden size-20 lg:block" />
+      <GradientBlobs className="opacity-40" />
 
       <div className="container-x relative grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-16">
         <motion.div variants={container} initial="hidden" whileInView="show" viewport={viewport} className="min-w-0 lg:pt-6">
@@ -65,7 +63,7 @@ export default function Contact() {
           </motion.span>
           <motion.h2
             variants={item}
-            className="mt-5 font-display text-[2.1rem] leading-[1.08] font-medium tracking-tight text-balance sm:text-5xl lg:text-[3.4rem]"
+            className="mt-5 font-display text-[2.7rem] leading-[1] tracking-wide text-balance sm:text-6xl lg:text-[4.6rem]"
           >
             {c.h2[0]}
             <em className="text-gradient italic">{c.h2[1]}</em>

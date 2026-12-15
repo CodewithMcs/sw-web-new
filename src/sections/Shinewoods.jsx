@@ -36,7 +36,7 @@ export default function Shinewoods() {
               </motion.span>
               <motion.h2
                 variants={item}
-                className="mt-5 font-display text-[2.1rem] leading-[1.08] font-medium tracking-tight text-balance sm:text-5xl"
+                className="mt-5 font-display text-[2.6rem] leading-[1] tracking-wide text-balance sm:text-6xl"
               >
                 {s.h2[0]}
                 <em className="text-gradient italic">{s.h2[1]}</em>

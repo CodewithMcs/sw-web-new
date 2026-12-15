@@ -33,7 +33,7 @@ export default function PortfolioCard({ item, onOpen, labels }) {
             <span className="block text-[0.68rem] font-semibold tracking-[0.14em] text-white/75 uppercase">
               {item.categoryLabel}
             </span>
-            <span className="mt-0.5 block font-display text-lg">{item.title}</span>
+            <span className="mt-0.5 block font-display text-xl tracking-wide">{item.title}</span>
           </span>
           <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white/25 backdrop-blur">
             <Expand className="size-4" />

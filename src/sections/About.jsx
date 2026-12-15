@@ -36,7 +36,7 @@ export default function About() {
           </motion.span>
           <motion.h2
             variants={item}
-            className="mt-5 font-display text-[2.1rem] leading-[1.08] font-medium tracking-tight text-balance sm:text-5xl lg:text-[3.4rem]"
+            className="mt-5 font-display text-[2.7rem] leading-[1] tracking-wide text-balance sm:text-6xl lg:text-[4.6rem]"
           >
             {a.h2[0]}
             <em className="text-gradient italic">{a.h2[1]}</em>

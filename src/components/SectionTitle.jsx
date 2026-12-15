@@ -21,7 +21,7 @@ export default function SectionTitle({ eyebrow, title, highlight, text, align = 
       )}
       <motion.h2
         variants={item}
-        className={`mt-5 font-display text-[2.1rem] leading-[1.08] font-medium tracking-tight text-balance sm:text-5xl lg:text-[3.4rem] ${dark ? 'text-white' : ''}`}
+        className={`mt-5 font-display text-[2.7rem] leading-[1] tracking-wide text-balance sm:text-6xl lg:text-[4.6rem] ${dark ? 'text-white' : ''}`}
       >
         {title}
         {highlight && <em className="text-gradient italic">{highlight}</em>}

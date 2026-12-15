@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
 import SectionTitle from '../components/SectionTitle'
 import ServiceCard from '../components/ServiceCard'
-import { Orb } from '../components/FloatingElements'
 import { services } from '../data/services'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
 import { useI18n } from '../i18n'
@@ -13,9 +12,7 @@ export default function Services() {
 
   return (
     <section id="services" className="section overflow-hidden bg-mist">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white to-transparent" />
-      <Orb hue="blue" className="animate-float absolute top-28 left-[6%] hidden size-10 md:block" />
-      <Orb hue="pink" className="animate-float absolute right-[8%] bottom-24 hidden size-8 md:block" style={{ animationDelay: '-4s' }} />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-stage to-transparent" />
 
       <div className="container-x relative">
         <SectionTitle

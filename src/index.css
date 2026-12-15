@@ -1,26 +1,30 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Sunshine palette: golden-hour amber, sunset orange, midnight */
-  --color-ink: #0d0e19;
-  --color-muted: #676879;
-  --color-accent: #a35f00; /* text-safe amber on white */
-  --color-accent-dark: #7a4700;
-  --color-gold: #f5a623; /* sunshine amber */
-  --color-gold-deep: #a35f00;
+  /* Midnight cinema palette: deep theatre black, golden-hour amber */
+  --color-stage: #07070c; /* page background */
+  --color-surface: #11121b; /* cards, panels */
+  --color-night: #07070c; /* text on gold */
+  --color-ink: #f3ede3; /* main text: warm ivory */
+  --color-muted: #aaa5b5;
+  --color-accent: #ffb547; /* text-safe amber on dark */
+  --color-accent-dark: #ffd28a;
+  --color-gold: #f5a623;
+  --color-gold-deep: #c77700;
   --color-sunset: #ff8a3d;
-  --color-espresso: #0d0e19; /* midnight */
-  --color-lavender: #fff7e6;
-  --color-sky: #f3f4f8;
-  --color-blush: #fff1e6;
-  --color-mist: #fafaf7;
+  --color-espresso: #07070c;
+  --color-lavender: #2a1f0d; /* amber-tinted dark chip */
+  --color-sky: #151826;
+  --color-blush: #26170f;
+  --color-mist: #0c0d15;
 
-  --font-display: 'Cormorant Garamond', 'Noto Serif Tamil', 'Noto Serif Devanagari', 'Noto Serif Telugu', 'Noto Serif Malayalam', 'Noto Serif Kannada', 'Noto Serif Bengali', Georgia, 'Times New Roman', serif;
+  --font-display: 'Bebas Neue', 'Noto Serif Tamil', 'Noto Serif Devanagari', 'Noto Serif Telugu', 'Noto Serif Malayalam', 'Noto Serif Kannada', 'Noto Serif Bengali', Impact, 'Arial Narrow', sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Noto Serif Tamil', 'Noto Serif Devanagari', 'Noto Serif Telugu', 'Noto Serif Malayalam', 'Noto Serif Kannada', 'Noto Serif Bengali', Georgia, serif;
   --font-sans: 'Manrope', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Malayalam', 'Noto Sans Kannada', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-soft: 0 1px 2px rgb(13 14 25 / 0.04), 0 8px 24px -6px rgb(13 14 25 / 0.08);
-  --shadow-lift: 0 2px 4px rgb(23 25 35 / 0.04), 0 24px 48px -16px rgb(13 14 25 / 0.22);
-  --shadow-float: 0 30px 60px -20px rgb(13 14 25 / 0.28), 0 12px 24px -12px rgb(23 25 35 / 0.12);
+  --shadow-soft: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 20px 40px -24px rgb(0 0 0 / 0.7);
+  --shadow-lift: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 30px 60px -24px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(245 166 35 / 0.18);
+  --shadow-float: 0 30px 60px -20px rgb(0 0 0 / 0.8);
 }
 
 @layer base {
@@ -30,12 +34,12 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-white font-sans text-ink antialiased;
+    @apply bg-stage font-sans text-ink antialiased;
     overflow-x: hidden;
   }
   ::selection {
-    background: var(--color-lavender);
-    color: var(--color-accent-dark);
+    background: var(--color-gold);
+    color: var(--color-night);
   }
   :focus-visible {
     outline: 2px solid var(--color-accent);
@@ -50,22 +54,22 @@
     @apply relative py-20 sm:py-24 lg:py-32;
   }
 @utility eyebrow {
-    @apply inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.26em] text-gold-deep uppercase;
+    @apply inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.3em] text-gold uppercase;
   }
 @utility btn {
     @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold transition-all duration-300 ease-out select-none;
   }
 @utility btn-primary {
-    @apply btn bg-gold text-ink shadow-[0_10px_30px_-10px_rgb(245_166_35/0.8)] hover:-translate-y-0.5 hover:bg-[#ffb733] hover:shadow-[0_16px_36px_-12px_rgb(245_166_35/0.8)] active:translate-y-0;
+    @apply btn bg-gold text-night shadow-[0_10px_30px_-10px_rgb(245_166_35/0.8)] hover:-translate-y-0.5 hover:bg-[#ffb733] hover:shadow-[0_16px_36px_-12px_rgb(245_166_35/0.8)] active:translate-y-0;
   }
 @utility btn-ghost {
-    @apply btn border border-ink bg-white text-ink hover:-translate-y-0.5 hover:border-accent hover:text-accent active:translate-y-0;
+    @apply btn border border-white/30 bg-white/[0.03] text-ink hover:-translate-y-0.5 hover:border-gold hover:text-gold active:translate-y-0;
   }
 @utility glass {
-    @apply border border-white/70 bg-white/70 backdrop-blur-xl;
+    @apply border border-white/10 bg-surface/70 backdrop-blur-xl;
   }
 @utility card {
-    @apply rounded-3xl border border-ink/[0.06] bg-white shadow-soft;
+    @apply rounded-3xl border border-white/[0.07] bg-gradient-to-b from-surface to-[#0b0c13] shadow-soft;
   }
 @utility text-gradient {
     background: linear-gradient(100deg, #ffc24b 0%, #f5a623 45%, #ff8a3d 100%);
@@ -78,10 +82,10 @@
   }
 @utility grain-bg {
     background:
-      radial-gradient(60% 50% at 15% 10%, rgb(255 247 230 / 0.9), transparent 70%),
-      radial-gradient(50% 45% at 90% 20%, rgb(243 244 248 / 0.9), transparent 70%),
-      radial-gradient(45% 40% at 70% 95%, rgb(255 241 230 / 0.9), transparent 70%),
-      #fff;
+      radial-gradient(55% 45% at 12% 8%, rgb(245 166 35 / 0.10), transparent 70%),
+      radial-gradient(45% 40% at 92% 30%, rgb(255 138 61 / 0.07), transparent 70%),
+      radial-gradient(45% 40% at 60% 100%, rgb(245 166 35 / 0.06), transparent 70%),
+      var(--color-stage);
   }
 
 @keyframes float-y {
@@ -115,7 +119,7 @@
   inset: -50%;
   z-index: 60;
   pointer-events: none;
-  opacity: 0.045;
+  opacity: 0.06;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   animation: grain 1.2s steps(6) infinite;
 }
@@ -191,4 +195,28 @@ html:is(:lang(ta), :lang(hi), :lang(te), :lang(ml), :lang(kn), :lang(mr), :lang(
   .grid > * {
     min-width: 0;
   }
+}
+
+/* ---- Poster typography ----------------------------------------------------
+   Headlines use a condensed film-poster face; the highlighted words switch to
+   an elegant italic serif in gold. */
+:is(h1, h2, h3).font-display {
+  letter-spacing: 0.012em !important;
+  font-weight: 400 !important;
+}
+:is(h1, h2).font-display {
+  line-height: 0.98 !important;
+}
+:is(h1, h2) em {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  font-size: 1.04em;
+  padding-right: 0.06em;
+}
+html:is(:lang(ta), :lang(hi), :lang(te), :lang(ml), :lang(kn), :lang(mr), :lang(bn)) :is(h1, h2, h3).font-display {
+  font-weight: 600 !important;
+}
+html:is(:lang(ta), :lang(hi), :lang(te), :lang(ml), :lang(kn), :lang(mr), :lang(bn)) :is(h1, h2) em {
+  font-size: 1em;
 }

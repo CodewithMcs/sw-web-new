@@ -46,7 +46,7 @@ function Field({ id, label, required, error, children }) {
 }
 
 const inputCls = (err) =>
-  `w-full rounded-2xl border bg-mist/60 px-4 py-3.5 text-[0.95rem] text-ink placeholder:text-muted/70 transition focus:bg-white focus:outline-none focus:ring-4 ${
+  `w-full rounded-2xl border bg-mist/60 px-4 py-3.5 text-[0.95rem] text-ink placeholder:text-muted/70 transition focus:bg-surface focus:outline-none focus:ring-4 ${
     err ? 'border-[#f2a3bc] focus:ring-[#ffe0ea]' : 'border-ink/[0.08] focus:border-accent/50 focus:ring-lavender'
   }`
 
@@ -82,7 +82,7 @@ export default function ContactForm() {
   const aria = (k) => ({ 'aria-invalid': !!errors[k], 'aria-describedby': errors[k] ? `cf-${k}-error` : undefined })
 
   return (
-    <div className="relative rounded-[2rem] border border-white bg-white/85 p-6 shadow-float backdrop-blur-xl sm:p-9">
+    <div className="relative rounded-[2rem] border border-white bg-surface/85 p-6 shadow-float backdrop-blur-xl sm:p-9">
       <AnimatePresence mode="wait">
         {status === 'success' ? (
           <motion.div

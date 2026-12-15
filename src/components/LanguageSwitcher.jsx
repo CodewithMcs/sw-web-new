@@ -77,7 +77,7 @@ export default function LanguageSwitcher({ variant = 'dropdown', className = '',
         aria-expanded={open}
         aria-controls="lang-menu"
         aria-label={`${t.langLabel}: ${current.label}`}
-        className="flex min-h-11 items-center gap-2 rounded-full border border-ink/10 bg-white/80 px-3.5 text-sm font-semibold text-ink transition hover:border-gold/60"
+        className="flex min-h-11 items-center gap-2 rounded-full border border-ink/10 bg-surface/80 px-3.5 text-sm font-semibold text-ink transition hover:border-gold/60"
       >
         <Languages aria-hidden className="size-4 text-accent" />
         <span className="xl:max-2xl:hidden max-w-[7rem] truncate">{current.label}</span>
@@ -87,7 +87,7 @@ export default function LanguageSwitcher({ variant = 'dropdown', className = '',
       <nav
         id="lang-menu"
         aria-label={t.langLabel}
-        className={`absolute top-full right-0 z-50 mt-2 w-64 origin-top-right rounded-2xl border border-ink/[0.06] bg-white p-1.5 shadow-[0_24px_60px_-20px_rgb(13_14_25/0.35)] transition duration-200 ${
+        className={`absolute top-full right-0 z-50 mt-2 w-64 origin-top-right rounded-2xl border border-ink/[0.06] bg-surface p-1.5 shadow-[0_24px_60px_-20px_rgb(13_14_25/0.35)] transition duration-200 ${
           open ? 'visible scale-100 opacity-100' : 'invisible scale-95 opacity-0'
         }`}
       >

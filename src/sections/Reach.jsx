@@ -46,14 +46,14 @@ export default function Reach() {
                     imgClassName="[filter:contrast(1.1)_saturate(0.85)_sepia(0.25)_brightness(0.9)]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-transparent" />
-                  <p className="absolute bottom-4 left-5 font-display text-3xl font-medium text-white">{s.place}</p>
+                  <p className="absolute bottom-4 left-5 font-display text-[2.6rem] leading-none text-white">{s.place}</p>
                   <span className="absolute top-4 right-5 font-mono text-xs tracking-[0.2em] text-gold">0{i + 1}</span>
                 </div>
                 <div className="relative p-6 sm:p-7">
                   <span className="absolute -top-6 right-6 grid size-12 place-items-center rounded-2xl bg-gradient-to-br from-[#FFC24B] to-[#F5A623] text-espresso shadow-[0_14px_30px_-12px_rgb(245_166_35/0.8)]">
                     <Icon className="size-5" />
                   </span>
-                  <h3 className="font-display text-xl font-semibold">{s.title}</h3>
+                  <h3 className="font-display text-2xl tracking-wide">{s.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
                 </div>
               </motion.li>

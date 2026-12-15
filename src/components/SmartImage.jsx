@@ -27,7 +27,7 @@ export default function SmartImage({ src, alt, className = '', imgClassName = ''
       )}
       {failed && (
         <div role="img" aria-label={alt} className="absolute inset-0 grid place-items-center">
-          <span className="font-display text-5xl text-accent/40 italic">S</span>
+          <span className="font-serif text-5xl text-accent/40 italic">S</span>
         </div>
       )}
     </div>

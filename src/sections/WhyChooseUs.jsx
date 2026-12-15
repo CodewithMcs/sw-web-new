@@ -71,7 +71,7 @@ export default function WhyChooseUs() {
                     </div>
                     <span className="absolute -top-1 left-14 size-3 rounded-full bg-[#ffc36b] shadow-sm" />
                   </div>
-                  <h3 className="font-display text-xl font-medium">{title}</h3>
+                  <h3 className="font-display text-2xl tracking-wide">{title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{text}</p>
                 </div>
               </TiltCard>

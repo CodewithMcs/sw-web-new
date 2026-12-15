@@ -53,7 +53,7 @@ export default function CinemaIntro() {
             animate={{ opacity: 1, letterSpacing: '0.42em' }}
             exit={{ opacity: 0 }}
             transition={{ duration: 1 }}
-            className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-display text-sm text-white/90 uppercase italic sm:text-base"
+            className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-serif text-sm text-white/90 uppercase italic sm:text-base"
           >
             {t.intro}
           </motion.p>

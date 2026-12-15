@@ -80,7 +80,7 @@ export default function Portfolio() {
         </p>
       </div>
 
-      <Modal open={!!current} onClose={close} label={current ? `${pf.preview}: ${current.title}` : pf.preview} className="max-w-5xl bg-white">
+      <Modal open={!!current} onClose={close} label={current ? `${pf.preview}: ${current.title}` : pf.preview} className="max-w-5xl bg-surface">
         {current && (
           <figure>
             <AnimatePresence mode="wait">

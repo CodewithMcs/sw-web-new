@@ -60,7 +60,7 @@ export default function Hero() {
 
         <motion.h1
           {...fade(0.12)}
-          className="mt-6 max-w-3xl font-display text-[3rem] leading-[1.02] font-medium tracking-[-0.02em] text-balance sm:text-7xl lg:text-[6.2rem]"
+          className="mt-6 max-w-4xl font-display text-[3.7rem] leading-[0.95] tracking-wide text-balance sm:text-8xl lg:text-[8.4rem]"
         >
           {h.h1[0]}
           <em className="text-gradient italic">{h.h1[1]}</em>

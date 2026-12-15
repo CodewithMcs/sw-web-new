@@ -36,7 +36,7 @@ export default function FloatingActions() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.9 }}
             transition={{ duration: 0.25 }}
-            className="pointer-events-auto grid size-11 place-items-center rounded-full border border-gold/40 bg-ink/85 text-gold shadow-lg shadow-black/30 backdrop-blur transition-colors hover:bg-gold hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            className="pointer-events-auto grid size-11 place-items-center rounded-full border border-gold/40 bg-night/85 text-gold shadow-lg shadow-black/30 backdrop-blur transition-colors hover:bg-gold hover:text-night focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
           >
             <ArrowUp className="size-5" aria-hidden />
           </motion.button>
