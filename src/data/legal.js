@@ -13,15 +13,15 @@ export const legal = {
     sections: [
       ['Who we are', [`${site.name} is a casting and talent connection brand. You can reach us at ${site.email}, ${site.phone}, or ${addressText}.`]],
       ['What this website collects', [
-        'This website has no user accounts and does not store the details you type into the contact form on any server.',
-        'When you use the contact form, your browser prepares a message in WhatsApp or in your own email app. Nothing is sent to us until you press send there. The details you choose to share — such as your name, email address, phone number, inquiry type and message — then reach us through that channel.',
+        'This website has no user accounts and does not keep the details you type into the contact form in a database.',
+        'When you press “Send Inquiry”, the details you enter — your name, email address, optional phone number, inquiry type and message — are sent securely from our website host (Vercel) through our email provider (Resend) to our team’s inbox, so that we can reply to you. If you choose WhatsApp or email instead, your browser prepares the message in that app and nothing is sent until you press send there.',
         'The site keeps one small setting in your browser’s session storage so the short opening animation plays only once per visit. It does not use advertising or analytics cookies.',
       ]],
       ['How we use your information', [
         'We use the information you send us only to reply to your inquiry and to discuss casting, talent or collaboration opportunities with you. We do not sell your personal information.',
       ]],
       ['Third-party services', [
-        'Messages sent through WhatsApp or email are also handled by those services under their own privacy policies.',
+        'Messages sent through our website host, our email provider, WhatsApp or email are also handled by those services under their own privacy policies.',
         'This website loads fonts from Google Fonts and demo photography from Unsplash, and it is hosted on Vercel, which may record technical information such as IP address and browser type for security and performance.',
         'Links to Instagram and Shinewoods (shinewoods.com) take you to separate websites with their own privacy policies.',
       ]],
