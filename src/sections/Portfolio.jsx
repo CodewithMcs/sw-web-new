@@ -5,6 +5,7 @@ import SectionTitle from '../components/SectionTitle'
 import PortfolioCard from '../components/PortfolioCard'
 import Modal from '../components/Modal'
 import { portfolio, portfolioCategories } from '../data/portfolio'
+import { img } from '../data/site'
 import { useI18n } from '../i18n'
 
 export default function Portfolio() {
@@ -46,13 +47,12 @@ export default function Portfolio() {
         />
 
         <LayoutGroup>
-          <div role="tablist" aria-label={pf.filterLabel} className="mt-10 flex flex-wrap justify-center gap-2">
+          <div role="group" aria-label={pf.filterLabel} className="mt-10 flex flex-wrap justify-center gap-2">
             {portfolioCategories.map((c) => (
               <button
                 key={c}
                 type="button"
-                role="tab"
-                aria-selected={filter === c}
+                aria-pressed={filter === c}
                 onClick={() => setFilter(c)}
                 className={`relative min-h-11 rounded-full px-5 text-sm font-medium transition-colors ${
                   filter === c ? 'text-espresso' : 'border border-white/15 text-white/70 hover:border-gold/60 hover:text-white'
@@ -67,13 +67,13 @@ export default function Portfolio() {
           </div>
         </LayoutGroup>
 
-        <div className="mt-12 columns-1 gap-5 min-[520px]:columns-2 lg:columns-3">
+        <ul className="mt-12 flex flex-wrap justify-center gap-5">
           <AnimatePresence mode="popLayout">
             {items.map((item, i) => (
-              <PortfolioCard key={item.image} item={item} onOpen={() => setIndex(i)} labels={{ open: pf.open, demoImage: t.demoImage }} />
+              <PortfolioCard key={item.id} item={item} onOpen={() => setIndex(i)} labels={{ open: pf.open, demoImage: t.demoImage }} />
             ))}
           </AnimatePresence>
-        </div>
+        </ul>
 
         <p className="mt-8 text-center text-xs text-white/45">
           {pf.note}
@@ -85,8 +85,8 @@ export default function Portfolio() {
           <figure>
             <AnimatePresence mode="wait">
               <motion.img
-                key={current.image}
-                src={current.image.replace('w=900', 'w=1600')}
+                key={current.id}
+                src={img(current.id, 1600)}
                 alt={`${current.title} — ${t.demoImage}`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
