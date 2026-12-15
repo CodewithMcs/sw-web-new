@@ -5,14 +5,20 @@ import SectionTitle from '../components/SectionTitle'
 import PortfolioCard from '../components/PortfolioCard'
 import Modal from '../components/Modal'
 import { portfolio, portfolioCategories } from '../data/portfolio'
+import { useI18n } from '../i18n'
 
 export default function Portfolio() {
+  const { t } = useI18n()
+  const pf = t.portfolio
   const [filter, setFilter] = useState('All')
   const [index, setIndex] = useState(-1)
 
   const items = useMemo(
-    () => (filter === 'All' ? portfolio : portfolio.filter((p) => p.category === filter)),
-    [filter],
+    () =>
+      portfolio
+        .map((p, i) => ({ ...p, title: pf.titles[i], categoryLabel: pf.categories[p.category] }))
+        .filter((p) => filter === 'All' || p.category === filter),
+    [filter, pf],
   )
   const current = items[index]
   const close = useCallback(() => setIndex(-1), [])
@@ -33,14 +39,14 @@ export default function Portfolio() {
       <div className="container-x">
         <SectionTitle
           dark
-          eyebrow="Portfolio"
-          title="Creativity in"
-          highlight="Every Frame."
-          text="Explore moments, creative expressions, and visual stories from the world of entertainment."
+          eyebrow={pf.eyebrow}
+          title={pf.h2[0]}
+          highlight={pf.h2[1]}
+          text={pf.text}
         />
 
         <LayoutGroup>
-          <div role="tablist" aria-label="Filter portfolio" className="mt-10 flex flex-wrap justify-center gap-2">
+          <div role="tablist" aria-label={pf.filterLabel} className="mt-10 flex flex-wrap justify-center gap-2">
             {portfolioCategories.map((c) => (
               <button
                 key={c}
@@ -55,7 +61,7 @@ export default function Portfolio() {
                 {filter === c && (
                   <motion.span layoutId="portfolio-filter" className="absolute inset-0 rounded-full bg-gold" />
                 )}
-                <span className="relative">{c}</span>
+                <span className="relative">{pf.categories[c]}</span>
               </button>
             ))}
           </div>
@@ -64,24 +70,24 @@ export default function Portfolio() {
         <div className="mt-12 columns-1 gap-5 min-[520px]:columns-2 lg:columns-3">
           <AnimatePresence mode="popLayout">
             {items.map((item, i) => (
-              <PortfolioCard key={item.title} item={item} onOpen={() => setIndex(i)} />
+              <PortfolioCard key={item.image} item={item} onOpen={() => setIndex(i)} labels={{ open: pf.open, demoImage: t.demoImage }} />
             ))}
           </AnimatePresence>
         </div>
 
         <p className="mt-8 text-center text-xs text-white/45">
-          Illustrative stock imagery — not representative of specific client projects.
+          {pf.note}
         </p>
       </div>
 
-      <Modal open={!!current} onClose={close} label={current ? `Preview: ${current.title}` : 'Preview'} className="max-w-5xl bg-white">
+      <Modal open={!!current} onClose={close} label={current ? `${pf.preview}: ${current.title}` : pf.preview} className="max-w-5xl bg-white">
         {current && (
           <figure>
             <AnimatePresence mode="wait">
               <motion.img
                 key={current.image}
                 src={current.image.replace('w=900', 'w=1600')}
-                alt={`${current.title} — demo image`}
+                alt={`${current.title} — ${t.demoImage}`}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -90,17 +96,17 @@ export default function Portfolio() {
             </AnimatePresence>
             <figcaption className="flex items-center justify-between gap-4 p-5 sm:p-6">
               <div>
-                <p className="text-[0.7rem] font-semibold tracking-[0.14em] text-accent uppercase">{current.category}</p>
+                <p className="text-[0.7rem] font-semibold tracking-[0.14em] text-accent uppercase">{current.categoryLabel}</p>
                 <p className="font-display text-xl">{current.title}</p>
               </div>
               <div className="flex items-center gap-2">
                 <span className="mr-2 hidden text-xs text-muted sm:inline">
                   {index + 1} / {items.length}
                 </span>
-                <button type="button" onClick={() => step(-1)} aria-label="Previous image" className="grid size-11 place-items-center rounded-full border border-ink/10 transition hover:bg-lavender hover:text-accent">
+                <button type="button" onClick={() => step(-1)} aria-label={pf.prev} className="grid size-11 place-items-center rounded-full border border-ink/10 transition hover:bg-lavender hover:text-accent">
                   <ChevronLeft className="size-5" />
                 </button>
-                <button type="button" onClick={() => step(1)} aria-label="Next image" className="grid size-11 place-items-center rounded-full border border-ink/10 transition hover:bg-lavender hover:text-accent">
+                <button type="button" onClick={() => step(1)} aria-label={pf.next} className="grid size-11 place-items-center rounded-full border border-ink/10 transition hover:bg-lavender hover:text-accent">
                   <ChevronRight className="size-5" />
                 </button>
               </div>

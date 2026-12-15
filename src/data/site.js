@@ -3,6 +3,9 @@
 
 export const site = {
   name: 'Sunshine Cast & Celeb',
+  // Public address of the live site — used for canonical links, hreflang,
+  // the sitemap and social previews. Change this if you add your own domain.
+  url: 'https://sunshine-cast-celeb.vercel.app',
   shortName: 'Sunshine',
   tagline: 'Where Talent Meets Opportunity.',
   instagramUrl: 'https://www.instagram.com/sunshine_cast_celeb/',
@@ -19,20 +22,13 @@ export const site = {
   email: 'hello@example.com',
 }
 
-export const whatsappHref = site.whatsappNumber
-  ? `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(
-      'Hi Sunshine Cast & Celeb, I would like to know more about…',
-    )}`
-  : site.instagramUrl
+export const whatsappHref = (text = 'Hi Sunshine Cast & Celeb, I would like to know more about…') =>
+  site.whatsappNumber
+    ? `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}`
+    : site.instagramUrl
 
-export const navLinks = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'services', label: 'Services' },
-  { id: 'talent', label: 'Talent' },
-  { id: 'portfolio', label: 'Portfolio' },
-  { id: 'contact', label: 'Contact' },
-]
+// Section ids shown in the navigation; labels come from the language files.
+export const navIds = ['home', 'about', 'services', 'shinewoods', 'talent', 'portfolio', 'contact']
 
 // Demo photography is hot-linked from Unsplash (free licence). Replace with
 // the agency's own approved images by dropping files into /public/images and

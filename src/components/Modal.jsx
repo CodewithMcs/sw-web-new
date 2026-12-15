@@ -1,9 +1,11 @@
 import { useEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
+import { useI18n } from '../i18n'
 
 /** Accessible modal used for the talent profile and the portfolio lightbox. */
 export default function Modal({ open, onClose, label, children, className = '' }) {
+  const { t } = useI18n()
   const closeRef = useRef(null)
 
   useEffect(() => {
@@ -44,7 +46,7 @@ export default function Modal({ open, onClose, label, children, className = '' }
               ref={closeRef}
               type="button"
               onClick={onClose}
-              aria-label="Close"
+              aria-label={t.close}
               className="absolute top-3 right-3 z-10 grid size-11 place-items-center rounded-full bg-white/90 text-ink shadow-soft backdrop-blur transition hover:bg-lavender hover:text-accent"
             >
               <X className="size-5" />

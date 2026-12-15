@@ -2,12 +2,13 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import Logo from './Logo'
-import { navLinks } from '../data/site'
+import LanguageSwitcher from './LanguageSwitcher'
+import { navIds as ids } from '../data/site'
+import { useI18n } from '../i18n'
 import { useActiveSection } from '../hooks/useScrollAnimation'
 
-const ids = navLinks.map((l) => l.id)
-
 export default function Navbar() {
+  const { t } = useI18n()
   const active = useActiveSection(ids)
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -29,7 +30,7 @@ export default function Navbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <nav
-        aria-label="Main"
+        aria-label={t.nav.label}
         className={`mx-auto flex max-w-7xl items-center justify-between rounded-2xl border px-4 py-2.5 transition-all duration-500 sm:px-5 ${
           scrolled || open
             ? 'border-gold/30 bg-white/90 shadow-[0_10px_40px_-14px_rgb(13_14_25/0.2)] backdrop-blur-xl'
@@ -38,40 +39,41 @@ export default function Navbar() {
       >
         <Logo />
 
-        <ul className="hidden items-center gap-1 lg:flex">
-          {navLinks.map((link) => (
-            <li key={link.id}>
+        <ul className="hidden items-center gap-0.5 xl:flex">
+          {ids.map((id) => (
+            <li key={id}>
               <a
-                href={`#${link.id}`}
-                aria-current={active === link.id ? 'true' : undefined}
-                className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                  active === link.id ? 'text-ink' : 'text-ink/65 hover:text-ink'
+                href={`#${id}`}
+                aria-current={active === id ? 'true' : undefined}
+                className={`relative rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
+                  active === id ? 'text-ink' : 'text-ink/65 hover:text-ink'
                 }`}
               >
-                {active === link.id && (
+                {active === id && (
                   <motion.span
                     layoutId="nav-pill"
                     className="absolute -bottom-1 left-1/2 size-1.5 -translate-x-1/2 rounded-full bg-gold shadow-[0_0_8px_2px_rgb(245_166_35/0.7)]"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                   />
                 )}
-                {link.label}
+                {t.nav[id]}
               </a>
             </li>
           ))}
         </ul>
 
         <div className="flex items-center gap-2">
-          <a href="#contact" className="btn-primary hidden min-h-11 px-5 sm:inline-flex">
-            Let&apos;s Connect <ArrowUpRight className="size-4" />
+          <LanguageSwitcher className="hidden md:flex" />
+          <a href="#contact" className="btn-primary hidden min-h-11 px-5 whitespace-nowrap 2xl:inline-flex">
+            {t.nav.connect} <ArrowUpRight className="size-4" />
           </a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            className="grid size-11 place-items-center rounded-xl border border-ink/10 bg-white text-ink lg:hidden"
+            aria-label={open ? t.nav.close : t.nav.open}
+            className="grid size-11 place-items-center rounded-xl border border-ink/10 bg-white text-ink xl:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -86,31 +88,32 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -12, scale: 0.98 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="glass mx-auto mt-2 max-w-7xl rounded-2xl p-3 shadow-[0_20px_50px_-20px_rgb(23_25_35/0.25)] lg:hidden"
+            className="glass mx-auto mt-2 max-w-7xl rounded-2xl p-3 shadow-[0_20px_50px_-20px_rgb(23_25_35/0.25)] xl:hidden"
           >
+            <LanguageSwitcher className="mb-2 justify-center md:hidden" />
             <ul className="grid gap-1">
-              {navLinks.map((link, i) => (
+              {ids.map((id, i) => (
                 <motion.li
-                  key={link.id}
+                  key={id}
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.04 * i }}
                 >
                   <a
-                    href={`#${link.id}`}
+                    href={`#${id}`}
                     onClick={() => setOpen(false)}
                     className={`flex min-h-12 items-center justify-between rounded-xl px-4 text-base font-medium ${
-                      active === link.id ? 'bg-lavender text-accent' : 'text-ink hover:bg-mist'
+                      active === id ? 'bg-lavender text-accent' : 'text-ink hover:bg-mist'
                     }`}
                   >
-                    {link.label}
+                    {t.nav[id]}
                     <ArrowUpRight className="size-4 opacity-40" />
                   </a>
                 </motion.li>
               ))}
             </ul>
             <a href="#contact" onClick={() => setOpen(false)} className="btn-primary mt-3 w-full">
-              Let&apos;s Connect <ArrowUpRight className="size-4" />
+              {t.nav.connect} <ArrowUpRight className="size-4" />
             </a>
           </motion.div>
         )}

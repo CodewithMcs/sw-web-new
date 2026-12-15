@@ -1,7 +1,10 @@
+import { useI18n } from '../i18n'
+
 /** Typographic wordmark with a sun mark (not an official logo). */
 export default function Logo({ className = '', dark = false }) {
+  const { t } = useI18n()
   return (
-    <a href="#home" aria-label="Sunshine Cast & Celeb — back to top" className={`group inline-flex items-center gap-2.5 ${className}`}>
+    <a href="#home" aria-label={t.logoLabel} className={`group inline-flex items-center gap-2.5 ${className}`}>
       <svg viewBox="0 0 40 40" className="size-9 transition-transform duration-[1.2s] ease-out group-hover:rotate-90" aria-hidden>
         <defs>
           <radialGradient id="sun-core" cx="40%" cy="35%" r="70%">

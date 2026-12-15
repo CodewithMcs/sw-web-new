@@ -1,16 +1,25 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { useI18n } from '../i18n'
+
+// useLayoutEffect warns during server rendering; fall back to useEffect there.
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 /** Brief letterbox opening, shown once per visit. */
 export default function CinemaIntro() {
+  const { t } = useI18n()
   const reduce = useReducedMotion()
-  const [show, setShow] = useState(() => {
+  // Starts hidden so the pre-rendered HTML never contains the overlay; it is
+  // switched on before the first paint for first-time visitors only.
+  const [show, setShow] = useState(false)
+
+  useIsoLayoutEffect(() => {
     try {
-      return !sessionStorage.getItem('sc-intro')
+      if (!sessionStorage.getItem('sc-intro')) setShow(true)
     } catch {
-      return false
+      /* ignore */
     }
-  })
+  }, [])
 
   useEffect(() => {
     if (!show) return undefined
@@ -46,7 +55,7 @@ export default function CinemaIntro() {
             transition={{ duration: 1 }}
             className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-display text-sm text-white/90 uppercase italic sm:text-base"
           >
-            Sunshine Cast &amp; Celeb
+            {t.intro}
           </motion.p>
         </motion.div>
       )}

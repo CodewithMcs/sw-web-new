@@ -4,8 +4,11 @@ import ServiceCard from '../components/ServiceCard'
 import { Orb } from '../components/FloatingElements'
 import { services } from '../data/services'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
+import { useI18n } from '../i18n'
 
 export default function Services() {
+  const { t } = useI18n()
+  const sv = t.services
   const { container, item } = useScrollAnimation({ stagger: 0.1 })
 
   return (
@@ -16,10 +19,10 @@ export default function Services() {
 
       <div className="container-x relative">
         <SectionTitle
-          eyebrow="Our Services"
-          title="Opportunities Begin with the"
-          highlight="Right Connection."
-          text="From discovering exceptional talent to creating meaningful industry connections, explore opportunities that bring creativity to life."
+          eyebrow={sv.eyebrow}
+          title={sv.h2[0]}
+          highlight={sv.h2[1]}
+          text={sv.text}
         />
 
         <motion.div
@@ -30,8 +33,8 @@ export default function Services() {
           className="mt-14 grid gap-5 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3 lg:gap-6"
         >
           {services.map((s, i) => (
-            <motion.div key={s.title} variants={item} className="h-full">
-              <ServiceCard service={s} index={i} />
+            <motion.div key={i} variants={item} className="h-full">
+              <ServiceCard service={{ ...s, ...sv.items[i] }} index={i} labels={sv} />
             </motion.div>
           ))}
         </motion.div>

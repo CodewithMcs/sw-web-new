@@ -1,0 +1,166 @@
+// Pre-renders one static HTML page per language after `vite build`:
+//   dist/index.html (English), dist/ta/index.html, dist/hi/index.html
+// Each page gets its own <html lang>, title, description, canonical URL,
+// hreflang links, social tags and structured data, and the full page content,
+// so search engines can read every language without running JavaScript.
+// Also writes dist/sitemap.xml and dist/robots.txt.
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const dist = resolve(root, 'dist')
+const ssrDir = resolve(root, 'dist-ssr')
+
+const { render, LANGS, site } = await import(pathToFileURL(resolve(ssrDir, 'entry-server.js')).href)
+const template = await readFile(resolve(dist, 'index.html'), 'utf8')
+
+const base = site.url.replace(/\/$/, '')
+const abs = (path) => `${base}${path}`
+const esc = (s) =>
+  String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+// Extra fonts so Tamil and Hindi headings and text render well.
+const langFonts = {
+  ta: 'https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600&display=swap',
+  hi: 'https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@500;600&display=swap',
+}
+
+function structuredData(lang) {
+  const t = lang.dict
+  const url = abs(lang.path)
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${base}/#organization`,
+        name: site.name,
+        alternateName: LANGS.map((l) => l.dict.meta.siteName).filter((n) => n !== site.name),
+        url: `${base}/`,
+        logo: abs('/og-image.png'),
+        image: abs('/og-image.png'),
+        description: LANGS[0].dict.meta.description,
+        sameAs: [site.instagramUrl],
+        areaServed: [
+          { '@type': 'State', name: 'Tamil Nadu' },
+          { '@type': 'Country', name: 'India' },
+          'Worldwide',
+        ],
+        knowsAbout: [
+          'Casting',
+          'Talent discovery',
+          'Tamil cinema',
+          'Film auditions',
+          'Artist management',
+          'Brand collaborations',
+          'Celebrity coordination',
+        ],
+        knowsLanguage: LANGS.map((l) => l.code),
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${base}/#website`,
+        url: `${base}/`,
+        name: site.name,
+        inLanguage: LANGS.map((l) => l.code),
+        publisher: { '@id': `${base}/#organization` },
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: t.meta.title,
+        description: t.meta.description,
+        inLanguage: lang.code,
+        isPartOf: { '@id': `${base}/#website` },
+        about: { '@id': `${base}/#organization` },
+        primaryImageOfPage: abs('/og-image.png'),
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        inLanguage: lang.code,
+        mainEntity: t.faq.items.map((it) => ({
+          '@type': 'Question',
+          name: it.q,
+          acceptedAnswer: { '@type': 'Answer', text: it.a },
+        })),
+      },
+    ],
+  }
+  // Keep "</script>" sequences out of the inline JSON.
+  return JSON.stringify(data).replace(/</g, '\\u003c')
+}
+
+function head(lang) {
+  const t = lang.dict
+  const url = abs(lang.path)
+  const image = abs('/og-image.png')
+  const others = LANGS.filter((l) => l.code !== lang.code)
+  return [
+    `<title>${esc(t.meta.title)}</title>`,
+    `<meta name="description" content="${esc(t.meta.description)}" />`,
+    `<link rel="canonical" href="${url}" />`,
+    ...LANGS.map((l) => `<link rel="alternate" hreflang="${l.code}" href="${abs(l.path)}" />`),
+    `<link rel="alternate" hreflang="x-default" href="${abs('/')}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="${esc(t.meta.siteName)}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:title" content="${esc(t.meta.title)}" />`,
+    `<meta property="og:description" content="${esc(t.meta.description)}" />`,
+    `<meta property="og:image" content="${image}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${esc(site.name)}" />`,
+    `<meta property="og:locale" content="${t.meta.ogLocale}" />`,
+    ...others.map((l) => `<meta property="og:locale:alternate" content="${l.dict.meta.ogLocale}" />`),
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${esc(t.meta.title)}" />`,
+    `<meta name="twitter:description" content="${esc(t.meta.description)}" />`,
+    `<meta name="twitter:image" content="${image}" />`,
+    `<script type="application/ld+json">${structuredData(lang)}</script>`,
+  ].join('\n    ')
+}
+
+function page(lang) {
+  const fonts = langFonts[lang.code] ? `<link href="${langFonts[lang.code]}" rel="stylesheet" />` : ''
+  const out = template
+    .replace(/<html lang="[^"]*">/, `<html lang="${lang.code}">`)
+    .replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, head(lang))
+    .replace('<!--fonts-->', fonts)
+    .replace('<!--app-->', render(lang.code))
+  if (out.includes('<!--app-->') || out.includes('<!--seo-->')) throw new Error('Template markers not replaced')
+  return out
+}
+
+for (const lang of LANGS) {
+  const file = resolve(dist, `.${lang.path}index.html`)
+  await mkdir(dirname(file), { recursive: true })
+  await writeFile(file, page(lang))
+  console.log(`prerendered ${lang.code} → ${file.replace(root + '/', '')}`)
+}
+
+// Sitemap with hreflang alternates for every language version.
+const today = new Date().toISOString().slice(0, 10)
+const alternates = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${abs(l.path)}" />`)
+  .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${abs('/')}" />`)
+  .join('\n')
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${LANGS.map(
+  (l) => `  <url>
+    <loc>${abs(l.path)}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>${l.code === 'en' ? '1.0' : '0.9'}</priority>
+${alternates}
+  </url>`,
+).join('\n')}
+</urlset>
+`
+await writeFile(resolve(dist, 'sitemap.xml'), sitemap)
+await writeFile(resolve(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${abs('/sitemap.xml')}\n`)
+console.log('wrote sitemap.xml and robots.txt')
+
+await rm(ssrDir, { recursive: true, force: true })

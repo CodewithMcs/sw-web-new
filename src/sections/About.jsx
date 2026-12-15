@@ -4,20 +4,21 @@ import { ArrowRight, Heart, Users } from 'lucide-react'
 import SmartImage from '../components/SmartImage'
 import { img } from '../data/site'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
+import { useI18n } from '../i18n'
 
 // Demo stock photography (Unsplash).
-const collage = [
-  { src: img('1497015289639-54688650d173', 1100, 1300), alt: 'Cinema camera rig on a film set (demo image)', label: 'On Set' },
-  { src: img('1440404653325-ab127d49abc1', 700, 520), alt: 'Vintage film projectors and reels (demo image)', label: 'The Craft' },
-  { src: img('1515634928627-2a4e0dae3ddf', 700, 520), alt: 'Clapperboard slate held up during a shoot (demo image)', label: 'Take One' },
+const collageImages = [
+  img('1497015289639-54688650d173', 1100, 1300),
+  img('1440404653325-ab127d49abc1', 700, 520),
+  img('1515634928627-2a4e0dae3ddf', 700, 520),
 ]
-
-const pillars = [
-  { icon: Users, title: 'Artists & Creators', text: 'Actors, models, performers and creative personalities.' },
-  { icon: Heart, title: 'Brands & Productions', text: 'Projects looking for the right face and voice.' },
-]
+const pillarIcons = [Users, Heart]
 
 export default function About() {
+  const { t } = useI18n()
+  const a = t.about
+  const collage = collageImages.map((src, i) => ({ src, alt: `${a.collage[i].alt} (${t.demoImage})`, label: a.collage[i].label }))
+  const pillars = a.pillars.map((p, i) => ({ ...p, icon: pillarIcons[i] }))
   const ref = useRef(null)
   const { container, item, viewport, reduce } = useScrollAnimation()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
@@ -31,22 +32,20 @@ export default function About() {
         {/* Copy */}
         <motion.div variants={container} initial="hidden" whileInView="show" viewport={viewport}>
           <motion.span variants={item} className="eyebrow">
-            <span className="size-2 rounded-full bg-gold shadow-[0_0_10px_2px_rgb(245_166_35/0.6)]" /> About Sunshine
+            <span className="size-2 rounded-full bg-gold shadow-[0_0_10px_2px_rgb(245_166_35/0.6)]" /> {a.eyebrow}
           </motion.span>
           <motion.h2
             variants={item}
             className="mt-5 font-display text-[2.1rem] leading-[1.08] font-medium tracking-tight text-balance sm:text-5xl lg:text-[3.4rem]"
           >
-            Connecting Talent with <em className="text-gradient italic">Opportunities.</em>
+            {a.h2[0]}
+            <em className="text-gradient italic">{a.h2[1]}</em>
           </motion.h2>
           <motion.p variants={item} className="mt-6 text-lg leading-relaxed text-muted">
-            Sunshine Cast &amp; Celeb brings talent, creativity, and opportunities together. We aim to create
-            meaningful connections between artists, casting opportunities, brands, and the entertainment
-            industry.
+            {a.p1}
           </motion.p>
           <motion.p variants={item} className="mt-4 leading-relaxed text-muted">
-            Every great project starts with the right people. We listen closely, understand what a role or
-            campaign truly needs, and help bring the right talent into the frame.
+            {a.p2}
           </motion.p>
 
           <motion.div variants={item} className="mt-9 grid gap-4 sm:grid-cols-2">
@@ -64,7 +63,7 @@ export default function About() {
           </motion.div>
 
           <motion.a variants={item} href="#services" className="btn-primary group mt-9">
-            Learn More <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+            {a.cta} <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </motion.a>
         </motion.div>
 

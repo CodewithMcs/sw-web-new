@@ -4,39 +4,34 @@ import SectionTitle from '../components/SectionTitle'
 import TiltCard from '../components/TiltCard'
 import { GradientBlobs } from '../components/FloatingElements'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
+import { useI18n } from '../i18n'
 
 const features = [
   {
     icon: Gem,
-    title: 'Talent-First Approach',
-    text: 'Artists are at the heart of everything we do — their strengths, comfort and growth come first.',
     grad: 'from-[#FFC24B] to-[#F5A623]',
     bg: 'bg-lavender',
   },
   {
     icon: Lightbulb,
-    title: 'Creative Opportunities',
-    text: 'We look for projects where talent can genuinely shine and creativity has room to breathe.',
     grad: 'from-[#FFE3A3] to-[#FF8A3D]',
     bg: 'bg-blush',
   },
   {
     icon: ShieldCheck,
-    title: 'Professional Coordination',
-    text: 'Clear communication and organised coordination, so every collaboration runs smoothly.',
     grad: 'from-[#2B2D4A] to-[#0D0E19]',
     bg: 'bg-sky',
   },
   {
     icon: Link2,
-    title: 'Meaningful Connections',
-    text: 'Thoughtful introductions between artists, brands and productions that are a real fit.',
     grad: 'from-[#FFC24B] to-[#F5A623]',
     bg: 'bg-lavender',
   },
 ]
 
 export default function WhyChooseUs() {
+  const { t } = useI18n()
+  const w = t.why
   const { container, item, viewport } = useScrollAnimation({ stagger: 0.12 })
 
   return (
@@ -45,10 +40,10 @@ export default function WhyChooseUs() {
       <div className="container-x relative">
         <div id="why-title">
           <SectionTitle
-            eyebrow="Why Sunshine"
-            title="Your Talent."
-            highlight="Our Connection."
-            text="We believe meaningful opportunities begin with the right connections, creative thinking, and a passion for talent."
+            eyebrow={w.eyebrow}
+            title={w.h2[0]}
+            highlight={w.h2[1]}
+            text={w.text}
           />
         </div>
 
@@ -59,8 +54,10 @@ export default function WhyChooseUs() {
           viewport={viewport}
           className="mt-14 grid gap-5 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4"
         >
-          {features.map(({ icon: Icon, title, text, grad, bg }, i) => (
-            <motion.div key={title} variants={item} className={i % 2 ? 'lg:mt-12' : ''}>
+          {features.map(({ icon: Icon, grad, bg }, i) => {
+            const { title, text } = w.items[i]
+            return (
+            <motion.div key={i} variants={item} className={i % 2 ? 'lg:mt-12' : ''}>
               <TiltCard max={8} className="h-full">
                 <div className="glass group relative h-full rounded-3xl p-7 shadow-soft transition-shadow duration-500 hover:shadow-lift">
                   {/* Floating 3D icon stack */}
@@ -79,7 +76,8 @@ export default function WhyChooseUs() {
                 </div>
               </TiltCard>
             </motion.div>
-          ))}
+            )
+          })}
         </motion.div>
       </div>
     </section>

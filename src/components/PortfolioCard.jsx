@@ -4,7 +4,7 @@ import SmartImage from './SmartImage'
 
 const ratio = { tall: 'aspect-[3/4]', wide: 'aspect-[4/3]', square: 'aspect-square' }
 
-export default function PortfolioCard({ item, onOpen }) {
+export default function PortfolioCard({ item, onOpen, labels }) {
   return (
     <motion.figure
       layout
@@ -17,12 +17,12 @@ export default function PortfolioCard({ item, onOpen }) {
       <button
         type="button"
         onClick={() => onOpen(item)}
-        aria-label={`Open preview: ${item.title}`}
+        aria-label={`${labels.open}: ${item.title}`}
         className="group relative block w-full overflow-hidden rounded-md bg-black text-left ring-1 ring-white/10 transition-all duration-500 hover:-translate-y-1.5 hover:ring-gold/60 hover:shadow-[0_30px_60px_-25px_rgb(255_194_75/0.35)]"
       >
         <SmartImage
           src={item.image}
-          alt={`${item.title} — demo image`}
+          alt={`${item.title} — ${labels.demoImage}`}
           className={`${ratio[item.size]} w-full bg-black!`}
           imgClassName="[filter:contrast(1.15)_saturate(0.7)_sepia(0.35)_brightness(0.85)] transition-[filter,transform] duration-700 group-hover:scale-[1.06] group-hover:[filter:contrast(1.08)_saturate(1)_sepia(0.1)_brightness(1)]"
         />
@@ -31,7 +31,7 @@ export default function PortfolioCard({ item, onOpen }) {
         <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-ink/65 to-transparent p-4 pt-12 text-white opacity-100 transition-opacity duration-500 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100">
           <span>
             <span className="block text-[0.68rem] font-semibold tracking-[0.14em] text-white/75 uppercase">
-              {item.category}
+              {item.categoryLabel}
             </span>
             <span className="mt-0.5 block font-display text-lg">{item.title}</span>
           </span>

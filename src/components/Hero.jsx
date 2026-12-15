@@ -2,14 +2,16 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { ArrowRight, Clapperboard, Sparkles } from 'lucide-react'
 import Viewfinder from './Viewfinder'
 import { img, site } from '../data/site'
+import { useI18n } from '../i18n'
 
 const ease = [0.22, 1, 0.36, 1]
-const categories = ['Actors', 'Models', 'Performers', 'Influencers', 'Creative Artists']
 
 // Camera operator filming an actress on set (Unsplash, demo image).
 const heroImage = img('1532800783378-1bed60adaf58', 2000)
 
 export default function Hero() {
+  const { t } = useI18n()
+  const h = t.hero
   const reduce = useReducedMotion()
   const { scrollY } = useScroll()
   const bgY = useTransform(scrollY, [0, 800], [0, reduce ? 0 : 160])
@@ -29,7 +31,7 @@ export default function Hero() {
       <motion.div style={{ y: bgY, scale: bgScale }} className="absolute inset-0 -z-20">
         <motion.img
           src={heroImage}
-          alt="Camera operator filming an actress on a film set (demo image)"
+          alt={`${h.imageAlt} (${t.demoImage})`}
           fetchPriority="high"
           initial={{ scale: reduce ? 1 : 1.12 }}
           animate={{ scale: 1 }}
@@ -53,47 +55,48 @@ export default function Hero() {
 
       <motion.div style={{ y: textY, opacity: fadeOut }} className="container-x relative pt-36 pb-[12vh] lg:pb-[14vh]">
         <motion.span {...fade(0)} className="eyebrow text-gold!">
-          <span className="size-2 rounded-full bg-gold shadow-[0_0_10px_2px_rgb(245_166_35/0.6)]" /> Casting · Talent · Celebrity
+          <span className="size-2 rounded-full bg-gold shadow-[0_0_10px_2px_rgb(245_166_35/0.6)]" /> {h.eyebrow}
         </motion.span>
 
         <motion.h1
           {...fade(0.12)}
           className="mt-6 max-w-3xl font-display text-[3rem] leading-[1.02] font-medium tracking-[-0.02em] text-balance sm:text-7xl lg:text-[6.2rem]"
         >
-          Where <em className="text-gradient italic">Talent</em> Meets Opportunity.
+          {h.h1[0]}
+          <em className="text-gradient italic">{h.h1[1]}</em>
+          {h.h1[2]}
         </motion.h1>
 
         <motion.p {...fade(0.25)} className="mt-6 max-w-xl text-base leading-relaxed text-pretty text-white/75 sm:text-lg">
-          Discover exceptional talent, connect with creative personalities, and bring extraordinary entertainment
-          opportunities to life.
+          {h.text}
         </motion.p>
 
         <motion.div {...fade(0.38)} className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a
             href={site.exploreTalentUrl}
             target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary group h-14 px-8 text-[0.95rem]"
+            rel="noopener"
+            className="btn-primary group min-h-14 px-8 py-3 text-center text-[0.95rem]"
           >
-            Explore Talent
+            {h.explore}
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </a>
           <a
             href="#contact"
-            className="btn h-14 border border-white/60 px-8 text-[0.95rem] text-white backdrop-blur-sm hover:-translate-y-0.5 hover:border-gold hover:text-gold"
+            className="btn min-h-14 py-3 text-center border border-white/60 px-8 text-[0.95rem] text-white backdrop-blur-sm hover:-translate-y-0.5 hover:border-gold hover:text-gold"
           >
-            Let&apos;s Collaborate
+            {h.collaborate}
           </a>
         </motion.div>
 
         <motion.div {...fade(0.5)} className="mt-12 flex flex-col gap-6 border-t border-white/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <ul aria-label="Talent categories" className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium tracking-[0.18em] text-white/60 uppercase">
-            {categories.map((c) => (
+          <ul aria-label={h.categoriesLabel} className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium tracking-[0.18em] text-white/60 uppercase">
+            {h.categories.map((c) => (
               <li key={c}>{c}</li>
             ))}
           </ul>
           <span className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-gold uppercase">
-            <Clapperboard className="size-4" /> Now Casting
+            <Clapperboard className="size-4" /> {h.nowCasting}
             <Sparkles className="size-3.5" />
           </span>
         </motion.div>

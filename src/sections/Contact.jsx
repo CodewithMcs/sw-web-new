@@ -5,13 +5,14 @@ import ContactForm from '../components/ContactForm'
 import { GradientBlobs, Orb, Ring } from '../components/FloatingElements'
 import { site, whatsappHref } from '../data/site'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
+import { useI18n } from '../i18n'
 
-const channels = [
+const getChannels = (t) => [
   {
     icon: FaWhatsapp,
-    label: site.whatsappNumber ? 'Chat on WhatsApp' : 'Message us',
-    sub: site.whatsappNumber ? 'Quick replies for casting queries' : 'WhatsApp details coming soon — DM us on Instagram',
-    href: whatsappHref,
+    label: site.whatsappNumber ? t.contact.whatsapp : t.contact.message,
+    sub: site.whatsappNumber ? t.contact.whatsappSub : t.contact.messageSub,
+    href: whatsappHref(t.whatsappText),
     tint: 'from-[#5fd58b] to-[#25b364]',
   },
   {
@@ -23,7 +24,7 @@ const channels = [
   },
   {
     icon: Mail,
-    label: 'Email',
+    label: t.contact.email,
     sub: site.email,
     href: `mailto:${site.email}`,
     tint: 'from-[#2B2D4A] to-[#0D0E19]',
@@ -31,6 +32,9 @@ const channels = [
 ]
 
 export default function Contact() {
+  const { t } = useI18n()
+  const c = t.contact
+  const channels = getChannels(t)
   const { container, item, viewport } = useScrollAnimation()
 
   return (
@@ -42,16 +46,17 @@ export default function Contact() {
       <div className="container-x relative grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <motion.div variants={container} initial="hidden" whileInView="show" viewport={viewport} className="lg:pt-6">
           <motion.span variants={item} className="eyebrow">
-            <span className="size-2 rounded-full bg-gold shadow-[0_0_10px_2px_rgb(245_166_35/0.6)]" /> Contact
+            <span className="size-2 rounded-full bg-gold shadow-[0_0_10px_2px_rgb(245_166_35/0.6)]" /> {c.eyebrow}
           </motion.span>
           <motion.h2
             variants={item}
             className="mt-5 font-display text-[2.1rem] leading-[1.08] font-medium tracking-tight text-balance sm:text-5xl lg:text-[3.4rem]"
           >
-            Let&apos;s Create Something <em className="text-gradient italic">Extraordinary.</em>
+            {c.h2[0]}
+            <em className="text-gradient italic">{c.h2[1]}</em>
           </motion.h2>
           <motion.p variants={item} className="mt-6 max-w-md text-lg leading-relaxed text-muted">
-            Have a casting requirement, collaboration idea, or talent opportunity? We&apos;d love to hear from you.
+            {c.text}
           </motion.p>
 
           <motion.ul variants={item} className="mt-10 grid gap-3">

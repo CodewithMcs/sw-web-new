@@ -1,38 +1,31 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { CheckCircle2, ChevronDown, Loader2, Send } from 'lucide-react'
-
-const inquiryTypes = [
-  'Casting requirement',
-  'Talent registration',
-  'Brand collaboration',
-  'Celebrity coordination',
-  'Event appearance',
-  'Other',
-]
+import { useI18n } from '../i18n'
 
 const empty = { name: '', email: '', phone: '', type: '', message: '' }
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const phoneRe = /^[+()\-\s\d]{7,20}$/
 
-function validate(v) {
+function validate(v, m) {
   const e = {}
-  if (!v.name.trim()) e.name = 'Please enter your full name.'
-  else if (v.name.trim().length < 2) e.name = 'Name looks too short.'
-  if (!v.email.trim()) e.email = 'Please enter your email address.'
-  else if (!emailRe.test(v.email.trim())) e.email = 'Please enter a valid email address.'
-  if (v.phone.trim() && !phoneRe.test(v.phone.trim())) e.phone = 'Please enter a valid phone number.'
-  if (!v.type) e.type = 'Please choose an inquiry type.'
-  if (!v.message.trim()) e.message = 'Please add a short message.'
-  else if (v.message.trim().length < 10) e.message = 'Message should be at least 10 characters.'
+  if (!v.name.trim()) e.name = m.name
+  else if (v.name.trim().length < 2) e.name = m.nameShort
+  if (!v.email.trim()) e.email = m.email
+  else if (!emailRe.test(v.email.trim())) e.email = m.emailBad
+  if (v.phone.trim() && !phoneRe.test(v.phone.trim())) e.phone = m.phoneBad
+  if (!v.type) e.type = m.type
+  if (!v.message.trim()) e.message = m.message
+  else if (v.message.trim().length < 10) e.message = m.messageShort
   return e
 }
 
 function Field({ id, label, required, error, children }) {
+  const { t } = useI18n()
   return (
     <div>
       <label htmlFor={id} className="mb-2 block text-sm font-semibold text-ink">
-        {label} {required ? <span className="text-accent">*</span> : <span className="font-normal text-muted">(optional)</span>}
+        {label} {required ? <span className="text-accent">*</span> : <span className="font-normal text-muted">{t.form.optional}</span>}
       </label>
       {children}
       <AnimatePresence>
@@ -58,6 +51,8 @@ const inputCls = (err) =>
   }`
 
 export default function ContactForm() {
+  const { t } = useI18n()
+  const f = t.form
   const [values, setValues] = useState(empty)
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | loading | success
@@ -65,12 +60,12 @@ export default function ContactForm() {
   const update = (k) => (e) => {
     const next = { ...values, [k]: e.target.value }
     setValues(next)
-    if (errors[k]) setErrors((prev) => ({ ...prev, [k]: validate(next)[k] }))
+    if (errors[k]) setErrors((prev) => ({ ...prev, [k]: validate(next, f.errors)[k] }))
   }
 
   const onSubmit = (e) => {
     e.preventDefault()
-    const found = validate(values)
+    const found = validate(values, f.errors)
     setErrors(found)
     if (Object.keys(found).length) {
       document.getElementById(`cf-${Object.keys(found)[0]}`)?.focus()
@@ -101,13 +96,12 @@ export default function ContactForm() {
             <span className="grid size-20 place-items-center rounded-full bg-gradient-to-br from-lavender to-sky shadow-lift">
               <CheckCircle2 className="size-10 text-accent" />
             </span>
-            <h3 className="mt-6 font-display text-3xl font-medium">Thank you!</h3>
+            <h3 className="mt-6 font-display text-3xl font-medium">{f.thanks}</h3>
             <p className="mt-3 max-w-sm text-muted">
-              Your details passed validation. This is a demo form, so your message has not been sent — please
-              reach out on Instagram or WhatsApp to connect directly.
+              {f.thanksText}
             </p>
             <button type="button" onClick={() => setStatus('idle')} className="btn-ghost mt-7">
-              Send another inquiry
+              {f.again}
             </button>
           </motion.div>
         ) : (
@@ -121,46 +115,46 @@ export default function ContactForm() {
             className="grid gap-5"
           >
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field id="cf-name" label="Full Name" required error={errors.name}>
-                <input id="cf-name" name="name" autoComplete="name" placeholder="Your full name" value={values.name} onChange={update('name')} className={inputCls(errors.name)} {...aria('name')} />
+              <Field id="cf-name" label={f.name} required error={errors.name}>
+                <input id="cf-name" name="name" autoComplete="name" placeholder={f.namePh} value={values.name} onChange={update('name')} className={inputCls(errors.name)} {...aria('name')} />
               </Field>
-              <Field id="cf-email" label="Email Address" required error={errors.email}>
+              <Field id="cf-email" label={f.email} required error={errors.email}>
                 <input id="cf-email" name="email" type="email" autoComplete="email" inputMode="email" placeholder="you@email.com" value={values.email} onChange={update('email')} className={inputCls(errors.email)} {...aria('email')} />
               </Field>
             </div>
             <div className="grid gap-5 sm:grid-cols-2">
-              <Field id="cf-phone" label="Phone Number" error={errors.phone}>
+              <Field id="cf-phone" label={f.phone} error={errors.phone}>
                 <input id="cf-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="+91 00000 00000" value={values.phone} onChange={update('phone')} className={inputCls(errors.phone)} {...aria('phone')} />
               </Field>
-              <Field id="cf-type" label="Inquiry Type" required error={errors.type}>
+              <Field id="cf-type" label={f.type} required error={errors.type}>
                 <div className="relative">
                   <select id="cf-type" name="type" value={values.type} onChange={update('type')} className={`${inputCls(errors.type)} appearance-none pr-10 ${values.type ? '' : 'text-muted/80'}`} {...aria('type')}>
-                    <option value="" disabled>Select an option</option>
-                    {inquiryTypes.map((t) => (
-                      <option key={t} value={t} className="text-ink">{t}</option>
+                    <option value="" disabled>{f.typePh}</option>
+                    {f.types.map((x) => (
+                      <option key={x} value={x} className="text-ink">{x}</option>
                     ))}
                   </select>
                   <ChevronDown aria-hidden className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-muted" />
                 </div>
               </Field>
             </div>
-            <Field id="cf-message" label="Message" required error={errors.message}>
-              <textarea id="cf-message" name="message" rows={5} placeholder="Tell us about your project, role or idea…" value={values.message} onChange={update('message')} className={`${inputCls(errors.message)} resize-none`} {...aria('message')} />
+            <Field id="cf-message" label={f.message} required error={errors.message}>
+              <textarea id="cf-message" name="message" rows={5} placeholder={f.messagePh} value={values.message} onChange={update('message')} className={`${inputCls(errors.message)} resize-none`} {...aria('message')} />
             </Field>
 
             <button type="submit" disabled={status === 'loading'} className="btn-primary h-14 w-full text-[0.95rem] disabled:cursor-wait disabled:opacity-80">
               {status === 'loading' ? (
                 <>
-                  <Loader2 className="size-4 animate-spin" /> Sending…
+                  <Loader2 className="size-4 animate-spin" /> {f.sending}
                 </>
               ) : (
                 <>
-                  Send Inquiry <Send className="size-4" />
+                  {f.send} <Send className="size-4" />
                 </>
               )}
             </button>
             <p className="text-center text-xs text-muted">
-              Demo form — submissions are validated in your browser only and are not sent.
+              {f.note}
             </p>
           </motion.form>
         )}

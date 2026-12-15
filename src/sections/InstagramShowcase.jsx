@@ -6,8 +6,11 @@ import SmartImage from '../components/SmartImage'
 import { instagramTiles } from '../data/portfolio'
 import { site } from '../data/site'
 import { useScrollAnimation } from '../hooks/useScrollAnimation'
+import { useI18n } from '../i18n'
 
 export default function InstagramShowcase() {
+  const { t } = useI18n()
+  const ig = t.instagram
   const { container, item, viewport } = useScrollAnimation({ stagger: 0.07 })
 
   return (
@@ -19,9 +22,9 @@ export default function InstagramShowcase() {
               align="left"
               className="text-center lg:text-left"
               eyebrow={site.instagramHandle}
-              title="Stay Connected with"
-              highlight="Sunshine."
-              text="Follow our journey, explore creative moments, and stay updated with talent and entertainment highlights."
+              title={ig.h2[0]}
+              highlight={ig.h2[1]}
+              text={ig.text}
             />
           </div>
           <a
@@ -30,7 +33,7 @@ export default function InstagramShowcase() {
             rel="noopener noreferrer"
             className="btn group shrink-0 bg-gradient-to-r from-[#F5A623] via-[#FF8A3D] to-[#FFC24B] px-7 text-white shadow-[0_14px_34px_-12px_rgb(245_166_35/0.8)] hover:-translate-y-0.5"
           >
-            <FaInstagram className="size-5" /> Follow Us on Instagram
+            <FaInstagram className="size-5" /> {ig.follow}
             <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
@@ -48,7 +51,7 @@ export default function InstagramShowcase() {
                 href={site.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`View ${site.name} on Instagram`}
+                aria-label={ig.tileLabel}
                 className="group relative block overflow-hidden rounded-2xl shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lift"
               >
                 <SmartImage src={src} alt="" className="aspect-square" imgClassName="group-hover:scale-110" />
@@ -63,7 +66,7 @@ export default function InstagramShowcase() {
           ))}
         </motion.ul>
         <p className="mt-14 text-center text-xs text-muted">
-          Static preview with sample imagery — visit Instagram for the latest posts.
+          {ig.note}
         </p>
       </div>
     </section>

@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Minus } from 'lucide-react'
 import TiltCard from './TiltCard'
 
-export default function ServiceCard({ service, index }) {
+export default function ServiceCard({ service, index, labels }) {
   const [open, setOpen] = useState(false)
   const Icon = service.icon
   const detailId = `service-detail-${index}`
@@ -57,7 +57,7 @@ export default function ServiceCard({ service, index }) {
           aria-controls={detailId}
           className="mt-auto inline-flex min-h-11 items-center gap-2 self-start pt-6 text-sm font-semibold text-accent"
         >
-          {open ? 'Show Less' : 'Learn More'}
+          {open ? labels.showLess : labels.learnMore}
           <span className="grid size-7 place-items-center rounded-full bg-white shadow-soft transition-transform duration-300 group-hover:translate-x-1">
             {open ? <Minus className="size-3.5" /> : <ArrowUpRight className="size-3.5" />}
           </span>
