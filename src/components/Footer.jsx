@@ -98,12 +98,12 @@ export default function Footer() {
       <div className="container-x border-t border-white/10 py-8">
         <LanguageSwitcher variant="grid" dark className="[&_ul]:grid-cols-2 sm:[&_ul]:grid-cols-5" />
       </div>
-      <div className="container-x flex flex-col items-center justify-between gap-4 border-t border-white/10 py-6 text-xs text-white/50 sm:flex-row">
+      <div className="container-x flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 pb-36 text-center text-xs leading-relaxed text-white/50 sm:flex-row sm:text-left lg:pb-6">
         <p suppressHydrationWarning>© {year} {site.name}. {ft.rights}</p>
         <nav aria-label={ft.legal} className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
           <a href="/privacy/" hrefLang="en" className="hover:text-gold">{ft.privacy}</a>
           <a href="/terms/" hrefLang="en" className="hover:text-gold">{ft.terms}</a>
-          <span className="text-white/35">{ft.demo}</span>
+          <span className="basis-full text-center text-white/35 sm:basis-auto">{ft.demo}</span>
         </nav>
         <a href="#home" className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-gold">
           {ft.top} <ArrowUp className="size-3.5" />
