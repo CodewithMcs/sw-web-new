@@ -4,11 +4,9 @@ import Hero from './components/Hero'
 import Footer from './components/Footer'
 import CinemaIntro from './components/CinemaIntro'
 import FloatingActions from './components/FloatingActions'
-import FilmStripBand from './components/FilmStripBand'
 import About from './sections/About'
 import Services from './sections/Services'
 import Shinewoods from './sections/Shinewoods'
-import Reach from './sections/Reach'
 import WhyChooseUs from './sections/WhyChooseUs'
 import Portfolio from './sections/Portfolio'
 import InstagramShowcase from './sections/InstagramShowcase'
@@ -30,11 +28,9 @@ function Page() {
       <Navbar />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <FilmStripBand />
         <About />
         <Services />
         <Shinewoods />
-        <Reach />
         <WhyChooseUs />
         <Portfolio />
         <InstagramShowcase />

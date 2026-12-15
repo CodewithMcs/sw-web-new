@@ -2,17 +2,10 @@
 
 export function GradientBlobs({ className = '' }) {
   return (
-    <div aria-hidden className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}>
-      <div className="animate-blob absolute -top-24 -left-24 size-[28rem] rounded-full bg-lavender blur-3xl" />
-      <div
-        className="animate-blob absolute top-1/3 -right-32 size-[26rem] rounded-full bg-sky blur-3xl"
-        style={{ animationDelay: '-6s' }}
-      />
-      <div
-        className="animate-blob absolute -bottom-32 left-1/3 size-[24rem] rounded-full bg-blush blur-3xl"
-        style={{ animationDelay: '-12s' }}
-      />
-    </div>
+    <div
+      aria-hidden
+      className={`pointer-events-none absolute inset-0 bg-[radial-gradient(40%_35%_at_10%_10%,rgb(245_166_35/0.12),transparent_70%),radial-gradient(35%_35%_at_95%_40%,rgb(255_138_61/0.08),transparent_70%),radial-gradient(35%_30%_at_40%_100%,rgb(245_166_35/0.08),transparent_70%)] ${className}`}
+    />
   )
 }
 

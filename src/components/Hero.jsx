@@ -7,7 +7,8 @@ import { useI18n } from '../i18n'
 const ease = [0.22, 1, 0.36, 1]
 
 // Camera operator filming an actress on set (Unsplash, demo image).
-const heroImage = img('1532800783378-1bed60adaf58', 2000)
+const heroId = '1532800783378-1bed60adaf58'
+const heroSrcSet = [640, 1024, 1440, 1920].map((w) => `${img(heroId, w)} ${w}w`).join(', ')
 
 export default function Hero() {
   const { t } = useI18n()
@@ -15,28 +16,28 @@ export default function Hero() {
   const reduce = useReducedMotion()
   const { scrollY } = useScroll()
   const bgY = useTransform(scrollY, [0, 800], [0, reduce ? 0 : 160])
-  const bgScale = useTransform(scrollY, [0, 800], [1.08, reduce ? 1.08 : 1.18])
+  const bgScale = useTransform(scrollY, [0, 800], [1, reduce ? 1 : 1.08])
   const textY = useTransform(scrollY, [0, 600], [0, reduce ? 0 : 70])
   const fadeOut = useTransform(scrollY, [0, 500], [1, reduce ? 1 : 0.2])
 
   const fade = (delay) => ({
     initial: reduce ? { opacity: 0 } : { opacity: 0, y: 30 },
     animate: { opacity: 1, y: 0 },
-    transition: { duration: 1, delay: 1.1 + delay, ease },
+    transition: { duration: 1, delay: 0.25 + delay, ease },
   })
 
   return (
     <section id="home" className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-espresso text-white">
-      {/* Background photo with slow push-in + scroll parallax */}
+      {/* Background photo with a slow push-in and scroll parallax */}
       <motion.div style={{ y: bgY, scale: bgScale }} className="absolute inset-0 -z-20">
-        <motion.img
-          src={heroImage}
+        <img
+          src={img(heroId, 1440)}
+          srcSet={heroSrcSet}
+          sizes="100vw"
           alt={`${h.imageAlt} (${t.demoImage})`}
           fetchPriority="high"
-          initial={{ scale: reduce ? 1 : 1.12 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 6, ease: 'easeOut' }}
-          className="h-full w-full object-cover object-[60%_30%] [filter:contrast(1.1)_saturate(0.9)_sepia(0.28)_brightness(0.9)]"
+          decoding="async"
+          className="hero-still h-full w-full object-cover object-[60%_30%] [filter:contrast(1.1)_saturate(0.9)_sepia(0.28)_brightness(0.9)]"
         />
       </motion.div>
 

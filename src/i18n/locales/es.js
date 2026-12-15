@@ -1,12 +1,10 @@
 // Español — served at "/es/". Same structure as en.js.
 export default {
   meta: {
-    title: 'Sunshine Cast & Celeb | Casting, talento y oportunidades de cine en Tamil Nadu, India',
-    description:
-      'Casting y conexiones de talento para cine, publicidad y sesiones. Sunshine Cast & Celeb conecta actores, modelos y caras nuevas con oportunidades en Tamil Nadu, India y todo el mundo. Descubre talento en Shinewoods.',
+    title: 'Sunshine Cast & Celeb | Casting, talento y oportunidades de cine en todo el mundo',
+    description: 'Casting y conexión de talento para cine, publicidad y sesiones de fotos en todo el mundo. Sunshine Cast & Celeb conecta a actores, modelos, caras nuevas y buscadores de talento con oportunidades en todo el mundo. Descubre talento en Shinewoods.',
     siteName: 'Sunshine Cast & Celeb',
   },
-
   skip: 'Ir al contenido',
   langLabel: 'Idioma',
   nav: {
@@ -27,38 +25,57 @@ export default {
   logoLabel: 'Sunshine Cast & Celeb — volver arriba',
   demoImage: 'imagen de muestra',
   close: 'Cerrar',
-
   hero: {
     eyebrow: 'Casting · Talento · Cine',
     h1: ['Donde el ', 'talento', ' encuentra la oportunidad.'],
-    text: 'Descubre talento excepcional para cine, publicidad y sesiones — desde Tamil Nadu a toda la India y el mundo. Conectamos a los artistas con quienes los buscan.',
+    text: 'Descubre talento excepcional para cine, publicidad y sesiones de fotos, en cualquier parte del mundo. Conectamos a los artistas con quienes los están buscando.',
     explore: 'Ver talento en Shinewoods',
     collaborate: 'Colaboremos',
     imageAlt: 'Operador de cámara filmando a una actriz en un set de rodaje',
     categoriesLabel: 'Categorías de talento',
-    categories: ['Actores', 'Modelos', 'Caras nuevas', 'Artistas escénicos', 'Técnicos'],
+    categories: [
+      'Actores',
+      'Modelos',
+      'Caras nuevas',
+      'Artistas escénicos',
+      'Técnicos',
+    ],
     nowCasting: 'Casting abierto',
   },
-
-  reel: { label: 'Rollo de película con momentos destacados' },
-
+  reel: {
+    label: 'Rollo de película con momentos destacados',
+  },
   about: {
     eyebrow: 'Sobre Sunshine',
     h2: ['Conectamos el talento con ', 'oportunidades.'],
     p1: 'Sunshine Cast & Celeb reúne talento, creatividad y oportunidades. Creamos conexiones significativas entre artistas, equipos de casting, marcas y la industria del cine y el entretenimiento.',
     p2: 'Todo gran proyecto empieza con las personas adecuadas. Escuchamos con atención, entendemos lo que realmente necesita un papel o una campaña y ayudamos a poner el talento adecuado en el encuadre.',
     pillars: [
-      { title: 'Artistas y creadores', text: 'Actores, modelos, caras nuevas, artistas escénicos y técnicos.' },
-      { title: 'Buscadores de talento', text: 'Directores, equipos de casting, productoras y marcas que buscan el rostro ideal.' },
+      {
+        title: 'Artistas y creadores',
+        text: 'Actores, modelos, caras nuevas, artistas escénicos y técnicos.',
+      },
+      {
+        title: 'Buscadores de talento',
+        text: 'Directores, equipos de casting, productoras y marcas que buscan el rostro ideal.',
+      },
     ],
     collage: [
-      { alt: 'Cámara de cine en un set de rodaje', label: 'En el set' },
-      { alt: 'Proyectores y bobinas de cine antiguos', label: 'El oficio' },
-      { alt: 'Claqueta levantada durante un rodaje', label: 'Toma uno' },
+      {
+        alt: 'Cámara de cine en un set de rodaje',
+        label: 'En el set',
+      },
+      {
+        alt: 'Proyectores y bobinas de cine antiguos',
+        label: 'El oficio',
+      },
+      {
+        alt: 'Claqueta levantada durante un rodaje',
+        label: 'Toma uno',
+      },
     ],
     cta: 'Saber más',
   },
-
   services: {
     eyebrow: 'Nuestros servicios',
     h2: ['Las oportunidades empiezan con la ', 'conexión adecuada.'],
@@ -98,7 +115,6 @@ export default {
       },
     ],
   },
-
   shinewoods: {
     eyebrow: 'Explora en Shinewoods',
     h2: ['Un solo lugar para el talento y ', 'quienes lo buscan.'],
@@ -114,36 +130,16 @@ export default {
         kicker: 'Para quienes buscan talento',
         title: 'Encuentra el rostro ideal',
         text: 'Directores, equipos de casting, productoras y marcas — descubre talento para tu próxima película, anuncio o sesión.',
-        points: ['Explora talento', 'Preselecciona más rápido', 'Elige con confianza'],
+        points: [
+          'Explora talento',
+          'Preselecciona más rápido',
+          'Elige con confianza',
+        ],
       },
     ],
     cta: 'Visitar Shinewoods',
     note: 'Abre shinewoods.com en una pestaña nueva.',
   },
-
-  reach: {
-    eyebrow: 'Nuestro alcance',
-    h2: ['De Tamil Nadu ', 'al mundo.'],
-    text: 'Con raíces en la cuna del cine tamil, conectamos el talento con oportunidades en toda la India y más allá.',
-    steps: [
-      {
-        place: 'Tamil Nadu',
-        title: 'Raíces en el cine tamil',
-        text: 'Chennai, Coimbatore, Madurai, Tiruchirappalli y más — talento para películas tamiles, series web, anuncios y sesiones.',
-      },
-      {
-        place: 'India',
-        title: 'Todo el cine indio',
-        text: 'Conectamos artistas con producciones en tamil, telugu, malayalam, canarés e hindi, además de marcas y eventos.',
-      },
-      {
-        place: 'Mundo',
-        title: 'Escenario global',
-        text: 'Abrimos puertas a producciones internacionales, proyectos de streaming y colaboraciones con marcas globales.',
-      },
-    ],
-  },
-
   talent: {
     eyebrow: 'Talento destacado',
     h2: ['Conoce los ', 'rostros del talento.'],
@@ -179,19 +175,29 @@ export default {
     ],
     enquire: 'Consultar por este talento',
   },
-
   why: {
     eyebrow: 'Por qué Sunshine',
     h2: ['Tu talento. ', 'Nuestra conexión.'],
     text: 'Creemos que las oportunidades valiosas nacen de las conexiones adecuadas, el pensamiento creativo y la pasión por el talento.',
     items: [
-      { title: 'El talento primero', text: 'Los artistas son el centro de todo lo que hacemos: su fuerza, su comodidad y su crecimiento van primero.' },
-      { title: 'Oportunidades creativas', text: 'Buscamos proyectos donde el talento pueda brillar de verdad y la creatividad tenga espacio para respirar.' },
-      { title: 'Coordinación profesional', text: 'Comunicación clara y coordinación ordenada para que cada colaboración fluya sin problemas.' },
-      { title: 'Conexiones con sentido', text: 'Presentaciones cuidadas entre artistas, marcas y producciones que encajan de verdad.' },
+      {
+        title: 'El talento primero',
+        text: 'Los artistas son el centro de todo lo que hacemos: su fuerza, su comodidad y su crecimiento van primero.',
+      },
+      {
+        title: 'Oportunidades creativas',
+        text: 'Buscamos proyectos donde el talento pueda brillar de verdad y la creatividad tenga espacio para respirar.',
+      },
+      {
+        title: 'Coordinación profesional',
+        text: 'Comunicación clara y coordinación ordenada para que cada colaboración fluya sin problemas.',
+      },
+      {
+        title: 'Conexiones con sentido',
+        text: 'Presentaciones cuidadas entre artistas, marcas y producciones que encajan de verdad.',
+      },
     ],
   },
-
   portfolio: {
     eyebrow: 'Portafolio',
     h2: ['Creatividad en ', 'cada fotograma.'],
@@ -222,7 +228,6 @@ export default {
     prev: 'Imagen anterior',
     next: 'Imagen siguiente',
   },
-
   instagram: {
     h2: ['Sigue conectado con ', 'Sunshine.'],
     text: 'Sigue nuestro camino, descubre momentos creativos y mantente al día de castings y novedades del entretenimiento.',
@@ -230,7 +235,6 @@ export default {
     tileLabel: 'Ver Sunshine Cast & Celeb en Instagram',
     note: 'Vista previa estática con imágenes de muestra — visita Instagram para ver las últimas publicaciones.',
   },
-
   faq: {
     eyebrow: 'Preguntas frecuentes',
     h2: ['Preguntas, ', 'respondidas.'],
@@ -248,8 +252,8 @@ export default {
         a: 'Descubre artistas, modelos, caras nuevas y técnicos con talento en Shinewoods, o cuéntanos tu proyecto mediante el formulario de contacto e Instagram para ayudarte con la conexión adecuada.',
       },
       {
-        q: '¿Trabajan con el cine tamil y producciones de Chennai?',
-        a: 'Sí. Tenemos raíces en Tamil Nadu y nos centramos en talento para películas tamiles, series web, anuncios y sesiones, a la vez que conectamos talento con oportunidades en toda la India y el mundo.',
+        q: '¿Trabajan con producciones de otros países?',
+        a: 'Sí. Trabajamos a nivel global y conectamos talento con películas, series web, anuncios y sesiones de fotos en todo el mundo. Recibimos consultas de cualquier país.',
       },
       {
         q: '¿Pueden postularse caras nuevas sin experiencia?',
@@ -261,7 +265,6 @@ export default {
       },
     ],
   },
-
   contact: {
     eyebrow: 'Contacto',
     h2: ['Creemos algo ', 'extraordinario.'],
@@ -274,7 +277,6 @@ export default {
     call: 'Llámanos',
     visit: 'Visítanos',
   },
-
   form: {
     name: 'Nombre completo',
     namePh: 'Tu nombre completo',
@@ -282,7 +284,14 @@ export default {
     phone: 'Teléfono',
     type: 'Tipo de consulta',
     typePh: 'Selecciona una opción',
-    types: ['Necesidad de casting', 'Registro de talento', 'Colaboración con marca', 'Coordinación de celebridades', 'Aparición en evento', 'Otro'],
+    types: [
+      'Necesidad de casting',
+      'Registro de talento',
+      'Colaboración con marca',
+      'Coordinación de celebridades',
+      'Aparición en evento',
+      'Otro',
+    ],
     message: 'Mensaje',
     messagePh: 'Cuéntanos sobre tu proyecto, papel o idea…',
     optional: '(opcional)',
@@ -290,8 +299,7 @@ export default {
     sending: 'Enviando…',
     note: 'Formulario de demostración: los datos solo se validan en tu navegador y no se envían.',
     thanks: '¡Gracias!',
-    thanksText:
-      'Tus datos son válidos. Este es un formulario de demostración, así que tu mensaje no se ha enviado — contáctanos por Instagram o WhatsApp para conectar directamente.',
+    thanksText: 'Tus datos son válidos. Este es un formulario de demostración, así que tu mensaje no se ha enviado — contáctanos por Instagram o WhatsApp para conectar directamente.',
     again: 'Enviar otra consulta',
     errors: {
       name: 'Escribe tu nombre completo.',
@@ -304,10 +312,9 @@ export default {
       messageShort: 'El mensaje debe tener al menos 10 caracteres.',
     },
   },
-
   footer: {
     tagline: 'Donde el talento encuentra la oportunidad.',
-    about: 'Reunimos talento, creatividad y oportunidades — conectamos artistas, equipos de casting, marcas y la industria del cine en Tamil Nadu, India y el mundo.',
+    about: 'Unimos talento, creatividad y oportunidades: conectamos a artistas, equipos de casting, marcas y la industria del cine en todo el mundo.',
     explore: 'Explorar',
     services: 'Servicios',
     contact: 'Contacto',
@@ -316,7 +323,6 @@ export default {
     demo: 'Los perfiles de talento y las imágenes mostradas son contenido de muestra.',
     top: 'Volver arriba',
   },
-
   intro: 'Sunshine Cast & Celeb',
   whatsappText: 'Hola Sunshine Cast & Celeb, me gustaría saber más sobre…',
 }

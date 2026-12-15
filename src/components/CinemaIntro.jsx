@@ -28,7 +28,7 @@ export default function CinemaIntro() {
     } catch {
       /* ignore */
     }
-    const t = setTimeout(() => setShow(false), reduce ? 0 : 1300)
+    const t = setTimeout(() => setShow(false), reduce ? 0 : 650)
     return () => clearTimeout(t)
   }, [show, reduce])
 
@@ -37,22 +37,22 @@ export default function CinemaIntro() {
   return (
     <AnimatePresence>
       {show && !reduce && (
-        <motion.div aria-hidden className="pointer-events-none fixed inset-0 z-[300]" exit={{ opacity: 1 }} transition={{ duration: 0.9 }}>
+        <motion.div aria-hidden className="pointer-events-none fixed inset-0 z-[300]" exit={{ opacity: 1 }} transition={{ duration: 0.6 }}>
           <motion.div
             className="absolute inset-x-0 top-0 h-1/2 bg-[#0f0f16]"
             exit={{ y: '-100%' }}
-            transition={{ duration: 0.9, ease }}
+            transition={{ duration: 0.6, ease }}
           />
           <motion.div
             className="absolute inset-x-0 bottom-0 h-1/2 bg-[#0f0f16]"
             exit={{ y: '100%' }}
-            transition={{ duration: 0.9, ease }}
+            transition={{ duration: 0.6, ease }}
           />
           <motion.p
             initial={{ opacity: 0, letterSpacing: '0.2em' }}
             animate={{ opacity: 1, letterSpacing: '0.42em' }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1 }}
+            transition={{ duration: 0.5 }}
             className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-serif text-sm text-white/90 uppercase italic sm:text-base"
           >
             {t.intro}

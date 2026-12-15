@@ -20,9 +20,9 @@ export const portfolio = [
 // Static, Instagram-inspired showcase (not a live feed).
 export const instagramTiles = [
   img('1531746020798-e6953c6e8e04', 600, 600),
-  img('1601506521793-dc748fc80b67', 600, 600),
+  img('1516035069371-29a1b244cc32', 600, 600),
   img('1488426862026-3ee34a7d66df', 600, 600),
-  img('1535016120720-40c646be5580', 600, 600),
+  img('1501281668745-f7f57925c3b4', 600, 600),
   img('1529626455594-4ff0802cfb7e', 600, 600),
   img('1585647347483-22b66260dfff', 600, 600),
 ]
