@@ -8,6 +8,7 @@ export default {
   skip: 'Ir al contenido',
   langLabel: 'Idioma',
   nav: {
+    faq: 'Preguntas',
     label: 'Principal',
     home: 'Inicio',
     about: 'Nosotros',
@@ -222,9 +223,25 @@ export default {
       },
     ],
   },
+  reviews: {
+    "eyebrow": "Valoraciones y opiniones",
+    "h2": [
+      "Lo que ",
+      "dicen."
+    ],
+    "text": "Opiniones de los artistas, directores y marcas con los que trabajamos.",
+    "sample": "Ejemplo",
+    "starsLabel": "Valoración de {n} sobre 5",
+    "swipe": "Desliza para ver más",
+    "cta": "Comparte tu opinión",
+    "ctaMessage": "Hola Sunshine Cast & Celeb, me gustaría compartir una opinión:"
+  },
   faq: {
     eyebrow: 'Preguntas frecuentes',
     h2: ['Preguntas, ', 'respondidas.'],
+    text: 'Respuestas rápidas sobre cómo trabajar con Sunshine Cast & Celeb, para artistas, directores y marcas.',
+    moreTitle: '¿Aún tienes preguntas?',
+    moreText: 'Habla directamente con nuestro equipo de casting por WhatsApp o por teléfono.',
     items: [
       {
         q: '¿Qué es Sunshine Cast & Celeb?',

@@ -243,3 +243,21 @@ html:is(:lang(ta), :lang(hi), :lang(te), :lang(ml), :lang(kn), :lang(mr), :lang(
     display: none;
   }
 }
+
+/* FAQ: answers slide open where the browser supports animating <details>. */
+.faq-item {
+  interpolate-size: allow-keywords;
+}
+.faq-item::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 0.35s ease, content-visibility 0.35s allow-discrete;
+}
+.faq-item[open]::details-content {
+  height: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-item::details-content {
+    transition: none;
+  }
+}

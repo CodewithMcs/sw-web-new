@@ -10,6 +10,7 @@ export default {
   skip: 'Skip to content',
   langLabel: 'Language',
   nav: {
+    faq: 'FAQ',
     label: 'Main',
     home: 'Home',
     about: 'About',
@@ -218,9 +219,25 @@ export default {
       },
     ],
   },
+  reviews: {
+    "eyebrow": "Ratings & Reviews",
+    "h2": [
+      "What People ",
+      "Say."
+    ],
+    "text": "Feedback from the artists, directors and brands we work with.",
+    "sample": "Sample",
+    "starsLabel": "Rated {n} out of 5",
+    "swipe": "Swipe to see more",
+    "cta": "Share your review",
+    "ctaMessage": "Hi Sunshine Cast & Celeb, I would like to share a review:"
+  },
   faq: {
     eyebrow: 'FAQ',
     h2: ['Questions, ', 'Answered.'],
+    text: 'Quick answers about working with Sunshine Cast & Celeb — for artists, directors and brands.',
+    moreTitle: 'Still have questions?',
+    moreText: 'Talk to our casting team directly on WhatsApp or by phone.',
     items: [
       {
         q: 'What is Sunshine Cast & Celeb?',

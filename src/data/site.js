@@ -34,7 +34,7 @@ export const whatsappHref = (text = 'Hi Sunshine Cast & Celeb, I would like to k
     : site.instagramUrl
 
 // Section ids shown in the navigation; labels come from the language files.
-export const navIds = ['home', 'about', 'services', 'contact']
+export const navIds = ['home', 'about', 'services', 'faq', 'contact']
 
 // Demo photography is hot-linked from Unsplash (free licence). Replace with
 // the agency's own approved images by dropping files into /public/images and

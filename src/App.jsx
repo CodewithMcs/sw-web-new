@@ -10,6 +10,8 @@ import Shinewoods from './sections/Shinewoods'
 import WhyChooseUs from './sections/WhyChooseUs'
 import Faq from './sections/Faq'
 import Approach from './sections/Approach'
+import Reviews from './sections/Reviews'
+import { showReviews } from './data/reviews'
 import Contact from './sections/Contact'
 import { I18nProvider, useI18n } from './i18n'
 
@@ -32,6 +34,7 @@ function Page() {
         <Shinewoods />
         <WhyChooseUs />
         <Approach />
+        {showReviews && <Reviews />}
         <Faq />
         <Contact />
       </main>
