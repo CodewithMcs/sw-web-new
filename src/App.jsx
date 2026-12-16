@@ -1,6 +1,7 @@
 import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import ServicesOverview from './sections/ServicesOverview'
 import Footer from './components/Footer'
 import FloatingActions from './components/FloatingActions'
 import About from './sections/About'
@@ -25,6 +26,7 @@ function Page() {
       <Navbar />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
+        <ServicesOverview />
         <About />
         <Services />
         <Shinewoods />

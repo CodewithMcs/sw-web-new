@@ -35,6 +35,31 @@ export default {
     categoriesLabel: 'Talent categories',
     categories: ['Actors', 'Models', 'Fresh Faces', 'Performers', 'Technicians'],
     nowCasting: 'Now Casting',
+    statProjects: 'Projects completed',
+    statProfessionals: 'Talented professionals',
+    visualAlt: 'Film reel, clapperboard and golden film strip',
+  },
+  overview: {
+    h2: ['Our ', 'Services'],
+    text: 'Discover the right talent today. Find, connect, and collaborate with standout cinema talent.',
+    items: [
+      {
+        title: 'Casting Services',
+        text: 'Find the perfect talent.',
+      },
+      {
+        title: 'Talent Management',
+        text: 'Grow with expert support.',
+      },
+      {
+        title: 'Production Support',
+        text: 'Build your vision.',
+      },
+      {
+        title: 'Artist Collaboration',
+        text: 'Work with the best.',
+      },
+    ],
   },
   about: {
     eyebrow: 'About Sunshine',
@@ -76,7 +101,7 @@ export default {
     ],
   },
   services: {
-    eyebrow: 'Our Services',
+    eyebrow: 'Casting Services',
     h2: ['Opportunities Begin with the ', 'Right Connection.'],
     text: 'Professional casting for every format — from feature films to ad films and television.',
     learnMore: 'Learn More',

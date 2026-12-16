@@ -39,6 +39,31 @@ export default {
       'Techniciens',
     ],
     nowCasting: 'Casting ouvert',
+    statProjects: 'Projets réalisés',
+    statProfessionals: 'Professionnels talentueux',
+    visualAlt: 'Bobine de film, clap et pellicule dorée',
+  },
+  overview: {
+    h2: ['Nos ', 'services'],
+    text: 'Trouvez dès aujourd\'hui le bon talent. Découvrez, contactez et collaborez avec les meilleurs talents du cinéma.',
+    items: [
+      {
+        title: 'Services de casting',
+        text: 'Trouvez le talent idéal.',
+      },
+      {
+        title: 'Gestion de talents',
+        text: 'Progressez avec un soutien expert.',
+      },
+      {
+        title: 'Soutien à la production',
+        text: 'Donnez vie à votre vision.',
+      },
+      {
+        title: 'Collaboration artistique',
+        text: 'Travaillez avec les meilleurs.',
+      },
+    ],
   },
   about: {
     eyebrow: 'À propos de Sunshine',
@@ -80,7 +105,7 @@ export default {
     ],
   },
   services: {
-    eyebrow: 'Nos services',
+    eyebrow: 'Services de casting',
     h2: ['Les opportunités commencent par la ', 'bonne rencontre.'],
     text: 'Un casting professionnel pour chaque format : du long métrage à la publicité et à la télévision.',
     learnMore: 'En savoir plus',

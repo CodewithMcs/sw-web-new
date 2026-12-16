@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, ChevronDown, Languages } from 'lucide-react'
+import { Check, ChevronDown, Globe } from 'lucide-react'
 import { LANGS, getLang, useI18n } from '../i18n'
 
 function LangLink({ l, active, className }) {
@@ -79,7 +79,7 @@ export default function LanguageSwitcher({ variant = 'dropdown', className = '',
         aria-label={`${t.langLabel}: ${current.label}`}
         className="flex min-h-11 items-center gap-2 rounded-full border border-ink/10 bg-surface/80 px-3.5 text-sm font-semibold text-ink transition hover:border-gold/60"
       >
-        <Languages aria-hidden className="size-4 text-accent" />
+        <Globe aria-hidden className="size-4 text-ink/70" />
         <span className="xl:max-2xl:hidden max-w-[7rem] truncate">{current.label}</span>
         <span lang="en" className="hidden uppercase xl:max-2xl:inline">{current.code}</span>
         <ChevronDown aria-hidden className={`size-4 text-ink/50 transition-transform ${open ? 'rotate-180' : ''}`} />

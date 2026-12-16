@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, Clock, Compass, Mail, Menu, Phone, X } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Clock, Compass, Mail, Menu, Phone, X } from 'lucide-react'
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa6'
 import Logo from './Logo'
 import LanguageSwitcher from './LanguageSwitcher'
@@ -55,9 +55,9 @@ function Social({ t, className = '', small = false }) {
 }
 
 /**
- * Two headers: a full header with a contact strip at the top of the page,
- * and a compact sticky bar that slides in once that header has scrolled
- * away. Below xl the links move into a menu card under the sticky bar.
+ * One sticky header: a navy contact strip over a white bar, the same at
+ * the top of the page and while scrolling. Below xl the links move into a
+ * menu card under the header.
  */
 export default function Navbar() {
   const { t } = useI18n()
@@ -68,7 +68,7 @@ export default function Navbar() {
   const firstLinkRef = useRef(null)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 160)
+    const onScroll = () => setScrolled(window.scrollY > 8)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -87,7 +87,11 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
-  const sticky = scrolled || open
+  const headerRef = useRef(null)
+  const [menuTop, setMenuTop] = useState(80)
+  useEffect(() => {
+    if (open && headerRef.current) setMenuTop(Math.round(headerRef.current.getBoundingClientRect().bottom) + 8)
+  }, [open])
 
   const menuButton = (ref) => (
     <button
@@ -110,16 +114,21 @@ export default function Navbar() {
       rel="noopener"
       title={t.nav.exploreHint}
       aria-label={t.nav.exploreHint}
-      className={`btn-primary hidden min-h-11 rounded-lg px-5 whitespace-nowrap sm:inline-flex ${extra}`}
+      className={`btn-primary group hidden min-h-11 rounded-xl px-5 whitespace-nowrap shadow-[0_10px_24px_-10px_rgb(245_170_32/0.8)] sm:inline-flex ${extra}`}
     >
-      <Compass aria-hidden className="size-4" /> {t.nav.explore}
+      {t.nav.explore} <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
     </a>
   )
 
   return (
     <>
-      {/* 1 · Full header, part of the page: contact strip + main bar. */}
-      <header className="relative z-40 bg-white">
+      {/* One header for the whole page: contact strip + main bar, kept on screen while scrolling. */}
+      <header
+        ref={headerRef}
+        className={`sticky top-0 z-50 bg-white transition-shadow duration-300 ${
+          scrolled || open ? 'shadow-[0_10px_30px_-16px_rgb(13_27_46/0.35)]' : ''
+        }`}
+      >
         <div className="theme-dark hidden bg-espresso text-[0.8rem] md:block">
           <div className="container-x flex h-10 items-center justify-between gap-6 text-white/75">
             <p className="hidden items-center gap-2 whitespace-nowrap lg:flex">
@@ -139,44 +148,20 @@ export default function Navbar() {
           </div>
         </div>
         <nav aria-label={t.nav.label} className="border-b border-ink/[0.08]">
-          <div className="container-x flex h-[4.5rem] items-center justify-between gap-4 sm:h-20">
+          <div className="container-x flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]">
             <Logo />
             <NavLinks active={active} t={t} lineId="nav-line-top" />
             <div className="flex items-center gap-2">
               <LanguageSwitcher className="hidden sm:block" />
               <Social t={t} className="flex md:hidden" />
               {explore()}
-              {menuButton(sticky ? undefined : toggleRef)}
+              {menuButton(toggleRef)}
             </div>
           </div>
         </nav>
       </header>
 
-      {/* 2 · Compact sticky bar, slides in after the full header scrolls away. */}
-      <motion.div
-        initial={false}
-        animate={{ y: sticky ? 0 : '-110%' }}
-        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        inert={!sticky}
-        aria-hidden={!sticky}
-        className={`fixed inset-x-0 top-0 z-50 border-b border-ink/[0.08] bg-white/95 backdrop-blur-xl transition-shadow duration-300 ${
-          sticky ? 'shadow-[0_10px_30px_-18px_rgb(13_27_46/0.35)]' : 'invisible shadow-none'
-        }`}
-      >
-        <div className="h-[3px] bg-gold" aria-hidden />
-        <div className="container-x flex h-16 items-center justify-between gap-4">
-          <Logo className="[&_svg]:size-8" />
-          <NavLinks active={active} t={t} lineId="nav-line-sticky" />
-          <div className="flex items-center gap-2">
-            <LanguageSwitcher className="hidden sm:block" />
-            <Social t={t} className="flex" />
-            {explore('min-h-10')}
-            {menuButton(sticky ? toggleRef : undefined)}
-          </div>
-        </div>
-      </motion.div>
-
-      {/* Menu card sits under the sticky bar, which is always shown while it is open. */}
+      {/* Menu card opens just under the header. */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -197,7 +182,8 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-x-3 top-[4.9rem] z-[45] mx-auto max-h-[calc(100svh-5.75rem)] max-w-7xl origin-top overflow-y-auto overscroll-contain rounded-2xl border border-ink/[0.08] bg-white shadow-[0_24px_60px_-20px_rgb(13_27_46/0.35)] sm:inset-x-5 xl:hidden"
+            style={{ top: menuTop, maxHeight: `calc(100svh - ${menuTop + 12}px)` }}
+            className="fixed inset-x-3 z-[45] mx-auto max-w-7xl origin-top overflow-y-auto overscroll-contain rounded-2xl border border-ink/[0.08] bg-white shadow-[0_24px_60px_-20px_rgb(13_27_46/0.35)] sm:inset-x-5 xl:hidden"
           >
             <div className="flex flex-col p-5 sm:p-6">
               <ul className="grid">

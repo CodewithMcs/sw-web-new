@@ -39,6 +39,31 @@ export default {
       'Técnicos',
     ],
     nowCasting: 'Casting abierto',
+    statProjects: 'Proyectos completados',
+    statProfessionals: 'Profesionales con talento',
+    visualAlt: 'Bobina de película, claqueta y tira de película dorada',
+  },
+  overview: {
+    h2: ['Nuestros ', 'servicios'],
+    text: 'Descubre hoy el talento adecuado. Encuentra, conecta y colabora con el mejor talento del cine.',
+    items: [
+      {
+        title: 'Servicios de casting',
+        text: 'Encuentra el talento perfecto.',
+      },
+      {
+        title: 'Gestión de talento',
+        text: 'Crece con apoyo experto.',
+      },
+      {
+        title: 'Apoyo a la producción',
+        text: 'Construye tu visión.',
+      },
+      {
+        title: 'Colaboración artística',
+        text: 'Trabaja con los mejores.',
+      },
+    ],
   },
   about: {
     eyebrow: 'Sobre Sunshine',
@@ -80,7 +105,7 @@ export default {
     ],
   },
   services: {
-    eyebrow: 'Nuestros servicios',
+    eyebrow: 'Servicios de casting',
     h2: ['Las oportunidades empiezan con la ', 'conexión adecuada.'],
     text: 'Casting profesional para cada formato: de largometrajes a anuncios y televisión.',
     learnMore: 'Saber más',
