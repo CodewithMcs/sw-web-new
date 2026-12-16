@@ -201,13 +201,6 @@ export default {
       },
     ],
   },
-  instagram: {
-    h2: ['Restez connecté avec ', 'Sunshine.'],
-    text: 'Suivez notre parcours, découvrez des moments créatifs et restez informé des castings et de l’actualité du divertissement.',
-    follow: 'Suivez-nous sur Instagram',
-    tileLabel: 'Voir Sunshine Cast & Celeb sur Instagram',
-    note: 'Aperçu statique avec des images d’exemple — rendez-vous sur Instagram pour les dernières publications.',
-  },
   faq: {
     eyebrow: 'FAQ',
     h2: ['Vos questions, ', 'nos réponses.'],

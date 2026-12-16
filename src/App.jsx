@@ -7,7 +7,6 @@ import About from './sections/About'
 import Services from './sections/Services'
 import Shinewoods from './sections/Shinewoods'
 import WhyChooseUs from './sections/WhyChooseUs'
-import InstagramShowcase from './sections/InstagramShowcase'
 import Faq from './sections/Faq'
 import Approach from './sections/Approach'
 import Contact from './sections/Contact'
@@ -31,7 +30,6 @@ function Page() {
         <Shinewoods />
         <WhyChooseUs />
         <Approach />
-        <InstagramShowcase />
         <Faq />
         <Contact />
       </main>
