@@ -46,29 +46,29 @@ export default function Navbar() {
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
         <nav
           aria-label={t.nav.label}
-          className={`pointer-events-auto mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 rounded-2xl border pr-2 pl-4 transition-[background-color,box-shadow,border-color] duration-500 sm:h-[4.25rem] sm:pr-2.5 sm:pl-5 ${
+          className={`pointer-events-auto mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 rounded-2xl border pr-2 pl-4 transition-[background-color,box-shadow,border-color] duration-500 sm:h-[4.25rem] sm:pr-2.5 sm:pl-5 ${
             solid
               ? 'border-ink/[0.08] bg-white/95 shadow-[0_16px_40px_-18px_rgb(13_27_46/0.28)] backdrop-blur-xl'
-              : 'border-ink/[0.07] bg-white/80 shadow-[0_10px_30px_-20px_rgb(13_27_46/0.25)] backdrop-blur-md'
+              : 'border-ink/[0.07] bg-white/95 shadow-[0_10px_30px_-18px_rgb(13_27_46/0.3)] backdrop-blur-md'
           }`}
         >
           <Logo />
 
-          <ul className="hidden items-center gap-1 rounded-xl border border-ink/[0.06] bg-mist/70 p-1 xl:flex">
+          <ul className="hidden items-center gap-2 xl:flex">
             {ids.map((id) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
                   aria-current={active === id ? 'true' : undefined}
-                  className={`relative isolate block rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
-                    active === id ? 'text-night' : 'text-ink/70 hover:text-ink'
+                  className={`relative block px-3 py-2 text-[0.95rem] font-semibold whitespace-nowrap transition-colors ${
+                    active === id ? 'text-ink' : 'text-ink/60 hover:text-ink'
                   }`}
                 >
                   {active === id && (
                     <motion.span
-                      layoutId="nav-pill"
+                      layoutId="nav-line"
                       aria-hidden
-                      className="absolute inset-0 -z-10 rounded-lg bg-gold"
+                      className="absolute inset-x-3 -bottom-0.5 h-[3px] rounded-full bg-gold"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}
