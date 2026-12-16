@@ -4,7 +4,7 @@ import { useReducedMotion } from 'framer-motion'
 const ease = [0.22, 1, 0.36, 1]
 
 /** Shared Framer Motion variants for scroll reveals. */
-export function useScrollAnimation({ y = 12, delay = 0, stagger = 0.06 } = {}) {
+export function useScrollAnimation({ y = 28, delay = 0, stagger = 0.08 } = {}) {
   const reduce = useReducedMotion()
 
   const container = {
@@ -14,7 +14,7 @@ export function useScrollAnimation({ y = 12, delay = 0, stagger = 0.06 } = {}) {
 
   const item = {
     hidden: reduce ? { opacity: 0 } : { opacity: 0, y },
-    show: { opacity: 1, y: 0, transition: { duration: reduce ? 0.2 : 0.5, ease } },
+    show: { opacity: 1, y: 0, transition: { duration: reduce ? 0.2 : 0.7, ease } },
   }
 
   const viewport = { once: true, amount: 0.08, margin: '0px 0px -8% 0px' }

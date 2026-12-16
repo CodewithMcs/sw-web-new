@@ -29,8 +29,8 @@ export default function Hero() {
       id="home"
       className="relative isolate overflow-hidden bg-[linear-gradient(110deg,#ffffff_0%,#ffffff_38%,#FFF8EB_100%)]"
     >
-      <div className="container-x relative grid items-center gap-6 pt-12 pb-20 sm:pt-16 xl:min-h-[620px] xl:grid-cols-2 xl:gap-0 xl:pt-12 xl:pb-20">
-        <div className="relative z-10 max-w-2xl">
+      <div className="container-x relative grid items-center gap-2 pt-2 pb-14 sm:pb-20 xl:min-h-[620px] xl:grid-cols-2 xl:gap-0 xl:pt-12 xl:pb-20">
+        <div className="relative z-10 max-w-2xl xl:pt-0">
           <motion.span
             {...fade(0)}
             className="inline-flex items-center gap-2 rounded-full bg-[#FFF1D2] px-4 py-1.5 text-xs font-bold tracking-[0.1em] text-[#15243A] uppercase shadow-[0_4px_14px_-6px_rgb(233_154_0/0.5)]"
@@ -56,16 +56,16 @@ export default function Hero() {
               href={site.exploreTalentUrl}
               target="_blank"
               rel="noopener"
-              className="group inline-flex min-h-14 items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-b from-[#FFC23D] to-[#F2A20C] px-7 text-center text-[0.95rem] font-bold text-[#071B35] shadow-[0_16px_32px_-12px_rgb(233_154_0/0.85)] transition hover:-translate-y-0.5 hover:shadow-[0_20px_36px_-12px_rgb(233_154_0/0.95)]"
+              className="shine group inline-flex min-h-14 items-center justify-center gap-2.5 rounded-2xl bg-gradient-to-b from-[#FFC23D] to-[#F2A20C] px-7 text-center text-[0.95rem] font-bold text-[#071B35] shadow-[0_16px_32px_-12px_rgb(233_154_0/0.85)] transition hover:-translate-y-0.5 hover:shadow-[0_20px_36px_-12px_rgb(233_154_0/0.95)]"
             >
               {h.explore}
               <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
             </a>
             <a
               href="#contact"
-              className="inline-flex min-h-14 items-center justify-center gap-2.5 rounded-2xl border border-[#E99A00]/40 bg-white px-7 text-center text-[0.95rem] font-bold text-[#071B35] shadow-[0_8px_20px_-12px_rgb(7_27_53/0.35)] transition hover:-translate-y-0.5 hover:border-[#E99A00]"
+              className="group inline-flex min-h-14 items-center justify-center gap-2.5 rounded-2xl border border-[#E99A00]/40 bg-white px-7 text-center text-[0.95rem] font-bold text-[#071B35] shadow-[0_8px_20px_-12px_rgb(7_27_53/0.35)] transition hover:-translate-y-0.5 hover:border-[#E99A00]"
             >
-              <Handshake aria-hidden className="size-5 text-[#E99A00]" /> {h.collaborate}
+              <Handshake aria-hidden className="size-5 text-[#E99A00] transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110" /> {h.collaborate}
             </a>
           </motion.div>
 
@@ -75,8 +75,8 @@ export default function Hero() {
         </div>
 
         {/* Below xl the visual sits under the text; from xl it fills the right half to the screen edge. */}
-        <div className="relative -mx-5 sm:-mx-8 xl:absolute xl:inset-y-0 xl:right-[calc((100vw-80rem)/-2)] xl:left-1/2 xl:mx-0 xl:flex xl:items-center">
-          <CinematicVisual alt={h.visualAlt} className="mx-auto w-full max-w-3xl xl:max-w-none" />
+        <div className="relative order-first -mx-5 sm:-mx-8 xl:order-none xl:absolute xl:inset-y-0 xl:right-[calc((100vw-80rem)/-2)] xl:left-1/2 xl:mx-0 xl:flex xl:items-center">
+          <CinematicVisual alt={h.visualAlt} className="mx-auto -mb-6 w-full max-w-2xl sm:-mb-10 xl:mb-0 xl:max-w-none" />
         </div>
       </div>
 
