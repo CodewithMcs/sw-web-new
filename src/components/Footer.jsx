@@ -1,7 +1,6 @@
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
 import { FaInstagram, FaWhatsapp } from 'react-icons/fa6'
 import Logo from './Logo'
-import LanguageSwitcher from './LanguageSwitcher'
 import { addressText, mapsHref, navIds, site, telHref, whatsappHref } from '../data/site'
 import { useI18n } from '../i18n'
 
@@ -95,9 +94,6 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="container-x border-t border-white/10 py-8">
-        <LanguageSwitcher variant="grid" dark className="[&_ul]:grid-cols-2 sm:[&_ul]:grid-cols-5" />
-      </div>
       <div className="container-x flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 pb-36 text-center text-xs leading-relaxed text-white/50 sm:flex-row sm:text-left lg:pb-6">
         <p suppressHydrationWarning>© {year} {site.name}. {ft.rights}</p>
         <nav aria-label={ft.legal} className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">

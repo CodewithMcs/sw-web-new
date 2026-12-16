@@ -9,8 +9,7 @@ import { useI18n } from '../i18n'
 import { useActiveSection } from '../hooks/useScrollAnimation'
 
 /**
- * Transparent over the hero; turns into a dark glass bar once the page
- * scrolls. Below xl the links move into a full-screen menu.
+ * Floating rounded white bar that firms up once the page scrolls. Below xl the links move into a floating menu card.
  */
 export default function Navbar() {
   const { t } = useI18n()
@@ -44,34 +43,36 @@ export default function Navbar() {
 
   return (
     <>
-      <header
-        className={`theme-dark fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
-          solid
-            ? 'border-b border-white/[0.08] bg-espresso/95 shadow-[0_8px_24px_-16px_rgb(0_0_0/0.6)] backdrop-blur-xl'
-            : 'border-b border-white/[0.08] bg-transparent'
-        }`}
-      >
-        <nav aria-label={t.nav.label} className="container-x flex h-[4.5rem] items-center justify-between gap-4 sm:h-20">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+        <nav
+          aria-label={t.nav.label}
+          className={`pointer-events-auto mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 rounded-2xl border pr-2 pl-4 transition-[background-color,box-shadow,border-color] duration-500 sm:h-[4.25rem] sm:pr-2.5 sm:pl-5 ${
+            solid
+              ? 'border-ink/[0.08] bg-white/95 shadow-[0_16px_40px_-18px_rgb(13_27_46/0.28)] backdrop-blur-xl'
+              : 'border-ink/[0.07] bg-white/80 shadow-[0_10px_30px_-20px_rgb(13_27_46/0.25)] backdrop-blur-md'
+          }`}
+        >
           <Logo />
 
-          <ul className="hidden items-center gap-1 xl:flex">
+          <ul className="hidden items-center gap-1 rounded-xl border border-ink/[0.06] bg-mist/70 p-1 xl:flex">
             {ids.map((id) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
                   aria-current={active === id ? 'true' : undefined}
-                  className={`relative px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
-                    active === id ? 'text-white' : 'text-white/65 hover:text-white'
+                  className={`relative isolate block rounded-lg px-4 py-2 text-sm font-semibold whitespace-nowrap transition-colors ${
+                    active === id ? 'text-night' : 'text-ink/70 hover:text-ink'
                   }`}
                 >
-                  {t.nav[id]}
                   {active === id && (
                     <motion.span
-                      layoutId="nav-line"
-                      className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gold"
+                      layoutId="nav-pill"
+                      aria-hidden
+                      className="absolute inset-0 -z-10 rounded-lg bg-gold"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}
+                  <span className="relative">{t.nav[id]}</span>
                 </a>
               </li>
             ))}
@@ -85,7 +86,7 @@ export default function Navbar() {
               rel="noopener"
               title={t.nav.exploreHint}
               aria-label={t.nav.exploreHint}
-              className="btn-primary group hidden min-h-11 px-5 whitespace-nowrap sm:inline-flex"
+              className="btn-primary group hidden min-h-11 rounded-xl px-5 whitespace-nowrap sm:inline-flex"
             >
               <Compass aria-hidden className="size-4" /> {t.nav.explore}
             </a>
@@ -96,7 +97,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? t.nav.close : t.nav.open}
-              className="grid size-11 place-items-center rounded-lg border border-white/15 bg-white/[0.04] text-white transition hover:border-gold/60 xl:hidden"
+              className="grid size-11 place-items-center rounded-xl border border-ink/15 bg-white text-ink transition hover:border-gold/60 xl:hidden"
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
@@ -108,14 +109,26 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
-            id="mobile-menu"
+            key="menu-backdrop"
+            aria-hidden
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="theme-dark fixed inset-x-0 top-[4.5rem] bottom-0 z-[45] overflow-y-auto overscroll-contain bg-espresso backdrop-blur-xl sm:top-20 xl:hidden"
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 z-[44] bg-night/30 backdrop-blur-sm xl:hidden"
+          />
+        )}
+        {open && (
+          <motion.div
+            key="menu"
+            id="mobile-menu"
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.22 }}
+            className="fixed inset-x-3 top-[5.25rem] z-[45] mx-auto max-h-[calc(100svh-6rem)] max-w-7xl origin-top overflow-y-auto overscroll-contain rounded-2xl border border-ink/[0.08] bg-white shadow-[0_24px_60px_-20px_rgb(13_27_46/0.35)] sm:inset-x-5 sm:top-[5.75rem] sm:max-h-[calc(100svh-6.5rem)] xl:hidden"
           >
-            <div className="container-x flex min-h-full flex-col py-6">
+            <div className="flex flex-col p-5 sm:p-6">
               <ul className="grid">
                 {ids.map((id, i) => (
                   <motion.li
@@ -123,7 +136,7 @@ export default function Navbar() {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.03 * i, duration: 0.3 }}
-                    className="border-b border-white/[0.07]"
+                    className="border-b border-ink/[0.08] last:border-0"
                   >
                     <a
                       ref={i === 0 ? firstLinkRef : undefined}
@@ -131,7 +144,7 @@ export default function Navbar() {
                       onClick={() => setOpen(false)}
                       aria-current={active === id ? 'true' : undefined}
                       className={`flex min-h-14 items-center justify-between gap-4 text-lg font-semibold ${
-                        active === id ? 'text-accent' : 'text-white hover:text-accent'
+                        active === id ? 'text-accent' : 'text-ink hover:text-accent'
                       }`}
                     >
                       {t.nav[id]}
@@ -160,7 +173,7 @@ export default function Navbar() {
                 </a>
               </div>
 
-              <LanguageSwitcher variant="grid" dark className="mt-8 border-t border-white/[0.07] pt-6 sm:hidden" />
+              <LanguageSwitcher variant="grid" className="mt-8 border-t border-ink/[0.08] pt-6 sm:hidden" />
             </div>
           </motion.div>
         )}
