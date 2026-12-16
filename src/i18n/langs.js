@@ -1,6 +1,6 @@
 // Every language the site is published in. `path` is its address on the site;
 // the text lives in ./locales/<code>.js. `font` loads a Google font for scripts
-// that Cormorant Garamond and Manrope don't cover.
+// that Manrope doesn't cover.
 const noto = (...families) =>
   `https://fonts.googleapis.com/css2?${families.map((f) => `family=${f}:wght@400;500;600;700`).join('&')}&display=swap`
 

@@ -14,18 +14,18 @@ export default function SectionTitle({ id, eyebrow, title, highlight, text, alig
       className={`${centered ? 'mx-auto max-w-2xl text-center' : 'max-w-xl'} ${className}`}
     >
       {eyebrow && (
-        <motion.span variants={item} className={`eyebrow ${dark ? 'text-gold!' : ''}`}>
-          <span className="size-2 rounded-full bg-gold shadow-[0_0_10px_2px_rgb(245_166_35/0.6)]" />
+        <motion.span variants={item} className={`eyebrow ${dark ? 'text-accent!' : ''}`}>
+          <span className="h-px w-8 bg-gold" />
           {eyebrow}
         </motion.span>
       )}
       <motion.h2
         id={id}
         variants={item}
-        className={`mt-5 font-display text-[2.7rem] leading-[1] tracking-wide text-balance sm:text-6xl lg:text-[4.6rem] ${dark ? 'text-white' : ''}`}
+        className={`mt-5 font-display text-[2rem] text-balance sm:text-4xl lg:text-[2.75rem] ${dark ? 'text-white' : ''}`}
       >
         {title}
-        {highlight && <em className="text-gradient italic">{highlight}</em>}
+        {highlight && <em className="text-accent">{highlight}</em>}
       </motion.h2>
       {text && (
         <motion.p variants={item} className={`mt-5 text-base leading-relaxed text-pretty sm:text-lg ${dark ? 'text-white/65' : 'text-muted'}`}>

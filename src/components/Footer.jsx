@@ -11,11 +11,11 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="relative overflow-hidden border-t border-gold/15 bg-[#060609] text-white/85 [background-image:radial-gradient(50%_70%_at_0%_20%,rgb(245_170_32/0.12),transparent_70%)]">
+    <footer className="theme-dark relative overflow-hidden border-t-4 border-gold bg-espresso text-white/85">
       <div className="container-x grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] lg:py-20">
         <div>
           <Logo dark />
-          <p className="mt-5 max-w-xs font-serif text-xl text-white/90 italic">{ft.tagline}</p>
+          <p className="mt-5 max-w-xs text-lg font-semibold text-white/90">{ft.tagline}</p>
           
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/60">
             {ft.about}
@@ -24,7 +24,7 @@ export default function Footer() {
             href={site.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 rounded-full border border-gold/70 px-4 py-2.5 text-xs font-semibold tracking-[0.16em] text-gold uppercase transition hover:bg-gold hover:text-espresso"
+            className="mt-6 inline-flex items-center gap-2 rounded-lg border border-gold/70 px-4 py-2.5 text-sm font-semibold text-accent transition hover:bg-gold hover:text-night"
           >
             <FaInstagram className="size-4" /> {site.instagramHandle}
           </a>
@@ -32,17 +32,17 @@ export default function Footer() {
         </div>
 
         <nav aria-label={ft.label}>
-          <h3 className="text-xs font-bold tracking-[0.26em] text-gold uppercase">{ft.explore}</h3>
+          <h3 className="text-xs font-bold tracking-[0.26em] text-accent uppercase">{ft.explore}</h3>
           <ul className="mt-5 grid gap-2.5">
             {navIds.map((id) => (
               <li key={id}>
-                <a href={`#${id}`} className="text-sm text-white/65 transition hover:text-gold">
+                <a href={`#${id}`} className="text-sm text-white/65 transition hover:text-accent">
                   {t.nav[id]}
                 </a>
               </li>
             ))}
             <li>
-              <a href={site.exploreTalentUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold hover:text-white">
+              <a href={site.exploreTalentUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-white">
                 shinewoods.com <ArrowUpRight aria-hidden className="size-3.5" />
               </a>
             </li>
@@ -50,11 +50,11 @@ export default function Footer() {
         </nav>
 
         <div>
-          <h3 className="text-xs font-bold tracking-[0.26em] text-gold uppercase">{ft.services}</h3>
+          <h3 className="text-xs font-bold tracking-[0.26em] text-accent uppercase">{ft.services}</h3>
           <ul className="mt-5 grid gap-2.5">
             {t.services.items.map((s) => (
               <li key={s.title}>
-                <a href="#services" className="text-sm text-white/65 transition hover:text-gold">
+                <a href="#services" className="text-sm text-white/65 transition hover:text-accent">
                   {s.title}
                 </a>
               </li>
@@ -63,30 +63,30 @@ export default function Footer() {
         </div>
 
         <div>
-          <h3 className="text-xs font-bold tracking-[0.26em] text-gold uppercase">{ft.contact}</h3>
+          <h3 className="text-xs font-bold tracking-[0.26em] text-accent uppercase">{ft.contact}</h3>
           <ul className="mt-5 grid gap-3 text-sm">
             <li>
-              <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-white/65 hover:text-gold">
+              <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-white/65 hover:text-accent">
                 <FaInstagram className="size-4" /> Instagram
               </a>
             </li>
             <li>
-              <a href={whatsappHref(t.whatsappText)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-white/65 hover:text-gold">
+              <a href={whatsappHref(t.whatsappText)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-white/65 hover:text-accent">
                 <FaWhatsapp className="size-4" /> WhatsApp
               </a>
             </li>
             <li>
-              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 text-white/65 hover:text-gold">
+              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 text-white/65 hover:text-accent">
                 <Mail className="size-4" /> {site.email}
               </a>
             </li>
             <li>
-              <a href={telHref} className="inline-flex items-center gap-2 text-white/65 hover:text-gold">
+              <a href={telHref} className="inline-flex items-center gap-2 text-white/65 hover:text-accent">
                 <Phone className="size-4" /> {site.phone}
               </a>
             </li>
             <li>
-              <a href={mapsHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-start gap-2 leading-relaxed text-white/65 hover:text-gold">
+              <a href={mapsHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-start gap-2 leading-relaxed text-white/65 hover:text-accent">
                 <MapPin className="mt-0.5 size-4 shrink-0" />
                 <address className="not-italic">{addressText}</address>
               </a>
@@ -101,11 +101,11 @@ export default function Footer() {
       <div className="container-x flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 pb-36 text-center text-xs leading-relaxed text-white/50 sm:flex-row sm:text-left lg:pb-6">
         <p suppressHydrationWarning>© {year} {site.name}. {ft.rights}</p>
         <nav aria-label={ft.legal} className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-          <a href="/privacy/" hrefLang="en" className="hover:text-gold">{ft.privacy}</a>
-          <a href="/terms/" hrefLang="en" className="hover:text-gold">{ft.terms}</a>
+          <a href="/privacy/" hrefLang="en" className="hover:text-accent">{ft.privacy}</a>
+          <a href="/terms/" hrefLang="en" className="hover:text-accent">{ft.terms}</a>
           <span className="basis-full text-center text-white/35 sm:basis-auto">{ft.demo}</span>
         </nav>
-        <a href="#home" className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-gold">
+        <a href="#home" className="inline-flex items-center gap-1.5 font-semibold text-white hover:text-accent">
           {ft.top} <ArrowUp className="size-3.5" />
         </a>
       </div>

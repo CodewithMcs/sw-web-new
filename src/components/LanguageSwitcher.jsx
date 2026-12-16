@@ -55,10 +55,10 @@ export default function LanguageSwitcher({ variant = 'dropdown', className = '',
                 className={`flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-semibold transition-colors ${
                   l.code === lang
                     ? dark
-                      ? 'bg-gold/15 text-gold'
+                      ? 'bg-gold/15 text-accent'
                       : 'bg-lavender text-accent'
                     : dark
-                      ? 'text-white/70 hover:bg-white/5 hover:text-gold'
+                      ? 'text-white/70 hover:bg-white/5 hover:text-accent'
                       : 'text-ink/75 hover:bg-mist'
                 }`}
               />

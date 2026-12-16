@@ -14,7 +14,6 @@ export default function WhyChooseUs() {
 
   return (
     <section id="why" className="section overflow-hidden" aria-labelledby="why-title">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_40%_at_50%_0%,rgb(245_170_32/0.08),transparent_70%)]" />
       <div className="container-x relative">
         <SectionTitle id="why-title" eyebrow={w.eyebrow} title={w.h2[0]} highlight={w.h2[1]} text={w.text} />
 
@@ -23,7 +22,7 @@ export default function WhyChooseUs() {
           initial="hidden"
           whileInView="show"
           viewport={viewport}
-          className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:mt-20 lg:grid-cols-3"
+          className="mt-14 grid gap-px overflow-hidden rounded-xl border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3"
         >
           {w.items.map(({ title, text }, i) => {
             const Icon = icons[i]
@@ -31,15 +30,15 @@ export default function WhyChooseUs() {
               <motion.li
                 key={title}
                 variants={item}
-                className="group relative bg-stage p-7 transition-colors duration-500 hover:bg-surface sm:p-9"
+                className="group relative bg-surface p-7 transition-colors duration-300 hover:bg-mist sm:p-9"
               >
                 <div className="flex items-center justify-between">
-                  <span className="grid size-12 place-items-center rounded-xl border border-gold/30 bg-gold/10 text-gold transition-colors duration-500 group-hover:bg-gold group-hover:text-night">
+                  <span className="grid size-12 place-items-center rounded-xl border border-gold/30 bg-gold/10 text-accent transition-colors duration-300 group-hover:bg-gold group-hover:text-night">
                     <Icon aria-hidden className="size-5" strokeWidth={1.8} />
                   </span>
-                  <span aria-hidden className="font-display text-3xl text-white/10">0{i + 1}</span>
+                  <span aria-hidden className="font-display text-3xl text-ink/15">0{i + 1}</span>
                 </div>
-                <h3 className="mt-7 font-display text-[1.65rem] leading-none tracking-wide">{title}</h3>
+                <h3 className="mt-7 font-display text-xl">{title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted sm:text-[0.95rem]">{text}</p>
               </motion.li>
             )

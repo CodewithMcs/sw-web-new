@@ -1,30 +1,45 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Midnight cinema palette: deep theatre black, golden-hour amber */
-  --color-stage: #09090d; /* page background */
-  --color-surface: #14141c; /* cards, panels */
-  --color-night: #09090d; /* text on gold */
-  --color-ink: #ffffff; /* main text: warm ivory */
-  --color-muted: #a6a3a0;
-  --color-accent: #f5aa20; /* text-safe amber on dark */
+  /* Corporate palette: clean light surfaces, deep navy, Shinewoods gold */
+  --color-stage: #f7f7f5; /* page background */
+  --color-surface: #ffffff; /* cards, panels */
+  --color-night: #0f1b2d; /* text on gold */
+  --color-ink: #0f1b2d; /* main text: navy */
+  --color-muted: #586174;
+  --color-accent: #9a5b00; /* text-safe gold on light */
   --color-accent-dark: #ffd28a;
   --color-gold: #f5aa20;
   --color-gold-deep: #c77700;
   --color-sunset: #ff8a3d;
-  --color-espresso: #09090d;
-  --color-lavender: #2a1f0d; /* amber-tinted dark chip */
-  --color-sky: #151826;
-  --color-blush: #26170f;
-  --color-mist: #0e0e14;
+  --color-espresso: #0d1b2e; /* navy bands */
+  --color-lavender: #fdf1dc; /* gold-tinted chip */
+  --color-sky: #e9eef5;
+  --color-blush: #f8eee4;
+  --color-mist: #eef1f5; /* alternate section background */
 
-  --font-display: 'Bebas Neue', 'Noto Serif Tamil', 'Noto Serif Devanagari', 'Noto Serif Telugu', 'Noto Serif Malayalam', 'Noto Serif Kannada', 'Noto Serif Bengali', Impact, 'Arial Narrow', sans-serif;
-  --font-serif: 'Cormorant Garamond', 'Noto Serif Tamil', 'Noto Serif Devanagari', 'Noto Serif Telugu', 'Noto Serif Malayalam', 'Noto Serif Kannada', 'Noto Serif Bengali', Georgia, serif;
+  --font-display: 'Manrope', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Malayalam', 'Noto Sans Kannada', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-display);
   --font-sans: 'Manrope', 'Noto Sans Tamil', 'Noto Sans Devanagari', 'Noto Sans Telugu', 'Noto Sans Malayalam', 'Noto Sans Kannada', 'Noto Sans Bengali', ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-soft: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 20px 40px -24px rgb(0 0 0 / 0.7);
-  --shadow-lift: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 30px 60px -24px rgb(0 0 0 / 0.85), 0 0 0 1px rgb(245 166 35 / 0.18);
-  --shadow-float: 0 30px 60px -20px rgb(0 0 0 / 0.8);
+  --shadow-soft: 0 1px 2px rgb(15 27 45 / 0.05), 0 8px 24px -14px rgb(15 27 45 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(15 27 45 / 0.05), 0 20px 40px -20px rgb(15 27 45 / 0.25);
+  --shadow-float: 0 24px 48px -24px rgb(15 27 45 / 0.28);
+}
+
+/* Navy bands (header, hero, Shinewoods, portfolio, footer) re-map the same
+   tokens, so their components keep working with light-on-dark colours. */
+.theme-dark {
+  --color-stage: #0b1626;
+  --color-surface: #13243b;
+  --color-mist: #0f1e33;
+  --color-ink: #ffffff;
+  --color-muted: #a9b4c4;
+  --color-accent: #f5aa20;
+  --color-lavender: #2a2414;
+  --color-sky: #16263d;
+  --color-blush: #2a1f14;
+  color: var(--color-ink);
 }
 
 @layer base {
@@ -51,25 +66,25 @@
     @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
   }
 @utility section {
-    @apply relative py-20 sm:py-24 lg:py-32;
+    @apply relative py-16 sm:py-20 lg:py-24;
   }
 @utility eyebrow {
-    @apply inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.3em] text-gold uppercase;
+    @apply inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.16em] text-accent uppercase;
   }
 @utility btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold transition-all duration-300 ease-out select-none;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 text-sm font-semibold transition-colors duration-200 ease-out select-none;
   }
 @utility btn-primary {
-    @apply btn bg-gold text-night shadow-[0_10px_30px_-10px_rgb(245_166_35/0.8)] hover:-translate-y-0.5 hover:bg-[#ffb733] hover:shadow-[0_16px_36px_-12px_rgb(245_166_35/0.8)] active:translate-y-0;
+    @apply btn bg-gold text-night hover:bg-[#e89a10];
   }
 @utility btn-ghost {
-    @apply btn border border-white/30 bg-white/[0.03] text-ink hover:-translate-y-0.5 hover:border-gold hover:text-gold active:translate-y-0;
+    @apply btn border border-ink/20 bg-transparent text-ink hover:border-ink/50 hover:bg-ink/[0.04];
   }
 @utility glass {
-    @apply border border-white/10 bg-surface/70 backdrop-blur-xl;
+    @apply border border-ink/10 bg-surface/90 backdrop-blur-xl;
   }
 @utility card {
-    @apply rounded-3xl border border-white/[0.07] bg-gradient-to-b from-surface to-[#0e0e14] shadow-soft;
+    @apply rounded-xl border border-ink/10 bg-surface shadow-soft;
   }
 @utility text-gradient {
     background: linear-gradient(100deg, #ffc24b 0%, #f5a623 45%, #ff8a3d 100%);
@@ -88,21 +103,6 @@
       var(--color-stage);
   }
 
-@keyframes float-y {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
-}
-@keyframes blob {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(30px, -40px) scale(1.08); }
-  66% { transform: translate(-25px, 20px) scale(0.95); }
-}
-@keyframes spin-slow {
-  to { transform: rotate(360deg); }
-}
-.animate-float { animation: float-y 6s ease-in-out infinite; }
-.animate-blob { animation: blob 18s ease-in-out infinite; }
-.animate-spin-slow { animation: spin-slow 28s linear infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -112,43 +112,6 @@
     transition-duration: 0.001ms !important;
   }
 }
-
-/* ---------- Cinematic touches ---------- */
-.film-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
-@keyframes grain {
-  0%, 100% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -3%); }
-  60% { transform: translate(-2%, -1%); }
-  80% { transform: translate(3%, 3%); }
-}
-.spot-beam {
-  position: absolute;
-  top: -10%;
-  width: 38rem;
-  height: 120%;
-  pointer-events: none;
-  filter: blur(18px);
-  transform-origin: 50% 0;
-  background: linear-gradient(180deg, rgb(255 246 224 / 0.95), rgb(255 226 160 / 0.5) 45%, transparent 85%);
-  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
-  animation: beam-sway 12s ease-in-out infinite;
-}
-@keyframes beam-sway {
-  0%, 100% { rotate: var(--r, 0deg); }
-  50% { rotate: calc(var(--r, 0deg) + 4deg); }
-}
-@keyframes reel {
-  to { transform: translateX(-50%); }
-}
-.animate-reel { animation: reel 60s linear infinite; }
 
 /* ---- Tamil & Hindi -------------------------------------------------------
    Indic scripts need more line height, no wide letter-spacing (it breaks
@@ -164,19 +127,19 @@ html:is(:lang(ta), :lang(hi), :lang(te), :lang(ml), :lang(kn), :lang(mr), :lang(
   line-height: 1.75;
 }
 html:is(:lang(ta), :lang(ml), :lang(te), :lang(kn)) h1 {
-  font-size: clamp(1.85rem, 5.2vw, 4.4rem) !important;
+  font-size: clamp(1.75rem, 4.6vw, 3.5rem) !important;
 }
 html:is(:lang(hi), :lang(mr), :lang(bn)) h1 {
-  font-size: clamp(2.4rem, 6vw, 5.2rem) !important;
+  font-size: clamp(2rem, 5vw, 3.75rem) !important;
 }
 html:is(:lang(ta), :lang(ml), :lang(te), :lang(kn)) h2 {
-  font-size: clamp(1.4rem, 3.6vw, 2.75rem) !important;
+  font-size: clamp(1.4rem, 3.2vw, 2.4rem) !important;
 }
 html:is(:lang(ta), :lang(ml), :lang(te), :lang(kn)) :is(h1, h2, h3) {
   overflow-wrap: anywhere;
 }
 html:is(:lang(hi), :lang(mr), :lang(bn)) h2 {
-  font-size: clamp(1.9rem, 4vw, 3rem) !important;
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem) !important;
 }
 html:is(:lang(ta), :lang(hi), :lang(te), :lang(ml), :lang(kn), :lang(mr), :lang(bn)) em {
   font-style: normal;
@@ -196,60 +159,44 @@ html:is(:lang(ta), :lang(hi), :lang(te), :lang(ml), :lang(kn), :lang(mr), :lang(
   }
 }
 
-/* ---- Poster typography ----------------------------------------------------
-   Headlines use a condensed film-poster face; the highlighted words switch to
-   an elegant italic serif in gold. */
+/* ---- Corporate typography ------------------------------------------------
+   Headings use the same clean sans as the body, bold and tightly set; the
+   highlighted words are simply coloured. */
 :is(h1, h2, h3).font-display {
-  letter-spacing: 0.012em !important;
-  font-weight: 400 !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
 }
 :is(h1, h2).font-display {
-  line-height: 0.98 !important;
+  line-height: 1.12 !important;
 }
 :is(h1, h2) em {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  font-size: 1.04em;
-  padding-right: 0.06em;
+  font-style: normal;
 }
 html:is(:lang(ta), :lang(hi), :lang(te), :lang(ml), :lang(kn), :lang(mr), :lang(bn)) :is(h1, h2, h3).font-display {
-  font-weight: 600 !important;
-}
-html:is(:lang(ta), :lang(hi), :lang(te), :lang(ml), :lang(kn), :lang(mr), :lang(bn)) :is(h1, h2) em {
-  font-size: 1em;
-}
-
-/* Hero photo: one slow push-in on load (CSS, so it starts before scripts). */
-.hero-still {
-  animation: still-push 6s ease-out both;
-}
-@keyframes still-push {
-  from { transform: scale(1.1); }
-  to { transform: scale(1); }
+  letter-spacing: 0 !important;
 }
 
 /* ---- Scrollbar: slim gold thumb on a dark track ---------------------------
    Standard properties (Chrome, Edge, Firefox); ::-webkit-scrollbar for Safari. */
 :root {
   scrollbar-width: thin;
-  scrollbar-color: rgb(245 170 32 / 0.55) #09090d;
+  scrollbar-color: #c3c9d3 #eef1f5;
 }
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #09090d;
+  background: #eef1f5;
 }
 ::-webkit-scrollbar-thumb {
-  border: 3px solid #09090d;
+  border: 3px solid #eef1f5;
   border-radius: 999px;
-  background: linear-gradient(180deg, #ffc24b, #f5aa20 50%, #c77700);
+  background: #c3c9d3;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #f5aa20;
 }
 ::-webkit-scrollbar-corner {
-  background: #09090d;
+  background: #eef1f5;
 }

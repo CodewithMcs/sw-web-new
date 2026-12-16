@@ -45,10 +45,10 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
+        className={`theme-dark fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-500 ${
           solid
-            ? 'border-b border-white/[0.08] bg-stage/80 backdrop-blur-xl'
-            : 'border-b border-transparent bg-gradient-to-b from-black/60 to-transparent'
+            ? 'border-b border-white/[0.08] bg-espresso/95 shadow-[0_8px_24px_-16px_rgb(0_0_0/0.6)] backdrop-blur-xl'
+            : 'border-b border-white/[0.08] bg-transparent'
         }`}
       >
         <nav aria-label={t.nav.label} className="container-x flex h-[4.5rem] items-center justify-between gap-4 sm:h-20">
@@ -68,7 +68,7 @@ export default function Navbar() {
                   {active === id && (
                     <motion.span
                       layoutId="nav-line"
-                      className="absolute inset-x-3 -bottom-0.5 h-px bg-gold shadow-[0_0_8px_1px_rgb(245_170_32/0.7)]"
+                      className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gold"
                       transition={{ type: 'spring', stiffness: 380, damping: 32 }}
                     />
                   )}
@@ -87,7 +87,7 @@ export default function Navbar() {
               aria-label={t.nav.exploreHint}
               className="btn-primary group hidden min-h-11 px-5 whitespace-nowrap sm:inline-flex"
             >
-              <Compass className="size-4 transition-transform duration-500 group-hover:rotate-90" /> {t.nav.explore}
+              <Compass aria-hidden className="size-4" /> {t.nav.explore}
             </a>
             <button
               ref={toggleRef}
@@ -96,7 +96,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? t.nav.close : t.nav.open}
-              className="grid size-11 place-items-center rounded-full border border-white/15 bg-white/[0.04] text-white transition hover:border-gold/60 xl:hidden"
+              className="grid size-11 place-items-center rounded-lg border border-white/15 bg-white/[0.04] text-white transition hover:border-gold/60 xl:hidden"
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
@@ -113,7 +113,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-x-0 top-[4.5rem] bottom-0 z-[45] overflow-y-auto overscroll-contain bg-stage/[0.98] backdrop-blur-xl sm:top-20 xl:hidden"
+            className="theme-dark fixed inset-x-0 top-[4.5rem] bottom-0 z-[45] overflow-y-auto overscroll-contain bg-espresso backdrop-blur-xl sm:top-20 xl:hidden"
           >
             <div className="container-x flex min-h-full flex-col py-6">
               <ul className="grid">
@@ -130,8 +130,8 @@ export default function Navbar() {
                       href={`#${id}`}
                       onClick={() => setOpen(false)}
                       aria-current={active === id ? 'true' : undefined}
-                      className={`flex min-h-16 items-center justify-between gap-4 font-display text-[2rem] leading-none tracking-wide ${
-                        active === id ? 'text-gold' : 'text-white hover:text-gold'
+                      className={`flex min-h-14 items-center justify-between gap-4 text-lg font-semibold ${
+                        active === id ? 'text-accent' : 'text-white hover:text-accent'
                       }`}
                     >
                       {t.nav[id]}

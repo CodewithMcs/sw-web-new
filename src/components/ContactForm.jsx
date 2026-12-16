@@ -37,7 +37,7 @@ function Field({ id, label, required, error, children }) {
             initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="mt-1.5 text-xs font-medium text-[#ff8fa8]"
+            className="mt-1.5 text-xs font-medium text-[#c62839]"
           >
             {error}
           </motion.p>
@@ -48,8 +48,8 @@ function Field({ id, label, required, error, children }) {
 }
 
 const inputCls = (err) =>
-  `w-full rounded-2xl border bg-stage/60 px-4 py-3.5 text-[0.95rem] text-ink placeholder:text-muted/70 transition focus:bg-surface focus:outline-none focus:ring-4 ${
-    err ? 'border-[#ff8fa8]/70 focus:ring-[#ff8fa8]/20' : 'border-white/10 focus:border-gold/60 focus:ring-gold/15'
+  `w-full rounded-lg border bg-surface px-4 py-3.5 text-[0.95rem] text-ink placeholder:text-muted/70 transition focus:bg-surface focus:outline-none focus:ring-4 ${
+    err ? 'border-[#c62839]/70 focus:ring-[#c62839]/20' : 'border-ink/15 focus:border-gold focus:ring-gold/20'
   }`
 
 /**
@@ -141,7 +141,7 @@ export default function ContactForm() {
   const busy = status === 'opening'
 
   return (
-    <div className="relative rounded-[2rem] border border-white/10 bg-surface/80 p-6 shadow-float backdrop-blur-xl sm:p-9">
+    <div className="relative rounded-xl border border-ink/10 bg-surface p-6 shadow-lift sm:p-9">
       <AnimatePresence mode="wait">
         {status === 'sent' || status === 'error' ? (
           <motion.div
@@ -154,12 +154,12 @@ export default function ContactForm() {
           >
             <span
               className={`grid size-20 place-items-center rounded-full border ${
-                status === 'error' ? 'border-[#ff8fa8]/40 bg-[#ff8fa8]/10 text-[#ff8fa8]' : 'border-gold/40 bg-gold/10 text-gold'
+                status === 'error' ? 'border-[#c62839]/40 bg-[#c62839]/10 text-[#c62839]' : 'border-gold/40 bg-gold/10 text-accent'
               }`}
             >
               {status === 'error' ? <CircleAlert aria-hidden className="size-10" /> : <CheckCircle2 aria-hidden className="size-10" />}
             </span>
-            <h3 className="mt-6 font-display text-4xl tracking-wide">{status === 'error' ? f.errorTitle : f.thanks}</h3>
+            <h3 className="mt-6 font-display text-2xl">{status === 'error' ? f.errorTitle : f.thanks}</h3>
             <p className="mt-3 max-w-sm text-muted">
               {status === 'error' ? f.errorText : result?.channel === 'email' ? f.thanksEmail : f.thanksWhatsapp}
             </p>

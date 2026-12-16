@@ -34,13 +34,13 @@ export default function Modal({ open, onClose, label, children, className = '' }
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-[100] grid place-items-center p-4 sm:p-8"
         >
-          <div className="absolute inset-0 bg-surface/70 backdrop-blur-xl" onClick={onClose} />
+          <div className="absolute inset-0 bg-espresso/75 backdrop-blur-sm" onClick={onClose} />
           <motion.div
             initial={{ opacity: 0, y: 30, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.97 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-            className={`relative max-h-[90svh] w-full overflow-auto rounded-3xl bg-surface shadow-float ${className}`}
+            className={`relative max-h-[90svh] w-full overflow-auto rounded-xl bg-surface shadow-float ${className}`}
           >
             <button
               ref={closeRef}

@@ -37,12 +37,12 @@ export default function InstagramShowcase() {
           </a>
         </div>
 
-        <div className="mx-auto w-full max-w-xl rounded-[1.75rem] border border-white/10 bg-surface/70 p-4 shadow-float sm:p-6">
+        <div className="mx-auto w-full max-w-xl rounded-xl border border-ink/10 bg-surface p-4 shadow-lift sm:p-6">
           <a
             href={site.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-4 rounded-2xl p-1 transition hover:bg-white/[0.03]"
+            className="group flex items-center gap-4 rounded-lg p-1 transition hover:bg-ink/[0.03]"
           >
             <span className="grid size-14 shrink-0 place-items-center rounded-full bg-gradient-to-tr from-gold-deep via-gold to-[#ffd28a] p-[2px]">
               <span className="grid size-full place-items-center rounded-full bg-stage">
@@ -58,11 +58,11 @@ export default function InstagramShowcase() {
               <span className="block truncate font-semibold text-ink">{site.instagramHandle}</span>
               <span className="block truncate text-sm text-muted">Sunshine Cast &amp; Celeb</span>
             </span>
-            <FaInstagram aria-hidden className="size-6 shrink-0 text-muted transition group-hover:text-gold" />
+            <FaInstagram aria-hidden className="size-6 shrink-0 text-muted transition group-hover:text-accent" />
           </a>
 
-          <p className="mt-4 flex items-start gap-2 rounded-xl border border-gold/25 bg-gold/[0.06] px-3 py-2.5 text-xs leading-relaxed text-ink/85">
-            <Info aria-hidden className="mt-px size-4 shrink-0 text-gold" />
+          <p className="mt-4 flex items-start gap-2 rounded-xl border border-gold/40 bg-lavender px-3 py-2.5 text-xs leading-relaxed text-ink/85">
+            <Info aria-hidden className="mt-px size-4 shrink-0 text-accent" />
             {ig.note}
           </p>
 

@@ -28,10 +28,10 @@ export default function Logo({ className = '', dark = false, href = '#home' }) {
         <circle cx="20" cy="20" r="9.5" fill="url(#sun-core)" />
       </svg>
       <span className="leading-none">
-        <span className={`block font-serif text-[1.45rem] font-semibold tracking-tight ${dark ? 'text-white' : 'text-ink'}`}>
+        <span className={`block text-[1.35rem] font-extrabold tracking-tight ${dark ? 'text-white' : 'text-ink'}`}>
           Sunshine
         </span>
-        <span className={`mt-0.5 block text-[0.6rem] font-bold tracking-[0.32em] uppercase ${dark ? 'text-gold' : 'text-accent'}`}>
+        <span className={`mt-0.5 block text-[0.6rem] font-bold tracking-[0.32em] uppercase ${dark ? 'text-accent' : 'text-accent'}`}>
           Cast &amp; Celeb
         </span>
       </span>

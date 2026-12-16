@@ -36,10 +36,9 @@ export default function Portfolio() {
   }, [index, step])
 
   return (
-    <section id="portfolio" className="section bg-espresso [background-image:radial-gradient(50%_40%_at_50%_0%,rgb(255_194_75/0.12),transparent_70%),radial-gradient(60%_60%_at_0%_100%,rgb(255_138_61/0.3),transparent_70%)]">
+    <section id="portfolio" className="section bg-surface">
       <div className="container-x">
         <SectionTitle
-          dark
           eyebrow={pf.eyebrow}
           title={pf.h2[0]}
           highlight={pf.h2[1]}
@@ -54,12 +53,12 @@ export default function Portfolio() {
                 type="button"
                 aria-pressed={filter === c}
                 onClick={() => setFilter(c)}
-                className={`relative min-h-11 rounded-full px-5 text-sm font-medium transition-colors ${
-                  filter === c ? 'text-espresso' : 'border border-white/15 text-white/70 hover:border-gold/60 hover:text-white'
+                className={`relative min-h-11 rounded-lg px-5 text-sm font-medium transition-colors ${
+                  filter === c ? 'text-night' : 'border border-ink/15 text-muted hover:border-ink/40 hover:text-ink'
                 }`}
               >
                 {filter === c && (
-                  <motion.span layoutId="portfolio-filter" className="absolute inset-0 rounded-full bg-gold" />
+                  <motion.span layoutId="portfolio-filter" className="absolute inset-0 rounded-lg bg-gold" />
                 )}
                 <span className="relative">{pf.categories[c]}</span>
               </button>
@@ -75,7 +74,7 @@ export default function Portfolio() {
           </AnimatePresence>
         </ul>
 
-        <p className="mt-8 text-center text-xs text-white/45">
+        <p className="mt-8 text-center text-xs text-muted">
           {pf.note}
         </p>
       </div>

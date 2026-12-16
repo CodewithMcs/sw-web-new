@@ -12,7 +12,6 @@ export default function Services() {
 
   return (
     <section id="services" className="section overflow-hidden bg-mist">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-stage to-transparent" />
 
       <div className="container-x relative">
         <SectionTitle

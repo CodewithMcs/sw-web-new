@@ -2,7 +2,6 @@ import { MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import Footer from './components/Footer'
-import CinemaIntro from './components/CinemaIntro'
 import FloatingActions from './components/FloatingActions'
 import About from './sections/About'
 import Services from './sections/Services'
@@ -25,7 +24,6 @@ function Page() {
       >
         {t.skip}
       </a>
-      <CinemaIntro />
       <Navbar />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
@@ -41,7 +39,6 @@ function Page() {
       </main>
       <Footer />
       <FloatingActions />
-      <div aria-hidden className="film-grain" />
     </MotionConfig>
   )
 }
