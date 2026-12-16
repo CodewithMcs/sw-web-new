@@ -42,6 +42,15 @@ export default function About() {
             {a.p2}
           </motion.p>
 
+          <motion.dl variants={item} className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-ink/10 bg-ink/10">
+            {a.facts.map((f) => (
+              <div key={f.label} className="flex flex-col-reverse justify-end bg-surface p-5">
+                <dt className="mt-1 text-sm leading-snug text-muted">{f.label}</dt>
+                <dd className="font-display text-4xl font-extrabold text-accent">{f.value}</dd>
+              </div>
+            ))}
+          </motion.dl>
+
           <motion.div variants={item} className="mt-9 grid gap-4 sm:grid-cols-2">
             {pillars.map(({ icon: Icon, title, text }) => (
               <div key={title} className="card p-6">

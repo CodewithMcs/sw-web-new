@@ -41,7 +41,7 @@ export default {
     eyebrow: 'About Sunshine',
     h2: ['Connecting Talent with ', 'Opportunities.'],
     p1: 'Sunshine Cast & Celeb brings talent, creativity and opportunities together. We create meaningful connections between artists, casting teams, brands and the film and entertainment industry.',
-    p2: 'Every great project starts with the right people. We listen closely, understand what a role or campaign truly needs, and help bring the right talent into the frame.',
+    p2: 'Sunshine Cast & Celeb is part of Sai Aura Infotainment — the casting house behind Shinewoods, built on three decades of casting experience in South Indian cinema.',
     collage: [
       {
         alt: 'Cinema camera rig on a film set',
@@ -65,50 +65,60 @@ export default {
       title: 'Our Vision',
       text: 'A world where talent is discovered for what it can do, wherever it comes from.',
     },
+    facts: [
+      {
+        value: '3',
+        label: 'decades of casting experience',
+      },
+      {
+        value: '5',
+        label: 'film industries: Tamil, Telugu, Malayalam, Kannada and Hindi',
+      },
+    ],
   },
   services: {
     eyebrow: 'Our Services',
     h2: ['Opportunities Begin with the ', 'Right Connection.'],
-    text: 'From discovering exceptional talent to creating meaningful industry connections — services that bring creativity to the screen.',
+    text: 'Professional casting for every format — from feature films to ad films and television.',
     learnMore: 'Learn More',
     showLess: 'Show Less',
     items: [
       {
-        title: 'Casting & Talent Discovery',
-        text: 'Find the right faces for films, web series, ads and shoots.',
-        detail: 'We study each brief and shortlist artists whose look, skills and availability fit the role.',
+        title: 'Feature Film Casting',
+        text: 'Casting for feature films, from principal roles to supporting cast.',
+        detail: 'We study each brief, shortlist verified actors and coordinate auditions so directors can cast with confidence.',
       },
       {
-        title: 'Artist Management',
-        text: 'Professional coordination that helps artists grow their careers.',
-        detail: 'From schedules and communication to choosing the right projects, we support artists so they can focus on their craft.',
+        title: 'Short Film & Documentary Casting',
+        text: 'The right faces for short films and documentaries.',
+        detail: 'We shortlist actors and performers who suit the story, the format and the budget.',
       },
       {
-        title: 'Fresh Faces Discovery',
-        text: 'A starting point for new talent with no industry experience.',
-        detail: 'We help newcomers build a presentable profile and find first opportunities that suit them.',
+        title: 'Ad Film Casting',
+        text: 'Actors and models for ad films and brand campaigns.',
+        detail: 'We shortlist faces that fit the brand and coordinate look tests and auditions.',
       },
       {
-        title: 'Models & Performers',
-        text: 'Models, dancers, musicians and live performers for every kind of project.',
-        detail: 'We connect productions, events and campaigns with performers who bring presence and energy.',
+        title: 'Television & Series Casting',
+        text: 'Casting for television and series productions.',
+        detail: 'From regular cast to guest roles, we help TV and series teams find reliable talent.',
       },
       {
-        title: 'Film & Advertisement Casting',
-        text: 'Casting support for feature films, short films, commercials and campaigns.',
-        detail: 'We coordinate auditions and look tests so directors and brands can make confident casting decisions.',
+        title: 'Verified Talent Shortlists',
+        text: 'Shortlists of verified actors, models and technicians.',
+        detail: 'Through Shinewoods, productions can shortlist verified talent for their project.',
       },
       {
-        title: 'Production & Creative Support',
-        text: 'Help with the people side of a shoot, from planning to set.',
-        detail: 'We coordinate artists, timings and on-set requirements so productions run smoothly.',
+        title: 'Audition & Casting Support',
+        text: 'Audition and casting support for performers at every stage.',
+        detail: 'For new talents, technicians, second-innings artists and TV actors moving to the big screen.',
       },
     ],
   },
   shinewoods: {
     eyebrow: 'Explore on Shinewoods',
     h2: ['Discover Talent. ', 'Create Opportunities.'],
-    text: 'Shinewoods is the talent discovery platform of the Sunshine ecosystem. Explore artist profiles, discover fresh faces and connect with the right people for your next project.',
+    text: 'Shinewoods is our casting platform, from the house of Sai Aura Infotainment. Explore artist profiles, discover fresh faces and connect with the right people for your next project.',
     cards: [
       {
         kicker: 'For Talent',
@@ -144,8 +154,8 @@ export default {
         text: 'Introductions between artists, casting teams, productions and brands.',
       },
       {
-        title: 'Professional Artist Management',
-        text: 'Organised, transparent coordination that artists and clients can rely on.',
+        title: 'Three Decades of Experience',
+        text: 'Casting know-how built over three decades in South Indian cinema.',
       },
       {
         title: 'Fresh Talent Opportunities',
@@ -227,7 +237,7 @@ export default {
     items: [
       {
         q: 'What is Sunshine Cast & Celeb?',
-        a: 'Sunshine Cast & Celeb is a casting and talent connection brand. We bring together artists — actors, models, fresh faces, performers and technicians — with talent seekers such as directors, casting teams, productions and brands.',
+        a: 'Sunshine Cast & Celeb is a casting and talent connection brand, part of Sai Aura Infotainment. We bring together artists — actors, models, fresh faces, performers and technicians — with directors, casting teams, productions and brands.',
       },
       {
         q: 'How do I register as an artist?',
@@ -242,8 +252,8 @@ export default {
         a: 'Discover talented artists, models, fresh faces and technicians on Shinewoods, or tell us about your project through the contact form and Instagram so we can help with the right connection.',
       },
       {
-        q: 'Do you offer artist management?',
-        a: 'Yes. We help artists with professional coordination, communication with clients and finding projects that suit their goals.',
+        q: 'What kinds of projects do you cast for?',
+        a: 'Feature films, short films, documentaries, ad films, and television and series productions.',
       },
       {
         q: 'How can a production or brand collaborate with you?',
@@ -259,7 +269,7 @@ export default {
       },
       {
         q: 'How can I contact Sunshine Cast & Celeb?',
-        a: 'Message us on WhatsApp or call +91 98417 46751, email fame@shinewoods.com, or use the contact form on this page.',
+        a: 'Message us on WhatsApp or call +91 98417 46751, email fame@shinewoods.com, or use the contact form on this page. Our office is open Monday to Saturday, 10:00 am – 6:00 pm.',
       },
       {
         q: 'Which languages is this website available in?',
@@ -269,13 +279,18 @@ export default {
   },
   contact: {
     eyebrow: 'Contact',
-    h2: ['Let\'s Create Something ', 'Extraordinary.'],
-    text: 'Have a casting requirement, collaboration idea or talent opportunity? We\'d love to hear from you.',
+    h2: ['Let’s Talk About ', 'Your Project.'],
+    text: 'Tell us about your casting requirement — our team in Chennai will get back to you.',
     whatsapp: 'Chat on WhatsApp',
     whatsappSub: 'Quick replies for casting queries',
     email: 'Email',
     call: 'Call us',
     visit: 'Visit us',
+    hoursLabel: 'Office hours',
+    hours: 'Monday – Saturday, 10:00 am – 6:00 pm',
+    office: 'Our office',
+    directions: 'Get directions',
+    reach: 'Reach us directly',
   },
   form: {
     name: 'Full Name',
@@ -320,7 +335,7 @@ export default {
   },
   footer: {
     tagline: 'Where talent meets opportunity.',
-    about: 'Bringing talent, creativity and opportunities together — connecting artists, casting teams, brands and the film industry around the world.',
+    about: 'Part of Sai Aura Infotainment — connecting artists, casting teams, brands and the film industry.',
     explore: 'Explore',
     services: 'Services',
     contact: 'Contact',

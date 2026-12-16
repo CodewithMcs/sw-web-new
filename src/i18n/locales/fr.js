@@ -45,7 +45,7 @@ export default {
     eyebrow: 'À propos de Sunshine',
     h2: ['Relier les talents aux ', 'opportunités.'],
     p1: 'Sunshine Cast & Celeb réunit talent, créativité et opportunités. Nous créons des liens forts entre artistes, équipes de casting, marques et l’industrie du cinéma et du divertissement.',
-    p2: 'Tout grand projet commence avec les bonnes personnes. Nous écoutons attentivement, comprenons ce dont un rôle ou une campagne a vraiment besoin, et aidons à faire entrer le bon talent dans le cadre.',
+    p2: 'Sunshine Cast & Celeb fait partie de Sai Aura Infotainment, la maison de casting derrière Shinewoods, forte de trois décennies d’expérience du casting dans le cinéma du sud de l’Inde.',
     collage: [
       {
         alt: 'Caméra de cinéma sur un plateau de tournage',
@@ -69,50 +69,60 @@ export default {
       title: 'Notre vision',
       text: 'Un monde où le talent est reconnu pour ce qu’il sait faire, d’où qu’il vienne.',
     },
+    facts: [
+      {
+        value: '3',
+        label: 'décennies d’expérience en casting',
+      },
+      {
+        value: '5',
+        label: 'industries du cinéma : tamoul, télougou, malayalam, kannada et hindi',
+      },
+    ],
   },
   services: {
     eyebrow: 'Nos services',
     h2: ['Les opportunités commencent par la ', 'bonne rencontre.'],
-    text: 'De la découverte de talents d’exception à la création de liens solides dans l’industrie — des services qui portent la créativité à l’écran.',
+    text: 'Un casting professionnel pour chaque format : du long métrage à la publicité et à la télévision.',
     learnMore: 'En savoir plus',
     showLess: 'Voir moins',
     items: [
       {
-        title: 'Casting et découverte de talents',
-        text: 'Les bons visages pour les films, séries web, publicités et shootings.',
-        detail: 'Nous étudions chaque brief et présélectionnons les artistes dont le physique, les compétences et la disponibilité correspondent au rôle.',
+        title: 'Casting de longs métrages',
+        text: 'Casting de longs métrages, des rôles principaux aux seconds rôles.',
+        detail: 'Nous étudions chaque brief, présélectionnons des comédiens vérifiés et coordonnons les auditions pour que les réalisateurs choisissent en toute confiance.',
       },
       {
-        title: 'Gestion d’artistes',
-        text: 'Une coordination professionnelle qui aide les artistes à développer leur carrière.',
-        detail: 'Des plannings à la communication jusqu’au choix des bons projets, nous accompagnons les artistes pour qu’ils se consacrent à leur art.',
+        title: 'Casting de courts métrages et documentaires',
+        text: 'Les bons visages pour les courts métrages et les documentaires.',
+        detail: 'Nous sélectionnons des comédiens et des artistes adaptés à l’histoire, au format et au budget.',
       },
       {
-        title: 'Découverte de nouveaux visages',
-        text: 'Un point de départ pour les nouveaux talents sans expérience du secteur.',
-        detail: 'Nous aidons les débutants à construire un profil soigné et à trouver de premières opportunités qui leur conviennent.',
+        title: 'Casting de films publicitaires',
+        text: 'Comédiens et mannequins pour films publicitaires et campagnes de marque.',
+        detail: 'Nous présélectionnons des visages adaptés à la marque et coordonnons essais et auditions.',
       },
       {
-        title: 'Mannequins et artistes de scène',
-        text: 'Mannequins, danseurs, musiciens et artistes de scène pour tous types de projets.',
-        detail: 'Nous mettons en relation productions, événements et campagnes avec des artistes qui apportent présence et énergie.',
+        title: 'Casting télévision et séries',
+        text: 'Casting pour les productions de télévision et de séries.',
+        detail: 'Des rôles récurrents aux apparitions, nous aidons à trouver des talents fiables.',
       },
       {
-        title: 'Casting cinéma et publicité',
-        text: 'Un appui au casting pour longs métrages, courts métrages, publicités et campagnes.',
-        detail: 'Nous coordonnons auditions et essais pour que réalisateurs et marques choisissent leur distribution en toute confiance.',
+        title: 'Présélections de talents vérifiés',
+        text: 'Présélections de comédiens, mannequins et techniciens vérifiés.',
+        detail: 'Grâce à Shinewoods, les productions peuvent présélectionner des talents vérifiés pour leur projet.',
       },
       {
-        title: 'Soutien à la production et à la création',
-        text: 'Une aide pour tout ce qui concerne les artistes sur un tournage, de la préparation au plateau.',
-        detail: 'Nous coordonnons artistes, horaires et besoins sur le plateau pour que la production se déroule sans accroc.',
+        title: 'Accompagnement auditions et casting',
+        text: 'Accompagnement aux auditions et au casting pour les artistes à chaque étape.',
+        detail: 'Pour les nouveaux talents, les techniciens, les artistes en seconde carrière et les acteurs de télévision qui passent au grand écran.',
       },
     ],
   },
   shinewoods: {
     eyebrow: 'À découvrir sur Shinewoods',
     h2: ['Découvrez des talents. ', 'Créez des opportunités.'],
-    text: 'Shinewoods est la plateforme de découverte de talents de l’écosystème Sunshine. Parcourez les profils d’artistes, découvrez de nouveaux visages et entrez en contact avec les bonnes personnes pour votre prochain projet.',
+    text: 'Shinewoods est notre plateforme de casting, issue de Sai Aura Infotainment. Parcourez les profils d’artistes, découvrez de nouveaux visages et trouvez les bonnes personnes pour votre prochain projet.',
     cards: [
       {
         kicker: 'Pour les talents',
@@ -152,8 +162,8 @@ export default {
         text: 'Des mises en relation entre artistes, équipes de casting, productions et marques.',
       },
       {
-        title: 'Gestion d’artistes professionnelle',
-        text: 'Une coordination organisée et transparente sur laquelle artistes et clients peuvent compter.',
+        title: 'Trois décennies d’expérience',
+        text: 'Un savoir-faire du casting construit en trente ans dans le cinéma du sud de l’Inde.',
       },
       {
         title: 'Opportunités pour les nouveaux talents',
@@ -235,7 +245,7 @@ export default {
     items: [
       {
         q: 'Qu’est-ce que Sunshine Cast & Celeb ?',
-        a: 'Sunshine Cast & Celeb est une marque de casting et de mise en relation de talents. Nous relions les artistes — acteurs, mannequins, nouveaux visages, artistes de scène et techniciens — à ceux qui cherchent des talents : réalisateurs, équipes de casting, sociétés de production et marques.',
+        a: 'Sunshine Cast & Celeb est une marque de casting et de mise en relation de talents, qui fait partie de Sai Aura Infotainment. Nous mettons en relation comédiens, mannequins, nouveaux visages, artistes et techniciens avec réalisateurs, équipes de casting, productions et marques.',
       },
       {
         q: 'Comment m’inscrire en tant qu’artiste ?',
@@ -250,8 +260,8 @@ export default {
         a: 'Découvrez des artistes, mannequins, nouveaux visages et techniciens de talent sur Shinewoods, ou présentez-nous votre projet via le formulaire de contact et Instagram pour que nous vous aidions à trouver la bonne personne.',
       },
       {
-        q: 'Proposez-vous la gestion d’artistes ?',
-        a: 'Oui. Nous aidons les artistes grâce à une coordination professionnelle, à la communication avec les clients et à la recherche de projets adaptés à leurs objectifs.',
+        q: 'Pour quels types de projets faites-vous du casting ?',
+        a: 'Longs métrages, courts métrages, documentaires, films publicitaires, et productions de télévision et de séries.',
       },
       {
         q: 'Comment une production ou une marque peut-elle collaborer avec vous ?',
@@ -267,7 +277,7 @@ export default {
       },
       {
         q: 'Comment contacter Sunshine Cast & Celeb ?',
-        a: 'Écrivez-nous sur WhatsApp ou appelez le +91 98417 46751, envoyez un e-mail à fame@shinewoods.com, ou utilisez le formulaire de contact de cette page.',
+        a: 'Écrivez-nous sur WhatsApp ou appelez le +91 98417 46751, envoyez un e-mail à fame@shinewoods.com, ou utilisez le formulaire de contact de cette page. Notre bureau est ouvert du lundi au samedi, de 10 h à 18 h.',
       },
       {
         q: 'Dans quelles langues ce site est-il disponible ?',
@@ -277,13 +287,18 @@ export default {
   },
   contact: {
     eyebrow: 'Contact',
-    h2: ['Créons quelque chose ', 'd’extraordinaire.'],
-    text: 'Un besoin de casting, une idée de collaboration ou une opportunité pour un talent ? Nous serions ravis d’en parler avec vous.',
+    h2: ['Parlons de ', 'votre projet.'],
+    text: 'Parlez-nous de votre besoin de casting : notre équipe à Chennai vous recontactera.',
     whatsapp: 'Discuter sur WhatsApp',
     whatsappSub: 'Réponses rapides pour vos questions de casting',
     email: 'E-mail',
     call: 'Appelez-nous',
     visit: 'Rendez-nous visite',
+    hoursLabel: 'Horaires du bureau',
+    hours: 'Lundi – samedi, 10 h – 18 h',
+    office: 'Notre bureau',
+    directions: 'Itinéraire',
+    reach: 'Contact direct',
   },
   form: {
     name: 'Nom complet',
@@ -328,7 +343,7 @@ export default {
   },
   footer: {
     tagline: 'Là où le talent rencontre l’opportunité.',
-    about: 'Réunir talents, créativité et opportunités : nous connectons artistes, équipes de casting, marques et industrie du cinéma dans le monde entier.',
+    about: 'Membre de Sai Aura Infotainment — nous relions artistes, équipes de casting, marques et industrie du cinéma.',
     explore: 'Explorer',
     services: 'Services',
     contact: 'Contact',
